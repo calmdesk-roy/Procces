@@ -1,0 +1,26 @@
+<article class="problem" id="pattern-even-repeat" data-source-order="53">
+                <h3>53. Pattern123EvenRepeat</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Print odd row numbers once and even row numbers repeated by their value.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> rows <code>1..9</code></p><p><strong>Output begins:</strong> <code>1 / 22 / 3 / 4444</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> none (the source <code>main</code> calls <code>patternEvenRepeat(9)</code>)</p><p><strong>Output:</strong> <code>1 / 22 / 3 / 4444 / 5 / 666666 / 7 / 88888888 / 9</code></p></div></div>
+                <figure class="source-visual"><img src="images/image65.png" alt="Repeated even-number pattern"><figcaption>Source visual: odd rows print once; even rows repeat.</figcaption></figure>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">Pattern123EvenRepeat</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-comment">// The source program always prints rows 1 through 9.</span>
+        <span class="token-method">patternEvenRepeat</span>(<span class="token-number">9</span>);
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">patternEvenRepeat</span>(<span class="token-type">int</span> numberOfRows) {
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">1</span>; row &lt;= <span class="token-number">9</span>; row++) {
+            <span class="token-keyword">if</span> (row % <span class="token-number">2</span> == <span class="token-number">0</span>) {
+                <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">1</span>; column &lt;= row; column++) {
+                    System.out.<span class="token-method">print</span>(row);
+                }
+            } <span class="token-keyword">else</span> {
+                System.out.<span class="token-method">print</span>(row);
+            }
+            System.out.<span class="token-method">println</span>();
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(1)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source loop is fixed at rows 1 through 9, so it always performs a bounded amount of printing.</p><p><strong>Space:</strong> Only loop counters are used.</p></div>
+            </article>

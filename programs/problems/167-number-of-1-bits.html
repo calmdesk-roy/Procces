@@ -1,0 +1,18 @@
+<article class="problem" id="number-of-1-bits" data-source-order="167" data-topics="arrays">
+    <h3>167. Number of 1 Bits (LeetCode 191)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given a 32-bit unsigned integer, return how many binary digits are set to 1.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>00000000000000000000000000001011</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>11111111111111111111111111111101</code></p><p><strong>Output:</strong> <code>31</code></p></div></div>
+    <p><strong>Approach:</strong> The expression n &amp; (n - 1) clears the lowest set bit. Count how many times this can be done before the value becomes zero.</p>
+    <pre><code class="language-java">public class NumberOfOneBits {
+    public static int hammingWeight(int value) {
+        int count = 0;
+        while (value != 0) {
+            value &= value - 1;
+            count++;
+        }
+        return count;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(k)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The loop runs once for each set bit, k, and at most 32 times for a Java int.</p><p><strong>Space:</strong> It uses only a counter and the changing integer.</p></div>
+</article>

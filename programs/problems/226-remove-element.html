@@ -1,0 +1,18 @@
+<article class="problem" id="remove-element" data-source-order="226" data-topics="arrays two-pointers">
+    <h3>226. Remove Element (LeetCode 27)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Remove every occurrence of val from an array in-place and return how many values remain. Values after that length do not matter.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [3,2,2,3], val = 3</code></p><p><strong>Output:</strong> <code>return 2; prefix [2,2]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums = [0,1,2,2,3,0,4,2], val = 2</code></p><p><strong>Output:</strong> <code>return 5</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Copy each value that is not val into the next kept position.</p>
+    <pre><code class="language-java">public class RemoveElement {
+    public int removeElement(int[] nums, int val) {
+        int write = 0;
+        for (int value : nums) if (value != val) nums[write++] = value;
+        return write;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The input is scanned once.</p><p><strong>Space:</strong> Only the write position is needed.</p></div>
+</article>

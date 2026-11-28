@@ -1,0 +1,43 @@
+<article class="problem" id="three-sum-source" data-source-order="91">
+                <h3>91. 3Sum</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return every unique triplet whose values total zero.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[-1,0,1,2,-1,-4]</code></p><p><strong>Output:</strong> <code>[[-1,-1,2],[-1,0,1]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[0,1,1]</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
+                <p><strong>Approach:</strong> The source sorts the array, fixes one number, and moves two pointers inward. It stores found triplets in a set so duplicate triplets are removed.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Set</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">ThreeSum</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {-<span class="token-number">1</span>, <span class="token-number">0</span>, <span class="token-number">1</span>, <span class="token-number">2</span>, -<span class="token-number">1</span>, -<span class="token-number">4</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">ThreeSum</span>().<span class="token-method">threeSum</span>(numbers));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; <span class="token-method">threeSum</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">Set</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; triplets = <span class="token-keyword">new</span> <span class="token-type">HashSet</span>&lt;&gt;();
+        <span class="token-keyword">if</span> (numbers.length == <span class="token-number">0</span>) {
+            <span class="token-keyword">return</span> <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;(triplets);
+        }
+
+        <span class="token-type">Arrays</span>.<span class="token-method">sort</span>(numbers);
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> first = <span class="token-number">0</span>; first &lt; numbers.length - <span class="token-number">2</span>; first++) {
+            <span class="token-type">int</span> second = first + <span class="token-number">1</span>;
+            <span class="token-type">int</span> third = numbers.length - <span class="token-number">1</span>;
+            <span class="token-keyword">while</span> (second &lt; third) {
+                <span class="token-type">int</span> sum = numbers[first] + numbers[second] + numbers[third];
+                <span class="token-keyword">if</span> (sum == <span class="token-number">0</span>) {
+                    triplets.<span class="token-method">add</span>(<span class="token-type">Arrays</span>.<span class="token-method">asList</span>(numbers[first], numbers[second++], numbers[third--]));
+                } <span class="token-keyword">else if</span> (sum &gt; <span class="token-number">0</span>) {
+                    third--;
+                } <span class="token-keyword">else if</span> (sum &lt; <span class="token-number">0</span>) {
+                    second++;
+                }
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;(triplets);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Sorting is O(n log n), then the fixed-index loop and its two pointers take O(n²) in total.</p><p><strong>Space:</strong> The source set stores the distinct triplets it finds. The returned list contains the same output values.</p></div>
+            </article>

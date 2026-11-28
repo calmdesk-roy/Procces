@@ -1,0 +1,21 @@
+<article class="problem" id="count-good-nodes-in-binary-tree" data-source-order="201" data-topics="trees dfs">
+    <h3>201. Count Good Nodes in Binary Tree (LeetCode 1448)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> A tree node is good if no earlier node on its root-to-node path has a value greater than it. Count all good nodes.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [3,1,4,3,null,1,5]</code></p><p><strong>Output:</strong> <code>4</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [3,3,null,4,2]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> DFS carries the greatest value seen before the current node. The node is good when it is at least that value.</p>
+    <pre><code class="language-java">public class CountGoodNodesInBinaryTree {
+    static class TreeNode { int val; TreeNode left, right; TreeNode(int val) { this.val = val; } }
+    public int goodNodes(TreeNode root) { return count(root, Integer.MIN_VALUE); }
+    private int count(TreeNode node, int largest) {
+        if (node == null) return 0;
+        int good = node.val &gt;= largest ? 1 : 0;
+        int nextLargest = Math.max(largest, node.val);
+        return good + count(node.left, nextLargest) + count(node.right, nextLargest);
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> DFS processes every node exactly once.</p><p><strong>Space:</strong> Only the recursion path is kept, with h equal to tree height.</p></div>
+</article>

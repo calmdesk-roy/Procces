@@ -1,0 +1,20 @@
+<article class="problem" id="populating-next-right-pointers-in-each-node-ii" data-source-order="252" data-topics="trees bfs queue">
+    <h3>252. Populating Next Right Pointers in Each Node II (LeetCode 117)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Set each node’s next pointer to its adjacent node on the same level, or null if it is the level’s last node.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [1,2,3,4,5,null,7]</code></p><p><strong>Output:</strong> <code>[1,#,2,3,#,4,5,7,#]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = []</code></p><p><strong>Output:</strong> <code>[]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Breadth-first traversal exposes each level, so consecutive polled nodes can be linked.</p>
+    <pre><code class="language-java">import java.util.*;
+public class PopulatingNextRightPointersII {
+    static class Node { int val; Node left,right,next; Node(int val){this.val=val;} }
+    public Node connect(Node root) {
+        if (root == null) return null; Queue&lt;Node&gt; queue = new ArrayDeque&lt;&gt;(); queue.offer(root);
+        while (!queue.isEmpty()) { Node previous = null; for (int size=queue.size(); size&gt;0; size--) { Node node=queue.poll(); if(previous!=null) previous.next=node; previous=node; if(node.left!=null) queue.offer(node.left); if(node.right!=null) queue.offer(node.right); } }
+        return root;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(w)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every node is enqueued and linked once.</p><p><strong>Space:</strong> The queue holds at most the tree’s widest level.</p></div>
+</article>

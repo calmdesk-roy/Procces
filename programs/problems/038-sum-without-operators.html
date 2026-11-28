@@ -1,0 +1,26 @@
+<article class="problem" id="sum-without-operators" data-source-order="38">
+                <h3>38. Sum of Two Integers without + and -</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the sum of two integers without using the addition or subtraction operators.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>a = 1, b = 2</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>a = -2, b = 3</code></p><p><strong>Output:</strong> <code>1</code></p></div></div>
+                <p><strong>Approach:</strong> The source uses XOR for the sum without carry, AND for carry bits, then shifts the carry left until no carry remains.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">SumWithoutOperators</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">SumWithoutOperators</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">SumWithoutOperators</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-variable">solution</span>.<span class="token-method">getSum</span>(<span class="token-number">1</span>, <span class="token-number">2</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">int</span> <span class="token-method">getSum</span>(<span class="token-type">int</span> <span class="token-variable">first</span>, <span class="token-type">int</span> <span class="token-variable">second</span>) {
+        <span class="token-keyword">if</span> (<span class="token-variable">first</span> == <span class="token-number">0</span>) <span class="token-keyword">return</span> <span class="token-variable">second</span>;
+        <span class="token-keyword">if</span> (<span class="token-variable">second</span> == <span class="token-number">0</span>) <span class="token-keyword">return</span> <span class="token-variable">first</span>;
+        <span class="token-type">int</span> <span class="token-variable">carry</span>;
+        <span class="token-keyword">while</span> (<span class="token-variable">second</span> != <span class="token-number">0</span>) {
+            <span class="token-variable">carry</span> = (<span class="token-variable">first</span> &amp; <span class="token-variable">second</span>);
+            <span class="token-variable">first</span> = <span class="token-variable">first</span> ^ <span class="token-variable">second</span>;
+            <span class="token-variable">second</span> = <span class="token-variable">carry</span> &lt;&lt; <span class="token-number">1</span>;
+        }
+        <span class="token-keyword">return</span> <span class="token-variable">first</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(w)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Carry bits may propagate through w bit positions. For Java’s fixed 32-bit integers this is O(1).</p><p><strong>Space:</strong> It stores only the current operands and carry.</p></div>
+            </article>

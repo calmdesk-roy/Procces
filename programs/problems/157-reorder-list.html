@@ -1,0 +1,33 @@
+<article class="problem" id="reorder-list" data-source-order="157" data-topics="linked-lists">
+    <h3>157. Reorder List (LeetCode 143)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given a singly linked list L0 → L1 → … → Ln, reorder it in place as L0 → Ln → L1 → Ln-1 → … without changing node values.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,4]</code></p><p><strong>Output:</strong> <code>[1,4,2,3]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,3,4,5]</code></p><p><strong>Output:</strong> <code>[1,5,2,4,3]</code></p></div></div>
+    <p><strong>Approach:</strong> Find the middle, reverse the second half, then weave one node from each half until the reversed half is exhausted.</p>
+    <pre><code class="language-java">public class ReorderList {
+    static class ListNode { int value; ListNode next; ListNode(int value) { this.value = value; } }
+
+    public static void reorderList(ListNode head) {
+        if (head == null || head.next == null) return;
+        ListNode slow = head, fast = head;
+        while (fast.next != null &amp;&amp; fast.next.next != null) { slow = slow.next; fast = fast.next.next; }
+
+        ListNode second = reverse(slow.next);
+        slow.next = null;
+        for (ListNode first = head; second != null;) {
+            ListNode nextFirst = first.next, nextSecond = second.next;
+            first.next = second;
+            second.next = nextFirst;
+            first = nextFirst;
+            second = nextSecond;
+        }
+    }
+
+    private static ListNode reverse(ListNode node) {
+        ListNode previous = null;
+        while (node != null) { ListNode next = node.next; node.next = previous; previous = node; node = next; }
+        return previous;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Finding the middle, reversing, and weaving each require linear work.</p><p><strong>Space:</strong> The list is rearranged by pointers without an auxiliary collection.</p></div>
+</article>

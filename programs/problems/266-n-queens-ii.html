@@ -1,0 +1,16 @@
+<article class="problem" id="n-queens-ii" data-source-order="266" data-topics="recursion-backtracking">
+    <h3>266. N-Queens II (LeetCode 52)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Count ways to place n queens on an n by n board so no two queens attack each other.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 4</code></p><p><strong>Output:</strong> <code>2</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 1</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Place one queen per row and track used columns and diagonals to reject attacking placements immediately.</p>
+    <pre><code class="language-java">import java.util.*;
+public class NQueensII {
+    public int totalNQueens(int n){return place(0,n,new HashSet&lt;&gt;(),new HashSet&lt;&gt;(),new HashSet&lt;&gt;());}
+    private int place(int row,int n,Set&lt;Integer&gt; cols,Set&lt;Integer&gt; down,Set&lt;Integer&gt; up){if(row==n)return 1;int count=0;for(int col=0;col&lt;n;col++){if(cols.contains(col)||down.contains(row-col)||up.contains(row+col))continue;cols.add(col);down.add(row-col);up.add(row+col);count+=place(row+1,n,cols,down,up);cols.remove(col);down.remove(row-col);up.remove(row+col);}return count;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n!)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Backtracking explores valid queen placements, bounded by permutations of columns.</p><p><strong>Space:</strong> The three constraint sets store at most n placements.</p></div>
+</article>

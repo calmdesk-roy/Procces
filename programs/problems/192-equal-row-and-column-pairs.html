@@ -1,0 +1,26 @@
+<article class="problem" id="equal-row-and-column-pairs" data-source-order="192" data-topics="matrices hash-table">
+    <h3>192. Equal Row and Column Pairs (LeetCode 2352)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Count pairs consisting of one row and one column in an n by n grid whose values match in the same order.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>grid = [[3,2,1],[1,7,6],[2,7,7]]</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>grid = [[3,1,2,2],[1,4,4,5],[2,4,2,2],[2,4,2,2]]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Represent every row as a key and count it. Construct each column key and add the number of equal rows.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class EqualRowAndColumnPairs {
+    public int equalPairs(int[][] grid) {
+        Map&lt;String, Integer&gt; rows = new HashMap&lt;&gt;();
+        for (int[] row : grid) rows.merge(Arrays.toString(row), 1, Integer::sum);
+        int pairs = 0, n = grid.length;
+        for (int col = 0; col &lt; n; col++) {
+            int[] values = new int[n];
+            for (int i = 0; i &lt; n; i++) values[i] = grid[i][col];
+            pairs += rows.getOrDefault(Arrays.toString(values), 0);
+        }
+        return pairs;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(n²)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Building row and column representations touches every grid cell a constant number of times.</p><p><strong>Space:</strong> The row keys and temporary column together can represent n² values.</p></div>
+</article>

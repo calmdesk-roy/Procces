@@ -1,0 +1,29 @@
+<article class="problem" id="rotated-array-pivot" data-source-order="22">
+                <h3>22. Pivot of Sorted Rotated Array</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Find the smallest value (the rotation pivot) in a sorted, rotated array.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[30, 40, 50, 10, 20]</code></p><p><strong>Output:</strong> <code>10</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[3, 4, 5, 1, 2]</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+                </div>
+                <p><strong>Approach:</strong> The source uses binary search: if the middle is smaller than the right end, the pivot is at middle or to its left; otherwise it is to the right.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">PivotOfSortedArray</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">int</span>[] <span class="token-variable">values</span> = {<span class="token-number">30</span>, <span class="token-number">40</span>, <span class="token-number">50</span>, <span class="token-number">10</span>, <span class="token-number">20</span>};
+        <span class="token-type">int</span> <span class="token-variable">pivot</span> = <span class="token-method">findPivot</span>(<span class="token-variable">values</span>);
+        System.out.<span class="token-method">println</span>(<span class="token-variable">pivot</span>);
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-type">int</span> <span class="token-method">findPivot</span>(<span class="token-type">int</span>[] <span class="token-variable">values</span>) {
+        <span class="token-type">int</span> <span class="token-variable">low</span> = <span class="token-number">0</span>;
+        <span class="token-type">int</span> <span class="token-variable">high</span> = <span class="token-variable">values</span>.length - <span class="token-number">1</span>;
+        <span class="token-keyword">while</span> (<span class="token-variable">low</span> &lt; <span class="token-variable">high</span>) {
+            <span class="token-type">int</span> <span class="token-variable">middle</span> = (<span class="token-variable">low</span> + <span class="token-variable">high</span>) / <span class="token-number">2</span>;
+            <span class="token-keyword">if</span> (<span class="token-variable">values</span>[<span class="token-variable">middle</span>] &lt; <span class="token-variable">values</span>[<span class="token-variable">high</span>]) <span class="token-variable">high</span> = <span class="token-variable">middle</span>;
+            <span class="token-keyword">else</span> <span class="token-variable">low</span> = <span class="token-variable">middle</span> + <span class="token-number">1</span>;
+        }
+        <span class="token-keyword">return</span> <span class="token-variable">values</span>[<span class="token-variable">high</span>];
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(log n)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Every iteration halves the interval that can contain the pivot.</p><p><strong>Space:</strong> It uses only low, high, and middle indices.</p></div>
+            </article>

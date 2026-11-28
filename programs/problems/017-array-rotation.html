@@ -1,0 +1,47 @@
+<article class="problem" id="array-rotation" data-source-order="17">
+                <h3>17. Shift array elements left/right Rotate</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Rotate an array by <code>d</code> positions.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1, 2, 3, 4, 5], d = 2</code></p><p><strong>Output (left rotation):</strong> <code>[3, 4, 5, 1, 2]</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1, 2, 3, 4, 5], d = 1</code></p><p><strong>Output (right rotation):</strong> <code>[5, 1, 2, 3, 4]</code></p></div>
+                </div>
+                <p><strong>Approach 1:</strong> The scanner-based source code puts each arriving value at <code>(i + n - d) % n</code>, producing the documented left rotation.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Scanner</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">ArrayLeftRotation</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">Scanner</span> <span class="token-variable">scanner</span> = <span class="token-keyword">new</span> <span class="token-type">Scanner</span>(<span class="token-type">System</span>.<span class="token-variable">in</span>);
+        <span class="token-type">int</span> <span class="token-variable">n</span> = <span class="token-variable">scanner</span>.<span class="token-method">nextInt</span>();
+        <span class="token-type">int</span> <span class="token-variable">d</span> = <span class="token-variable">scanner</span>.<span class="token-method">nextInt</span>();
+        <span class="token-type">int</span>[] <span class="token-variable">array</span> = <span class="token-keyword">new</span> <span class="token-type">int</span>[<span class="token-variable">n</span>];
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">0</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">n</span>; <span class="token-variable">i</span>++) {
+            <span class="token-variable">array</span>[(<span class="token-variable">i</span> + <span class="token-variable">n</span> - <span class="token-variable">d</span>) % <span class="token-variable">n</span>] = <span class="token-variable">scanner</span>.<span class="token-method">nextInt</span>(); <span class="token-comment">// left rotation</span>
+            <span class="token-comment">// array[(i + n + d) % n] = scanner.nextInt(); // right rotation</span>
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">0</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">n</span>; <span class="token-variable">i</span>++) System.out.<span class="token-method">print</span>(<span class="token-variable">array</span>[<span class="token-variable">i</span>] + <span class="token-string">" "</span>);
+        <span class="token-variable">scanner</span>.<span class="token-method">close</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Each of n input elements is placed once.</p><p><strong>Space:</strong> The source creates a separate result array with n positions.</p></div>
+                <p><strong>Approach 2:</strong> The document also shows this helper, which reads from the shifted index into a new result array.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">ShiftArrayLeftOrRight</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">shiftLeftRight</span>(<span class="token-type">int</span>[] <span class="token-variable">array</span>, <span class="token-type">int</span> <span class="token-variable">d</span>) {
+        <span class="token-type">int</span> <span class="token-variable">n</span> = <span class="token-variable">array</span>.length;
+        <span class="token-type">int</span>[] <span class="token-variable">result</span> = <span class="token-keyword">new</span> <span class="token-type">int</span>[<span class="token-variable">n</span>];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">0</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">n</span>; <span class="token-variable">i</span>++) <span class="token-variable">result</span>[<span class="token-variable">i</span>] = <span class="token-variable">array</span>[(<span class="token-variable">i</span> + <span class="token-variable">n</span> - <span class="token-variable">d</span>) % <span class="token-variable">n</span>];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> : <span class="token-variable">result</span>) System.out.<span class="token-method">print</span>(<span class="token-variable">i</span> + <span class="token-string">", "</span>);
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">int</span>[] <span class="token-variable">array</span> = {<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">4</span>, <span class="token-number">5</span>};
+        <span class="token-type">int</span> <span class="token-variable">d</span> = <span class="token-number">1</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> : <span class="token-variable">array</span>) System.out.<span class="token-method">print</span>(<span class="token-variable">i</span> + <span class="token-string">", "</span>);
+        System.out.<span class="token-method">println</span>();
+        <span class="token-method">shiftLeftRight</span>(<span class="token-variable">array</span>, <span class="token-variable">d</span>);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> It visits every position once to construct and once to print the result; this remains O(n).</p><p><strong>Space:</strong> The <code>result</code> array has one entry per input entry.</p></div>
+            </article>

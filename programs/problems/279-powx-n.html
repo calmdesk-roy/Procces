@@ -1,0 +1,14 @@
+<article class="problem" id="powx-n" data-source-order="279" data-topics="math recursion">
+    <h3>279. Pow(x, n) (LeetCode 50)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Compute x raised to integer power n.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>x = 2.00000, n = 10</code></p><p><strong>Output:</strong> <code>1024.00000</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>x = 2.10000, n = 3</code></p><p><strong>Output:</strong> <code>9.26100</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Exponentiation by squaring halves the exponent at every step and squares the base.</p>
+    <pre><code class="language-java">public class PowXN {
+    public double myPow(double x,int n){long power=n; if(power&lt;0){x=1/x;power=-power;} double answer=1;while(power&gt;0){if((power&amp;1)==1)answer*=x;x*=x;power&gt;&gt;=1;}return answer;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(log |n|)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The exponent is halved on every loop iteration.</p><p><strong>Space:</strong> The iterative method keeps only scalar values.</p></div>
+</article>

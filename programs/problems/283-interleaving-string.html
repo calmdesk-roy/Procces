@@ -1,0 +1,14 @@
+<article class="problem" id="interleaving-string" data-source-order="283" data-topics="dynamic-programming strings">
+    <h3>283. Interleaving String (LeetCode 97)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Decide whether s3 is formed by interleaving s1 and s2 while preserving the order of each source string.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s1 = &quot;aabcc&quot;, s2 = &quot;dbbca&quot;, s3 = &quot;aadbbcbcac&quot;</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s1 = &quot;aabcc&quot;, s2 = &quot;dbbca&quot;, s3 = &quot;aadbbbaccc&quot;</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> DP state (i,j) says whether the first i and j letters can form the first i+j letters of s3.</p>
+    <pre><code class="language-java">public class InterleavingString {
+    public boolean isInterleave(String first,String second,String target){if(first.length()+second.length()!=target.length())return false;boolean[] dp=new boolean[second.length()+1];dp[0]=true;for(int j=1;j&lt;=second.length();j++)dp[j]=dp[j-1]&amp;&amp;second.charAt(j-1)==target.charAt(j-1);for(int i=1;i&lt;=first.length();i++){dp[0]&amp;=first.charAt(i-1)==target.charAt(i-1);for(int j=1;j&lt;=second.length();j++)dp[j]=(dp[j]&amp;&amp;first.charAt(i-1)==target.charAt(i+j-1))||(dp[j-1]&amp;&amp;second.charAt(j-1)==target.charAt(i+j-1));}return dp[second.length()];}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(mn)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The DP considers every pair of prefix lengths once.</p><p><strong>Space:</strong> A single row for the second string replaces the full matrix.</p></div>
+</article>

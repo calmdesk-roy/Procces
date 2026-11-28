@@ -1,0 +1,25 @@
+<article class="problem" id="search-suggestions-system" data-source-order="223" data-topics="strings binary-search sorting">
+    <h3>223. Search Suggestions System (LeetCode 1268)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> After each prefix of searchWord is typed, return up to three lexicographically smallest products beginning with that prefix.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>products = [&quot;mobile&quot;,&quot;mouse&quot;,&quot;moneypot&quot;,&quot;monitor&quot;,&quot;mousepad&quot;], searchWord = &quot;mouse&quot;</code></p><p><strong>Output:</strong> <code>[[&quot;mobile&quot;,&quot;moneypot&quot;,&quot;monitor&quot;],[&quot;mobile&quot;,&quot;moneypot&quot;,&quot;monitor&quot;],[&quot;mouse&quot;,&quot;mousepad&quot;],[&quot;mouse&quot;,&quot;mousepad&quot;],[&quot;mouse&quot;,&quot;mousepad&quot;]]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>products = [&quot;havana&quot;], searchWord = &quot;havana&quot;</code></p><p><strong>Output:</strong> <code>[[&quot;havana&quot;],[&quot;havana&quot;],[&quot;havana&quot;],[&quot;havana&quot;],[&quot;havana&quot;],[&quot;havana&quot;]]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Sort products once. For each growing prefix, binary-search its first possible product and examine at most three following products.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class SearchSuggestionsSystem {
+    public List&lt;List&lt;String&gt;&gt; suggestedProducts(String[] products, String searchWord) {
+        Arrays.sort(products); List&lt;List&lt;String&gt;&gt; answer = new ArrayList&lt;&gt;(); String prefix = &quot;&quot;;
+        for (char ch : searchWord.toCharArray()) {
+            prefix += ch; int start = Arrays.binarySearch(products, prefix); if (start &lt; 0) start = -start - 1;
+            List&lt;String&gt; suggestions = new ArrayList&lt;&gt;();
+            for (int i = start; i &lt; products.length &amp;&amp; i &lt; start + 3 &amp;&amp; products[i].startsWith(prefix); i++) suggestions.add(products[i]);
+            answer.add(suggestions);
+        }
+        return answer;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(p log p + L log p)</span><span><strong>Space</strong>O(L + output)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Sorting p products dominates setup; each of L prefixes uses binary search and checks at most three products.</p><p><strong>Space:</strong> The current prefix has length L; returned suggestions are output storage.</p></div>
+</article>

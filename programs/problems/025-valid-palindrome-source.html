@@ -1,0 +1,52 @@
+<article class="problem" id="valid-palindrome-source" data-source-order="25">
+                <h3>25. Valid Palindrome</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Determine whether text is a palindrome after ignoring non-alphanumeric characters and letter case.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"A man, a plan, a canal: Panama"</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"race a car"</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+                </div>
+                <p><strong>Approach 1:</strong> The source uses two pointers. It skips non-alphanumeric characters and compares the remaining characters case-insensitively.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">ValidPalindrome</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">String</span> <span class="token-variable">input</span> = <span class="token-string">"A man, a plan, a canal: Panama"</span>;
+        <span class="token-type">ValidPalindrome</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">ValidPalindrome</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-variable">solution</span>.<span class="token-method">isPalindrome</span>(<span class="token-variable">input</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">boolean</span> <span class="token-method">isPalindrome</span>(<span class="token-type">String</span> <span class="token-variable">text</span>) {
+        <span class="token-type">char</span>[] <span class="token-variable">characters</span> = <span class="token-variable">text</span>.<span class="token-method">toCharArray</span>();
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">left</span> = <span class="token-number">0</span>, <span class="token-variable">right</span> = <span class="token-variable">characters</span>.length - <span class="token-number">1</span>; <span class="token-variable">left</span> &lt; <span class="token-variable">right</span>;) {
+            <span class="token-keyword">if</span> (!<span class="token-type">Character</span>.<span class="token-method">isLetterOrDigit</span>(<span class="token-variable">characters</span>[<span class="token-variable">left</span>])) {
+                <span class="token-variable">left</span>++;
+            } <span class="token-keyword">else if</span> (!<span class="token-type">Character</span>.<span class="token-method">isLetterOrDigit</span>(<span class="token-variable">characters</span>[<span class="token-variable">right</span>])) {
+                <span class="token-variable">right</span>--;
+            } <span class="token-keyword">else if</span> (
+                <span class="token-type">Character</span>.<span class="token-method">toLowerCase</span>(<span class="token-variable">characters</span>[<span class="token-variable">left</span>++]) !=
+                <span class="token-type">Character</span>.<span class="token-method">toLowerCase</span>(<span class="token-variable">characters</span>[<span class="token-variable">right</span>--])
+            ) {
+                <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Each pointer only moves inward, so every character is inspected at most once.</p><p><strong>Space:</strong> The source first creates a character array copy of the string, which occupies O(n) space.</p></div>
+                <p><strong>Approach 2:</strong> The document also includes a simple exact-character comparison for a single scanner token; unlike Approach 1, it does not skip punctuation or normalize case.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Scanner</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">ValidPalindromeExact</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">Scanner</span> <span class="token-variable">scanner</span> = <span class="token-keyword">new</span> <span class="token-type">Scanner</span>(<span class="token-type">System</span>.<span class="token-variable">in</span>);
+        <span class="token-type">String</span> <span class="token-variable">input</span> = <span class="token-variable">scanner</span>.<span class="token-method">next</span>();
+        <span class="token-type">boolean</span> <span class="token-variable">palindrome</span> = <span class="token-keyword">true</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">left</span> = <span class="token-number">0</span>, <span class="token-variable">right</span> = <span class="token-variable">input</span>.<span class="token-method">length</span>() - <span class="token-number">1</span>; <span class="token-variable">left</span> &lt;= <span class="token-variable">right</span>; <span class="token-variable">left</span>++, <span class="token-variable">right</span>--) {
+            <span class="token-keyword">if</span> (<span class="token-variable">input</span>.<span class="token-method">charAt</span>(<span class="token-variable">left</span>) != <span class="token-variable">input</span>.<span class="token-method">charAt</span>(<span class="token-variable">right</span>)) <span class="token-variable">palindrome</span> = <span class="token-keyword">false</span>;
+        }
+        System.out.<span class="token-method">print</span>(<span class="token-variable">palindrome</span> ? <span class="token-string">"Yes"</span> : <span class="token-string">"No"</span>);
+        <span class="token-variable">scanner</span>.<span class="token-method">close</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> The loop compares mirrored positions until the pointers meet.</p><p><strong>Space:</strong> It accesses the existing string directly and stores only flags and indices.</p></div>
+            </article>

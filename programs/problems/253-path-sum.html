@@ -1,0 +1,15 @@
+<article class="problem" id="path-sum" data-source-order="253" data-topics="trees dfs">
+    <h3>253. Path Sum (LeetCode 112)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return whether a root-to-leaf path has a sum equal to targetSum.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [1,2,3], targetSum = 5</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Subtract each visited node value from the target; at a leaf, the remaining target must equal its value.</p>
+    <pre><code class="language-java">public class PathSum {
+    static class TreeNode { int val; TreeNode left,right; TreeNode(int val){this.val=val;} }
+    public boolean hasPathSum(TreeNode root, int targetSum) { if(root==null) return false; if(root.left==null &amp;&amp; root.right==null) return root.val==targetSum; return hasPathSum(root.left,targetSum-root.val) || hasPathSum(root.right,targetSum-root.val); }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> In the worst case DFS checks every node.</p><p><strong>Space:</strong> The recursive call stack follows one root-to-leaf path.</p></div>
+</article>

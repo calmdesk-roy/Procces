@@ -1,0 +1,30 @@
+<article class="problem" id="valid-anagram" data-source-order="26">
+                <h3>26. 242. Valid Anagram</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return whether <code>t</code> is an anagram of <code>s</code>.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = "anagram", t = "nagaram"</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = "rat", t = "car"</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+                </div>
+                <p><strong>Approach:</strong> The source uses a 26-slot counter: increment for each character in the first word and decrement for the same position in the second.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">ValidAnagram</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">String</span> <span class="token-variable">first</span> = <span class="token-string">"anagram"</span>;
+        <span class="token-type">String</span> <span class="token-variable">second</span> = <span class="token-string">"nagaram"</span>;
+        <span class="token-type">ValidAnagram</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">ValidAnagram</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-variable">solution</span>.<span class="token-method">isAnagram</span>(<span class="token-variable">first</span>, <span class="token-variable">second</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">boolean</span> <span class="token-method">isAnagram</span>(<span class="token-type">String</span> <span class="token-variable">first</span>, <span class="token-type">String</span> <span class="token-variable">second</span>) {
+        <span class="token-keyword">if</span> (<span class="token-variable">first</span> == <span class="token-keyword">null</span> || <span class="token-variable">second</span> == <span class="token-keyword">null</span> || <span class="token-variable">first</span>.<span class="token-method">length</span>() != <span class="token-variable">second</span>.<span class="token-method">length</span>()) <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+        <span class="token-type">int</span>[] <span class="token-variable">counts</span> = <span class="token-keyword">new</span> <span class="token-type">int</span>[<span class="token-number">26</span>];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">0</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">first</span>.<span class="token-method">length</span>(); <span class="token-variable">i</span>++) {
+            <span class="token-variable">counts</span>[<span class="token-variable">first</span>.<span class="token-method">charAt</span>(<span class="token-variable">i</span>) - <span class="token-string">'a'</span>]++;
+            <span class="token-variable">counts</span>[<span class="token-variable">second</span>.<span class="token-method">charAt</span>(<span class="token-variable">i</span>) - <span class="token-string">'a'</span>]--;
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">count</span> : <span class="token-variable">counts</span>) <span class="token-keyword">if</span> (<span class="token-variable">count</span> != <span class="token-number">0</span>) <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+        <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> The two strings are traversed together once; checking 26 counters is constant work.</p><p><strong>Space:</strong> The counter always has exactly 26 slots for the lowercase-English constraint.</p></div>
+            </article>

@@ -1,0 +1,18 @@
+<article class="problem" id="minimum-size-subarray-sum" data-source-order="238" data-topics="arrays sliding-window">
+    <h3>238. Minimum Size Subarray Sum (LeetCode 209)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the minimum length of a non-empty positive-integer subarray whose sum is at least target, or zero if none exists.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>target = 7, nums = [2,3,1,2,4,3]</code></p><p><strong>Output:</strong> <code>2</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>target = 4, nums = [1,4,4]</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Expand until valid, then shrink from the left to make every valid window minimal.</p>
+    <pre><code class="language-java">public class MinimumSizeSubarraySum {
+    public int minSubArrayLen(int target, int[] nums) {
+        int left = 0, sum = 0, best = Integer.MAX_VALUE;
+        for (int right = 0; right &lt; nums.length; right++) { sum += nums[right]; while (sum &gt;= target) { best = Math.min(best, right - left + 1); sum -= nums[left++]; } }
+        return best == Integer.MAX_VALUE ? 0 : best;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Both window boundaries move only forward.</p><p><strong>Space:</strong> The window uses positions and a running sum only.</p></div>
+</article>

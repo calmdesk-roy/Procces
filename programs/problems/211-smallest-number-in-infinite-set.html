@@ -1,0 +1,25 @@
+<article class="problem" id="smallest-number-in-infinite-set" data-source-order="211" data-topics="heap design">
+    <h3>211. Smallest Number in Infinite Set (LeetCode 2336)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Design a set initially containing every positive integer. Support removing the smallest number and adding a previously removed number back.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>popSmallest(), popSmallest(), addBack(1), popSmallest()</code></p><p><strong>Output:</strong> <code>[1,2,null,1]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>addBack(2), popSmallest()</code></p><p><strong>Output:</strong> <code>[null,1]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Numbers not yet popped form a simple increasing counter. A min-heap and set track smaller numbers that were added back.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class SmallestInfiniteSet {
+    private int next = 1;
+    private final PriorityQueue&lt;Integer&gt; addedBack = new PriorityQueue&lt;&gt;();
+    private final Set&lt;Integer&gt; inHeap = new HashSet&lt;&gt;();
+    public int popSmallest() {
+        if (!addedBack.isEmpty()) { int value = addedBack.poll(); inHeap.remove(value); return value; }
+        return next++;
+    }
+    public void addBack(int num) {
+        if (num &lt; next &amp;&amp; inHeap.add(num)) addedBack.offer(num);
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(log k)</span><span><strong>Space</strong>O(k)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Heap insertions and removals cost logarithmic time in k added-back values; a fresh counter pop is O(1).</p><p><strong>Space:</strong> Only values explicitly added back are stored.</p></div>
+</article>

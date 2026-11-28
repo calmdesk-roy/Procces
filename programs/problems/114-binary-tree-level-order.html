@@ -1,0 +1,58 @@
+<article class="problem" id="binary-tree-level-order" data-source-order="114">
+                <h3>114. Binary Tree Level Order Traversal</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; breadth-first traversal processes one complete tree level at a time.</div>
+                <figure class="source-visual"><img src="images/image7.jpg" alt="Binary tree nodes arranged into traversal levels"><figcaption>Source visual: output groups values one level at a time.</figcaption></figure>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>[[3],[9,20],[15,7]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[]</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
+                <p><strong>Approach:</strong> A queue holds the next level. Its size at the start of each outer iteration fixes the current output group.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayDeque</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Queue</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">BinaryTreeLevelOrder</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">TreeNode</span> left, right;
+
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">TreeNode</span> root = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">3</span>);
+        root.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">9</span>);
+        root.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">20</span>);
+        root.right.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">15</span>);
+        root.right.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">7</span>);
+        System.out.<span class="token-method">println</span>(<span class="token-method">levelOrder</span>(root));
+    }
+
+    <span class="token-keyword">public static</span> <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; <span class="token-method">levelOrder</span>(<span class="token-type">TreeNode</span> root) {
+        <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; levels = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+        <span class="token-keyword">if</span> (root == <span class="token-keyword">null</span>) {
+            <span class="token-keyword">return</span> levels;
+        }
+
+        <span class="token-type">Queue</span>&lt;<span class="token-type">TreeNode</span>&gt; queue = <span class="token-keyword">new</span> <span class="token-type">ArrayDeque</span>&lt;&gt;();
+        queue.<span class="token-method">add</span>(root);
+        <span class="token-keyword">while</span> (!queue.<span class="token-method">isEmpty</span>()) {
+            <span class="token-type">int</span> size = queue.<span class="token-method">size</span>();
+            <span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt; level = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;(size);
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; size; i++) {
+                <span class="token-type">TreeNode</span> node = queue.<span class="token-method">remove</span>();
+                level.<span class="token-method">add</span>(node.value);
+                <span class="token-keyword">if</span> (node.left != <span class="token-keyword">null</span>) {
+                    queue.<span class="token-method">add</span>(node.left);
+                }
+                <span class="token-keyword">if</span> (node.right != <span class="token-keyword">null</span>) {
+                    queue.<span class="token-method">add</span>(node.right);
+                }
+            }
+            levels.<span class="token-method">add</span>(level);
+        }
+        <span class="token-keyword">return</span> levels;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Every node is removed from the queue and added to one output level once.</p><p><strong>Space:</strong> The queue can contain a full tree level, and the returned levels contain all n values.</p></div>
+            </article>

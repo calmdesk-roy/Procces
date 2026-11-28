@@ -1,0 +1,39 @@
+<article class="problem" id="combination-sum" data-source-order="120">
+                <h3>120. Combination Sum</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return every unique combination of candidate values that totals the target; each value may be reused.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>candidates = [2,3,6,7], target = 7</code></p><p><strong>Output:</strong> <code>[[2,2,3],[7]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>candidates = [2,3,5], target = 8</code></p><p><strong>Output:</strong> <code>[[2,2,2,2],[2,3,3],[3,5]]</code></p></div></div>
+                <p><strong>Approach:</strong> The source backtracks from a starting candidate index. It may recurse with that same index to reuse a candidate, then removes the candidate when returning to try the next option.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">CombinationSum</span> {
+    <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; result = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+    <span class="token-type">ArrayList</span>&lt;<span class="token-type">Integer</span>&gt; currentCombination = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] candidates = {<span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">6</span>, <span class="token-number">7</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">CombinationSum</span>().<span class="token-method">combinationSum</span>(candidates, <span class="token-number">7</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; <span class="token-method">combinationSum</span>(<span class="token-type">int</span>[] candidates, <span class="token-type">int</span> target) {
+        <span class="token-method">findCombinations</span>(candidates, target, <span class="token-number">0</span>);
+        <span class="token-keyword">return</span> result;
+    }
+
+    <span class="token-keyword">public void</span> <span class="token-method">findCombinations</span>(<span class="token-type">int</span>[] candidates, <span class="token-type">int</span> remainingTarget, <span class="token-type">int</span> startIndex) {
+        <span class="token-keyword">if</span> (remainingTarget == <span class="token-number">0</span>) {
+            result.<span class="token-method">add</span>(<span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;(currentCombination));
+            <span class="token-keyword">return</span>;
+        }
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = startIndex; i &lt; candidates.length; i++) {
+            <span class="token-keyword">if</span> (candidates[i] &lt;= remainingTarget) {
+                currentCombination.<span class="token-method">add</span>(candidates[i]);
+                <span class="token-method">findCombinations</span>(candidates, remainingTarget - candidates[i], i);
+                currentCombination.<span class="token-method">remove</span>(currentCombination.<span class="token-method">size</span>() - <span class="token-number">1</span>);
+            }
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n^(target / min))</span><span><strong>Space</strong>O(target / min)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source explores a branching search tree. Its deepest possible path repeatedly uses the smallest candidate, giving a depth of <code>target / min</code>; producing every valid combination is inherently exponential in that depth.</p><p><strong>Space:</strong> The active combination and recursion stack can each reach <code>target / min</code> values, excluding the returned combinations.</p></div>
+            </article>

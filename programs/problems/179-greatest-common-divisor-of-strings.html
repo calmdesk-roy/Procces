@@ -1,0 +1,26 @@
+<article class="problem" id="greatest-common-divisor-of-strings" data-source-order="179" data-topics="strings math">
+    <h3>179. Greatest Common Divisor of Strings (LeetCode 1071)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the longest non-empty string that can be repeated some number of times to form both given strings. Return an empty string when no such base string exists.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>str1 = &quot;ABCABC&quot;, str2 = &quot;ABC&quot;</code></p><p><strong>Output:</strong> <code>&quot;ABC&quot;</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>str1 = &quot;LEET&quot;, str2 = &quot;CODE&quot;</code></p><p><strong>Output:</strong> <code>&quot;&quot;</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Two strings share a repeating base only when their concatenations commute. Then the base length is the GCD of their lengths.</p>
+    <pre><code class="language-java">public class GreatestCommonDivisorOfStrings {
+    public String gcdOfStrings(String str1, String str2) {
+        if (!(str1 + str2).equals(str2 + str1)) return &quot;&quot;;
+        return str1.substring(0, gcd(str1.length(), str2.length()));
+    }
+
+    private int gcd(int a, int b) {
+        while (b != 0) {
+            int remainder = a % b;
+            a = b;
+            b = remainder;
+        }
+        return a;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(m + n)</span><span><strong>Space</strong>O(m + n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The concatenation comparison reads the combined strings; Euclid’s algorithm is smaller.</p><p><strong>Space:</strong> The two concatenated strings are the additional temporary storage.</p></div>
+</article>

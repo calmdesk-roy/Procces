@@ -1,0 +1,52 @@
+<article class="problem" id="sort-zero-one" data-source-order="10">
+                <h3>10. Array [0,1] in Sorted Order</h3>
+                <div class="problem-summary">
+                    <strong>Problem:</strong> Sort an array containing only <code>0</code> and <code>1</code> in place, placing every <code>0</code> before every <code>1</code>.
+                </div>
+                <div class="examples">
+                    <div class="example">
+                        <strong>Example 1</strong>
+                        <p><strong>Input:</strong> <code>[0, 1, 0, 1, 0, 0, 1, 1, 1, 0]</code></p>
+                        <p><strong>Output:</strong> <code>[0, 0, 0, 0, 0, 1, 1, 1, 1, 1]</code></p>
+                    </div>
+                    <div class="example">
+                        <strong>Example 2</strong>
+                        <p><strong>Input:</strong> <code>[1, 0, 1, 1, 0]</code></p>
+                        <p><strong>Output:</strong> <code>[0, 0, 1, 1, 1]</code></p>
+                    </div>
+                </div>
+                <p><strong>Approach:</strong> The document uses two indexes. It advances <code>i</code> when it sees <code>1</code>; otherwise it swaps the current <code>0</code> with position <code>j</code>, then advances both indexes.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">Sort01Array</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">int</span>[] <span class="token-variable">numbers</span> = {<span class="token-number">1</span>, <span class="token-number">0</span>, <span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">0</span>, <span class="token-number">0</span>, <span class="token-number">0</span>};
+        <span class="token-method">sort01array</span>(<span class="token-variable">numbers</span>);
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">sort01array</span>(<span class="token-type">int</span>[] <span class="token-variable">numbers</span>) {
+        <span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">0</span>;
+        <span class="token-type">int</span> <span class="token-variable">j</span> = <span class="token-number">0</span>;
+
+        <span class="token-keyword">while</span> (<span class="token-variable">i</span> &lt; <span class="token-variable">numbers</span>.length) {
+            <span class="token-keyword">if</span> (<span class="token-variable">numbers</span>[<span class="token-variable">i</span>] == <span class="token-number">1</span>) {
+                <span class="token-variable">i</span>++;
+            } <span class="token-keyword">else</span> {
+                <span class="token-method">swap</span>(<span class="token-variable">numbers</span>, <span class="token-variable">i</span>, <span class="token-variable">j</span>);
+                <span class="token-variable">i</span>++;
+                <span class="token-variable">j</span>++;
+            }
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">number</span> : <span class="token-variable">numbers</span>) System.out.<span class="token-method">print</span>(<span class="token-variable">number</span> + <span class="token-string">","</span>);
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">swap</span>(<span class="token-type">int</span>[] <span class="token-variable">numbers</span>, <span class="token-type">int</span> <span class="token-variable">i</span>, <span class="token-type">int</span> <span class="token-variable">j</span>) {
+        <span class="token-type">int</span> <span class="token-variable">temporary</span> = <span class="token-variable">numbers</span>[<span class="token-variable">i</span>];
+        <span class="token-variable">numbers</span>[<span class="token-variable">i</span>] = <span class="token-variable">numbers</span>[<span class="token-variable">j</span>];
+        <span class="token-variable">numbers</span>[<span class="token-variable">j</span>] = <span class="token-variable">temporary</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason">
+                    <p><strong>Time:</strong> The array is scanned once. Every iteration does a constant number of comparisons and, at most, one swap.</p>
+                    <p><strong>Space:</strong> The algorithm modifies the input array and uses only the boundary index and one temporary value for swapping.</p>
+                </div>
+            </article>

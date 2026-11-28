@@ -1,0 +1,23 @@
+<article class="problem" id="is-subsequence" data-source-order="62">
+                <h3>62. Is Subsequence</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Check whether the first string appears in the second string without changing character order.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = "abc", t = "ahbgdc"</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = "axc", t = "ahbgdc"</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+                <p><strong>Approach:</strong> The source advances the first pointer only on a matching character and always advances the second pointer.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">IsSubsequence</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">IsSubsequence</span>().<span class="token-method">isSubsequence</span>(<span class="token-string">"abc"</span>, <span class="token-string">"ahbgdc"</span>));
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">isSubsequence</span>(<span class="token-type">String</span> first, <span class="token-type">String</span> second) {
+        <span class="token-type">int</span> i = <span class="token-number">0</span>, j = <span class="token-number">0</span>;
+        <span class="token-keyword">while</span> (i &lt; first.<span class="token-method">length</span>() &amp;&amp; j &lt; second.<span class="token-method">length</span>()) {
+            <span class="token-keyword">if</span> (first.<span class="token-method">charAt</span>(i) == second.<span class="token-method">charAt</span>(j)) {
+                i++;
+            }
+            j++;
+        }
+        <span class="token-keyword">return</span> i == first.<span class="token-method">length</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(s + t)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each pointer only moves forward, so together they inspect at most both string lengths.</p><p><strong>Space:</strong> The source stores just two integer positions.</p></div>
+            </article>

@@ -1,0 +1,15 @@
+<article class="problem" id="triangle" data-source-order="281" data-topics="dynamic-programming arrays">
+    <h3>281. Triangle (LeetCode 120)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Find the minimum path sum from the top to bottom of a triangle, moving only to adjacent values in the next row.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]</code></p><p><strong>Output:</strong> <code>11</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>triangle = [[-10]]</code></p><p><strong>Output:</strong> <code>-10</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Work upward: each cell adds the cheaper of its two children, leaving a one-dimensional DP array.</p>
+    <pre><code class="language-java">import java.util.*;
+public class Triangle {
+    public int minimumTotal(List&lt;List&lt;Integer&gt;&gt; triangle){int n=triangle.size();int[] dp=new int[n+1];for(int row=n-1;row&gt;=0;row--)for(int col=0;col&lt;=row;col++)dp[col]=triangle.get(row).get(col)+Math.min(dp[col],dp[col+1]);return dp[0];}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every triangle entry updates one DP value.</p><p><strong>Space:</strong> The DP array has one position per bottom-row value.</p></div>
+</article>

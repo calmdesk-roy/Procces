@@ -1,0 +1,20 @@
+<article class="problem" id="domino-and-tromino-tiling" data-source-order="220" data-topics="dynamic-programming">
+    <h3>220. Domino and Tromino Tiling (LeetCode 790)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Count how many ways a 2 by n board can be fully tiled using 2 by 1 dominoes and L-shaped trominoes, modulo 1,000,000,007.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 3</code></p><p><strong>Output:</strong> <code>5</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 1</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> For n at least three, the tiling count follows f(n) = 2f(n-1) + f(n-3). Keep only the three needed prior values.</p>
+    <pre><code class="language-java">public class DominoAndTrominoTiling {
+    public int numTilings(int n) {
+        final long mod = 1_000_000_007L;
+        if (n &lt;= 2) return n;
+        long a = 1, b = 1, c = 2;
+        for (int i = 3; i &lt;= n; i++) { long next = (2 * c + a) % mod; a = b; b = c; c = next; }
+        return (int) c;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The recurrence is evaluated once for each board width.</p><p><strong>Space:</strong> Only three prior recurrence values are retained.</p></div>
+</article>

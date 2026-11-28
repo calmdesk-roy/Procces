@@ -1,0 +1,45 @@
+<article class="problem" id="factorial" data-source-order="6">
+                <h3>6. Java Program to Find Factorial</h3>
+                <div class="problem-summary">
+                    <strong>Problem:</strong> Print <code>n!</code>, the product of all positive integers from <code>1</code> through <code>n</code>.
+                </div>
+                <div class="examples">
+                    <div class="example">
+                        <strong>Example 1</strong>
+                        <p><strong>Input:</strong> <code>5</code></p>
+                        <p><strong>Output:</strong> <code>120</code></p>
+                    </div>
+                    <div class="example">
+                        <strong>Example 2</strong>
+                        <p><strong>Input:</strong> <code>0</code></p>
+                        <p><strong>Output:</strong> <code>1</code></p>
+                    </div>
+                </div>
+                <p><strong>Approach:</strong> The document reads an integer, rejects a negative input, then multiplies from <code>1</code> through <code>n</code>.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Scanner</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">Factorial</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">Scanner</span> <span class="token-variable">scanner</span> = <span class="token-keyword">new</span> <span class="token-type">Scanner</span>(<span class="token-type">System</span>.<span class="token-variable">in</span>);
+        System.out.<span class="token-method">print</span>(<span class="token-string">"Enter a non-negative number: "</span>);
+        <span class="token-type">int</span> <span class="token-variable">number</span> = <span class="token-variable">scanner</span>.<span class="token-method">nextInt</span>();
+        <span class="token-type">int</span> <span class="token-variable">factorial</span> = <span class="token-number">1</span>;
+
+        <span class="token-keyword">if</span> (<span class="token-variable">number</span> &lt; <span class="token-number">0</span>) {
+            System.out.<span class="token-method">println</span>(<span class="token-string">"Number should be non-negative."</span>);
+        } <span class="token-keyword">else</span> {
+            <span class="token-comment">// Source loop: multiply every value from 1 through the input.</span>
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">value</span> = <span class="token-number">1</span>; <span class="token-variable">value</span> &lt;= <span class="token-variable">number</span>; <span class="token-variable">value</span>++) {
+                <span class="token-variable">factorial</span> = <span class="token-variable">factorial</span> * <span class="token-variable">value</span>;
+            }
+            System.out.<span class="token-method">println</span>(<span class="token-variable">factorial</span>);
+        }
+        <span class="token-variable">scanner</span>.<span class="token-method">close</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason">
+                    <p><strong>Time:</strong> The loop performs one multiplication for each integer from 2 through n, which is linear in n.</p>
+                    <p><strong>Space:</strong> The method uses a fixed number of numeric variables regardless of n and performs no allocation proportional to the input.</p>
+                </div>
+            </article>

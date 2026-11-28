@@ -1,0 +1,28 @@
+<article class="problem" id="fizz-buzz" data-source-order="35">
+                <h3>35. FizzBuzz</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return <code>Fizz</code>, <code>Buzz</code>, <code>FizzBuzz</code>, or the number for every value from 1 through n.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 3</code></p><p><strong>Output:</strong> <code>["1", "2", "Fizz"]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 5</code></p><p><strong>Output:</strong> <code>["1", "2", "Fizz", "4", "Buzz"]</code></p></div></div>
+                <p><strong>Approach:</strong> The source checks divisibility by both 3 and 5 before the individual checks, so a multiple of 15 becomes <code>FizzBuzz</code>.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">FizzBuzz</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">FizzBuzz</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">FizzBuzz</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-variable">solution</span>.<span class="token-method">fizzBuzz</span>(<span class="token-number">15</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; <span class="token-method">fizzBuzz</span>(<span class="token-type">int</span> <span class="token-variable">n</span>) {
+        <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; <span class="token-variable">answer</span> = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">value</span> = <span class="token-number">1</span>; <span class="token-variable">value</span> &lt;= <span class="token-variable">n</span>; <span class="token-variable">value</span>++) {
+            <span class="token-keyword">if</span> (<span class="token-variable">value</span> % <span class="token-number">3</span> == <span class="token-number">0</span> &amp;&amp; <span class="token-variable">value</span> % <span class="token-number">5</span> == <span class="token-number">0</span>) <span class="token-variable">answer</span>.<span class="token-method">add</span>(<span class="token-string">"FizzBuzz"</span>);
+            <span class="token-keyword">else</span> <span class="token-keyword">if</span> (<span class="token-variable">value</span> % <span class="token-number">3</span> == <span class="token-number">0</span>) <span class="token-variable">answer</span>.<span class="token-method">add</span>(<span class="token-string">"Fizz"</span>);
+            <span class="token-keyword">else</span> <span class="token-keyword">if</span> (<span class="token-variable">value</span> % <span class="token-number">5</span> == <span class="token-number">0</span>) <span class="token-variable">answer</span>.<span class="token-method">add</span>(<span class="token-string">"Buzz"</span>);
+            <span class="token-keyword">else</span> <span class="token-variable">answer</span>.<span class="token-method">add</span>(<span class="token-variable">value</span> + <span class="token-string">""</span>);
+        }
+        <span class="token-keyword">return</span> <span class="token-variable">answer</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> It performs a constant number of checks for each value.</p><p><strong>Space:</strong> The returned list stores n strings.</p></div>
+            </article>

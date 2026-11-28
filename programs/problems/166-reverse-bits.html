@@ -1,0 +1,18 @@
+<article class="problem" id="reverse-bits" data-source-order="166" data-topics="arrays">
+    <h3>166. Reverse Bits (LeetCode 190)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given a 32-bit unsigned integer, return the unsigned integer produced by reversing the order of all 32 binary bits.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>00000010100101000001111010011100</code></p><p><strong>Output:</strong> <code>00111001011110000010100101000000</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>00000000000000000000000000000001</code></p><p><strong>Output:</strong> <code>10000000000000000000000000000000</code></p></div></div>
+    <p><strong>Approach:</strong> Repeatedly append the current least-significant bit to the result, then unsigned-shift the input so its next bit becomes available.</p>
+    <pre><code class="language-java">public class ReverseBits {
+    public static int reverseBits(int value) {
+        int reversed = 0;
+        for (int i = 0; i &lt; 32; i++) {
+            reversed = (reversed &lt;&lt; 1) | (value &amp; 1);
+            value &gt;&gt;&gt;= 1;
+        }
+        return reversed;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(1)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The loop always performs exactly 32 bit operations.</p><p><strong>Space:</strong> Only the input and result integers are stored.</p></div>
+</article>

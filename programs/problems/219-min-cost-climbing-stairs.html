@@ -1,0 +1,21 @@
+<article class="problem" id="min-cost-climbing-stairs" data-source-order="219" data-topics="dynamic-programming arrays">
+    <h3>219. Min Cost Climbing Stairs (LeetCode 746)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Each step has a cost. Starting at step zero or one, and moving one or two steps at a time, find the smallest cost to reach just beyond the final step.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>cost = [10,15,20]</code></p><p><strong>Output:</strong> <code>15</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>cost = [1,100,1,1,1,100,1,1,100,1]</code></p><p><strong>Output:</strong> <code>6</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> The cheapest way to reach each position is its cost plus the cheaper of the two positions immediately before it.</p>
+    <pre><code class="language-java">public class MinCostClimbingStairs {
+    public int minCostClimbingStairs(int[] cost) {
+        int previousTwo = 0, previousOne = 0;
+        for (int i = 2; i &lt;= cost.length; i++) {
+            int current = Math.min(previousOne + cost[i - 1], previousTwo + cost[i - 2]);
+            previousTwo = previousOne; previousOne = current;
+        }
+        return previousOne;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each stair contributes to one DP transition.</p><p><strong>Space:</strong> Only the previous two DP costs are required.</p></div>
+</article>

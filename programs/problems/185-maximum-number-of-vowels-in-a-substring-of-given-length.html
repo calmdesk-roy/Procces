@@ -1,0 +1,23 @@
+<article class="problem" id="maximum-number-of-vowels-in-a-substring-of-given-length" data-source-order="185" data-topics="strings sliding-window">
+    <h3>185. Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the greatest number of vowels in any substring of a fixed length k.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = &quot;abciiidef&quot;, k = 3</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = &quot;aeiou&quot;, k = 2</code></p><p><strong>Output:</strong> <code>2</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Count vowels in the first window, then slide it one position at a time by removing the leaving letter and adding the entering letter.</p>
+    <pre><code class="language-java">public class MaximumVowelsInSubstring {
+    public int maxVowels(String s, int k) {
+        int current = 0, best = 0;
+        for (int i = 0; i &lt; s.length(); i++) {
+            if (isVowel(s.charAt(i))) current++;
+            if (i &gt;= k &amp;&amp; isVowel(s.charAt(i - k))) current--;
+            if (i &gt;= k - 1) best = Math.max(best, current);
+        }
+        return best;
+    }
+    private boolean isVowel(char ch) { return &quot;aeiou&quot;.indexOf(ch) &gt;= 0; }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each letter enters and leaves the moving window at most once.</p><p><strong>Space:</strong> Only the current and best counts are stored.</p></div>
+</article>

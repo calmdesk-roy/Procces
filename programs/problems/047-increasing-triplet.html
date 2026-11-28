@@ -1,0 +1,20 @@
+<article class="problem" id="increasing-triplet" data-source-order="47"><h3>47. Increasing Triplet Subsequence</h3><div class="problem-summary"><strong>Problem:</strong> Return whether there are indices <code>i &lt; j &lt; k</code> with increasing values.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,4,5]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[5,4,3,2,1]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div><p><strong>Approach:</strong> The source tracks the smallest possible first and second values; a later value larger than both completes a triplet.</p><pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">IncreasingTriplet</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">4</span>, <span class="token-number">5</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">IncreasingTriplet</span>().<span class="token-method">increasingTriplet</span>(numbers));
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">increasingTriplet</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">int</span> first = <span class="token-type">Integer</span>.MAX_VALUE, second = <span class="token-type">Integer</span>.MAX_VALUE;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> value : numbers) {
+            <span class="token-keyword">if</span> (value &lt;= first) {
+                first = value;
+            } <span class="token-keyword">else if</span> (value &lt;= second) {
+                second = value;
+            } <span class="token-keyword">else</span> {
+                <span class="token-keyword">return true</span>;
+            }
+        }
+        <span class="token-keyword">return false</span>;
+    }
+}</code></pre><div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> It scans the array once.</p><p><strong>Space:</strong> Only two candidate values are stored.</p></div></article>

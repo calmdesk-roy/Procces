@@ -1,0 +1,34 @@
+<article class="problem" id="lca-binary-tree" data-source-order="67">
+                <h3>67. Lowest Common Ancestor of a Binary Tree</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the lowest node that has both target nodes as descendants.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> tree <code>[3,5,1,6,2,0,8,null,null,7,4]</code>, <code>p = 5</code>, <code>q = 1</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> same tree, <code>p = 5</code>, <code>q = 4</code></p><p><strong>Output:</strong> <code>5</code></p></div></div>
+                <p><strong>Approach:</strong> The source recursively searches both sides. If each side finds one target, the current root is their lowest common ancestor.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">LowestCommonAncestorBinaryTree</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">TreeNode</span> left, right;
+
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">TreeNode</span> root = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">3</span>);
+        <span class="token-type">TreeNode</span> p = root.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">5</span>);
+        <span class="token-type">TreeNode</span> q = root.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">1</span>);
+        p.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">6</span>);
+        p.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">2</span>);
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">LowestCommonAncestorBinaryTree</span>().<span class="token-method">lowestCommonAncestor</span>(root, p, q).value);
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">TreeNode</span> <span class="token-method">lowestCommonAncestor</span>(<span class="token-type">TreeNode</span> root, <span class="token-type">TreeNode</span> p, <span class="token-type">TreeNode</span> q) {
+        <span class="token-keyword">if</span> (root == <span class="token-keyword">null</span> || root == p || root == q) <span class="token-keyword">return</span> root;
+        <span class="token-type">TreeNode</span> left = <span class="token-method">lowestCommonAncestor</span>(root.left, p, q);
+        <span class="token-type">TreeNode</span> right = <span class="token-method">lowestCommonAncestor</span>(root.right, p, q);
+        <span class="token-keyword">if</span> (left != <span class="token-keyword">null</span> &amp;&amp; right != <span class="token-keyword">null</span>) <span class="token-keyword">return</span> root;
+        <span class="token-keyword">return</span> left != <span class="token-keyword">null</span> ? left : right;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div><div class="complexity-reason"><p><strong>Time:</strong> In the worst case, recursive calls inspect every tree node.</p><p><strong>Space:</strong> Recursion uses one call per level, up to the tree height h.</p></div>
+            </article>

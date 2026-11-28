@@ -1,0 +1,26 @@
+<article class="problem" id="keys-and-rooms" data-source-order="207" data-topics="graphs dfs">
+    <h3>207. Keys and Rooms (LeetCode 841)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Rooms contain keys to other rooms. Starting in room zero, determine whether every room can be visited.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>rooms = [[1],[2],[3],[]]</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>rooms = [[1,3],[3,0,1],[2],[0]]</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Treat each room as a graph vertex and use DFS from room zero through every discovered key.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class KeysAndRooms {
+    public boolean canVisitAllRooms(List&lt;List&lt;Integer&gt;&gt; rooms) {
+        boolean[] seen = new boolean[rooms.size()];
+        visit(0, rooms, seen);
+        for (boolean roomSeen : seen) if (!roomSeen) return false;
+        return true;
+    }
+    private void visit(int room, List&lt;List&lt;Integer&gt;&gt; rooms, boolean[] seen) {
+        if (seen[room]) return;
+        seen[room] = true;
+        for (int key : rooms.get(room)) visit(key, rooms, seen);
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(V + E)</span><span><strong>Space</strong>O(V)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> DFS visits each room and follows each key edge once.</p><p><strong>Space:</strong> The visited array and recursion stack are bounded by the room count.</p></div>
+</article>

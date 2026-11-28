@@ -1,0 +1,25 @@
+<article class="problem" id="reverse-vowels-of-a-string" data-source-order="182" data-topics="strings two-pointers">
+    <h3>182. Reverse Vowels of a String (LeetCode 345)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Reverse only the vowels in a string while leaving every consonant and its position unchanged.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = &quot;hello&quot;</code></p><p><strong>Output:</strong> <code>&quot;holle&quot;</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = &quot;leetcode&quot;</code></p><p><strong>Output:</strong> <code>&quot;leotcede&quot;</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Use a pointer from each end. Move them inward until both point at vowels, then swap those vowels.</p>
+    <pre><code class="language-java">public class ReverseVowelsOfAString {
+    public String reverseVowels(String s) {
+        char[] letters = s.toCharArray();
+        int left = 0, right = letters.length - 1;
+        while (left &lt; right) {
+            while (left &lt; right &amp;&amp; !isVowel(letters[left])) left++;
+            while (left &lt; right &amp;&amp; !isVowel(letters[right])) right--;
+            char temp = letters[left]; letters[left] = letters[right]; letters[right] = temp;
+            left++; right--;
+        }
+        return new String(letters);
+    }
+    private boolean isVowel(char ch) { return &quot;aeiouAEIOU&quot;.indexOf(ch) &gt;= 0; }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The two pointers together cross the string once.</p><p><strong>Space:</strong> A character array is used so vowels can be swapped in place.</p></div>
+</article>

@@ -1,0 +1,18 @@
+<article class="problem" id="remove-duplicates-from-sorted-array-ii" data-source-order="228" data-topics="arrays two-pointers">
+    <h3>228. Remove Duplicates from Sorted Array II (LeetCode 80)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given a sorted array, remove extra duplicates in-place so each value occurs at most twice.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [1,1,1,2,2,3]</code></p><p><strong>Output:</strong> <code>return 5; prefix [1,1,2,2,3]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums = [0,0,1,1,1,1,2,3,3]</code></p><p><strong>Output:</strong> <code>return 7; prefix [0,0,1,1,2,3,3]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Keep the first two values. Every later value is allowed only when it differs from the value two output positions back.</p>
+    <pre><code class="language-java">public class RemoveDuplicatesFromSortedArrayII {
+    public int removeDuplicates(int[] nums) {
+        int write = 0;
+        for (int value : nums) if (write &lt; 2 || value != nums[write - 2]) nums[write++] = value;
+        return write;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each value is evaluated once.</p><p><strong>Space:</strong> The answer overwrites the input prefix without extra storage.</p></div>
+</article>

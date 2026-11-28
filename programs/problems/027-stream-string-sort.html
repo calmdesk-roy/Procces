@@ -1,0 +1,36 @@
+<article class="problem" id="stream-string-sort" data-source-order="27">
+                <h3>27. Sort Java String using Stream API</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Sort the characters of a string, or sort a list of strings, with Java streams.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"hello world"</code></p><p><strong>Output:</strong> <code>" dehllloorw"</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>["apple", "banana", "cherry", "date", "elderberry"]</code></p><p><strong>Output:</strong> the same alphabetically sorted list.</p></div>
+                </div>
+                <p><strong>Approach 1:</strong> The source splits the text into one-character strings, applies stream sorting, then joins them.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.stream.*;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">StringSorter</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">String</span> <span class="token-variable">input</span> = <span class="token-string">"hello world"</span>;
+        <span class="token-type">String</span> <span class="token-variable">sorted</span> = <span class="token-type">Stream</span>.<span class="token-method">of</span>(<span class="token-variable">input</span>.<span class="token-method">split</span>(<span class="token-string">""</span>))
+                .<span class="token-method">sorted</span>()
+                .<span class="token-method">collect</span>(<span class="token-type">Collectors</span>.<span class="token-method">joining</span>());
+        System.out.<span class="token-method">println</span>(<span class="token-string">"Sorted string: "</span> + <span class="token-variable">sorted</span>);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n log n)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Sorting n split character elements costs O(n log n).</p><p><strong>Space:</strong> Splitting, stream sorting, and joining hold character-sized intermediate/output data.</p></div>
+                <p><strong>Approach 2:</strong> The second source example streams a list, sorts it in natural (alphabetical) order, and collects it to a new list.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+<span class="token-keyword">import</span> java.util.stream.<span class="token-type">Collectors</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">WordSorter</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; <span class="token-variable">words</span> = <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-string">"apple"</span>, <span class="token-string">"banana"</span>, <span class="token-string">"cherry"</span>, <span class="token-string">"date"</span>, <span class="token-string">"elderberry"</span>);
+        <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; <span class="token-variable">sortedWords</span> = <span class="token-variable">words</span>.<span class="token-method">stream</span>().<span class="token-method">sorted</span>().<span class="token-method">collect</span>(<span class="token-type">Collectors</span>.<span class="token-method">toList</span>());
+        System.out.<span class="token-method">println</span>(<span class="token-string">"Sorted words: "</span> + <span class="token-variable">sortedWords</span>);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(w log w)</span><span><strong>Space</strong>O(w)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Sorting w list elements drives the O(w log w) work, excluding the cost of individual string comparisons.</p><p><strong>Space:</strong> Collecting produces a new list containing w references.</p></div>
+            </article>

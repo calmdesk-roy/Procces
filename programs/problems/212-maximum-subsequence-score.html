@@ -1,0 +1,27 @@
+<article class="problem" id="maximum-subsequence-score" data-source-order="212" data-topics="arrays heap greedy sorting">
+    <h3>212. Maximum Subsequence Score (LeetCode 2542)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Choose k matching positions from nums1 and nums2 to maximize the sum of chosen nums1 values multiplied by the minimum chosen nums2 value.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums1 = [1,3,3,2], nums2 = [2,1,3,4], k = 3</code></p><p><strong>Output:</strong> <code>12</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums1 = [4,2,3,1,1], nums2 = [7,5,10,9,6], k = 1</code></p><p><strong>Output:</strong> <code>30</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Process pairs by nums2 descending so the current nums2 is the candidate minimum. Keep the largest k nums1 values with a min-heap.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class MaximumSubsequenceScore {
+    public long maxScore(int[] nums1, int[] nums2, int k) {
+        Integer[] order = new Integer[nums1.length];
+        for (int i = 0; i &lt; order.length; i++) order[i] = i;
+        Arrays.sort(order, (a, b) -&gt; Integer.compare(nums2[b], nums2[a]));
+        PriorityQueue&lt;Integer&gt; chosen = new PriorityQueue&lt;&gt;(); long sum = 0, best = 0;
+        for (int i : order) {
+            chosen.offer(nums1[i]); sum += nums1[i];
+            if (chosen.size() &gt; k) sum -= chosen.poll();
+            if (chosen.size() == k) best = Math.max(best, sum * nums2[i]);
+        }
+        return best;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n log n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Sorting pairs dominates; heap updates add logarithmic work per pair.</p><p><strong>Space:</strong> The ordering array and heap together use linear extra storage.</p></div>
+</article>

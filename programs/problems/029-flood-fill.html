@@ -1,0 +1,45 @@
+<article class="problem" id="flood-fill" data-source-order="29">
+                <h3>29. Flood Fill</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Recolor the starting pixel and all four-directionally connected pixels of the same original color.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2</code></p><p><strong>Output:</strong> <code>[[2,2,2],[2,2,0],[2,0,1]]</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>image = [[0,0,0],[0,0,0]], sr = 0, sc = 0, color = 0</code></p><p><strong>Output:</strong> unchanged image.</p></div>
+                </div>
+                <figure class="source-visual">
+                    <img src="images/image33.png" alt="Flood Fill grid changing connected cells from 1 to 2">
+                    <figcaption>Source visual: connected cells of the original color are recolored.</figcaption>
+                </figure>
+                <p><strong>Approach:</strong> The source performs recursive depth-first fill. It first exits if the requested color already matches, preventing an infinite revisit cycle.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">FloodFill</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">int</span>[][] <span class="token-variable">image</span> = {{<span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">1</span>}, {<span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">0</span>}, {<span class="token-number">1</span>, <span class="token-number">0</span>, <span class="token-number">1</span>}};
+        <span class="token-type">FloodFill</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">FloodFill</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">deepToString</span>(<span class="token-variable">solution</span>.<span class="token-method">floodFill</span>(<span class="token-variable">image</span>, <span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">2</span>)));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">int</span>[][] <span class="token-method">floodFill</span>(<span class="token-type">int</span>[][] <span class="token-variable">image</span>, <span class="token-type">int</span> <span class="token-variable">startRow</span>, <span class="token-type">int</span> <span class="token-variable">startColumn</span>, <span class="token-type">int</span> <span class="token-variable">color</span>) {
+        <span class="token-keyword">if</span> (<span class="token-variable">image</span>[<span class="token-variable">startRow</span>][<span class="token-variable">startColumn</span>] == <span class="token-variable">color</span>) <span class="token-keyword">return</span> <span class="token-variable">image</span>;
+        <span class="token-method">fill</span>(<span class="token-variable">image</span>, <span class="token-variable">startRow</span>, <span class="token-variable">startColumn</span>, <span class="token-variable">image</span>[<span class="token-variable">startRow</span>][<span class="token-variable">startColumn</span>], <span class="token-variable">color</span>);
+        <span class="token-keyword">return</span> <span class="token-variable">image</span>;
+    }
+
+    <span class="token-keyword">private</span> <span class="token-keyword">void</span> <span class="token-method">fill</span>(<span class="token-type">int</span>[][] <span class="token-variable">image</span>, <span class="token-type">int</span> <span class="token-variable">row</span>, <span class="token-type">int</span> <span class="token-variable">column</span>, <span class="token-type">int</span> <span class="token-variable">originalColor</span>, <span class="token-type">int</span> <span class="token-variable">newColor</span>) {
+        <span class="token-keyword">if</span> (
+            <span class="token-variable">row</span> &lt; <span class="token-number">0</span> || <span class="token-variable">row</span> &gt;= <span class="token-variable">image</span>.length ||
+            <span class="token-variable">column</span> &lt; <span class="token-number">0</span> || <span class="token-variable">column</span> &gt;= <span class="token-variable">image</span>[<span class="token-number">0</span>].length ||
+            <span class="token-variable">image</span>[<span class="token-variable">row</span>][<span class="token-variable">column</span>] != <span class="token-variable">originalColor</span>
+        ) {
+            <span class="token-keyword">return</span>;
+        }
+        <span class="token-variable">image</span>[<span class="token-variable">row</span>][<span class="token-variable">column</span>] = <span class="token-variable">newColor</span>;
+        <span class="token-method">fill</span>(<span class="token-variable">image</span>, <span class="token-variable">row</span> + <span class="token-number">1</span>, <span class="token-variable">column</span>, <span class="token-variable">originalColor</span>, <span class="token-variable">newColor</span>);
+        <span class="token-method">fill</span>(<span class="token-variable">image</span>, <span class="token-variable">row</span> - <span class="token-number">1</span>, <span class="token-variable">column</span>, <span class="token-variable">originalColor</span>, <span class="token-variable">newColor</span>);
+        <span class="token-method">fill</span>(<span class="token-variable">image</span>, <span class="token-variable">row</span>, <span class="token-variable">column</span> + <span class="token-number">1</span>, <span class="token-variable">originalColor</span>, <span class="token-variable">newColor</span>);
+        <span class="token-method">fill</span>(<span class="token-variable">image</span>, <span class="token-variable">row</span>, <span class="token-variable">column</span> - <span class="token-number">1</span>, <span class="token-variable">originalColor</span>, <span class="token-variable">newColor</span>);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(m × n)</span><span><strong>Space</strong>O(m × n)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> In the largest connected region, each of the m × n pixels is recolored and visited once.</p><p><strong>Space:</strong> The recursive call stack can grow to the size of that region in the worst case.</p></div>
+            </article>

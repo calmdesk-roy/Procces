@@ -1,0 +1,27 @@
+<article class="problem" id="total-cost-to-hire-k-workers" data-source-order="213" data-topics="arrays heap">
+    <h3>213. Total Cost to Hire K Workers (LeetCode 2462)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Hire k workers with the lowest cost visible among up to candidates workers at each end of the list, breaking equal costs by smaller position. Return the total cost.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>costs = [17,12,10,2,7,2,11,20,8], k = 3, candidates = 4</code></p><p><strong>Output:</strong> <code>11</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>costs = [1,2,4,1], k = 3, candidates = 3</code></p><p><strong>Output:</strong> <code>4</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Maintain a min-heap for the available workers from each end and replenish the side whose worker was hired.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class TotalCostToHireKWorkers {
+    public long totalCost(int[] costs, int k, int candidates) {
+        PriorityQueue&lt;Integer&gt; left = new PriorityQueue&lt;&gt;(), right = new PriorityQueue&lt;&gt;();
+        int i = 0, j = costs.length - 1;
+        while (i &lt;= j &amp;&amp; left.size() &lt; candidates) left.offer(costs[i++]);
+        while (i &lt;= j &amp;&amp; right.size() &lt; candidates) right.offer(costs[j--]);
+        long total = 0;
+        while (k-- &gt; 0) {
+            if (right.isEmpty() || (!left.isEmpty() &amp;&amp; left.peek() &lt;= right.peek())) { total += left.poll(); if (i &lt;= j) left.offer(costs[i++]); }
+            else { total += right.poll(); if (i &lt;= j) right.offer(costs[j--]); }
+        }
+        return total;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O((n + k) log c)</span><span><strong>Space</strong>O(c)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> At most n values enter a heap and each of k hires performs heap work; c is the candidates bound.</p><p><strong>Space:</strong> The two heaps hold at most about 2c currently eligible costs.</p></div>
+</article>

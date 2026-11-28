@@ -1,0 +1,53 @@
+<article class="problem" id="spiral-matrix" data-source-order="94">
+                <h3>94. Spiral Matrix</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The source provides the statement and visuals but no code; this visits each matrix cell once using shrinking boundaries.</div>
+                <div class="source-visual-gallery"><figure class="source-visual"><img src="images/image56.jpg" alt="Three by three matrix numbered in clockwise spiral order"><figcaption>Source visual: clockwise traversal of a 3 × 3 matrix.</figcaption></figure><figure class="source-visual"><img src="images/image1.jpg" alt="Three by four matrix numbered in clockwise spiral order"><figcaption>Source visual: clockwise traversal of a rectangular matrix.</figcaption></figure></div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[1,2,3],[4,5,6],[7,8,9]]</code></p><p><strong>Output:</strong> <code>[1,2,3,6,9,8,7,4,5]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[1,2,3,4],[5,6,7,8],[9,10,11,12]]</code></p><p><strong>Output:</strong> <code>[1,2,3,4,8,12,11,10,9,5,6,7]</code></p></div></div>
+                <p><strong>Approach:</strong> Traverse the top row, right column, bottom row, and left column, then move each boundary inward.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">SpiralMatrix</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[][] matrix = {{<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>}, {<span class="token-number">4</span>, <span class="token-number">5</span>, <span class="token-number">6</span>}, {<span class="token-number">7</span>, <span class="token-number">8</span>, <span class="token-number">9</span>}};
+        System.out.<span class="token-method">println</span>(<span class="token-method">spiralOrder</span>(matrix));
+    }
+
+    <span class="token-keyword">public static</span> <span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt; <span class="token-method">spiralOrder</span>(<span class="token-type">int</span>[][] matrix) {
+        <span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt; order = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+        <span class="token-keyword">if</span> (matrix == <span class="token-keyword">null</span> || matrix.length == <span class="token-number">0</span>) {
+            <span class="token-keyword">return</span> order;
+        }
+
+        <span class="token-type">int</span> top = <span class="token-number">0</span>, bottom = matrix.length - <span class="token-number">1</span>;
+        <span class="token-type">int</span> left = <span class="token-number">0</span>, right = matrix[<span class="token-number">0</span>].length - <span class="token-number">1</span>;
+
+        <span class="token-keyword">while</span> (top &lt;= bottom &amp;&amp; left &lt;= right) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = left; column &lt;= right; column++) {
+                order.<span class="token-method">add</span>(matrix[top][column]);
+            }
+            top++;
+
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> row = top; row &lt;= bottom; row++) {
+                order.<span class="token-method">add</span>(matrix[row][right]);
+            }
+            right--;
+
+            <span class="token-keyword">if</span> (top &lt;= bottom) {
+                <span class="token-keyword">for</span> (<span class="token-type">int</span> column = right; column &gt;= left; column--) {
+                    order.<span class="token-method">add</span>(matrix[bottom][column]);
+                }
+                bottom--;
+            }
+            <span class="token-keyword">if</span> (left &lt;= right) {
+                <span class="token-keyword">for</span> (<span class="token-type">int</span> row = bottom; row &gt;= top; row--) {
+                    order.<span class="token-method">add</span>(matrix[row][left]);
+                }
+                left++;
+            }
+        }
+        <span class="token-keyword">return</span> order;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(mn)</span><span><strong>Space</strong>O(1) excluding output</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each of the m × n cells is added to the output exactly once.</p><p><strong>Space:</strong> The traversal uses four boundary indices; the returned list accounts for O(mn) output storage.</p></div>
+            </article>

@@ -1,0 +1,24 @@
+<article class="problem" id="text-justification" data-source-order="237" data-topics="strings greedy">
+    <h3>237. Text Justification (LeetCode 68)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Pack words into lines of maxWidth, fully justifying all but the final line, which is left-justified.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>words = [&quot;This&quot;,&quot;is&quot;,&quot;an&quot;,&quot;example&quot;,&quot;of&quot;,&quot;text&quot;,&quot;justification.&quot;], maxWidth = 16</code></p><p><strong>Output:</strong> <code>[&quot;This    is    an&quot;,&quot;example  of text&quot;,&quot;justification.  &quot;]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>words = [&quot;What&quot;,&quot;must&quot;,&quot;be&quot;,&quot;acknowledgment&quot;,&quot;shall&quot;,&quot;be&quot;], maxWidth = 16</code></p><p><strong>Output:</strong> <code>[&quot;What   must   be&quot;,&quot;acknowledgment  &quot;,&quot;shall be        &quot;]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Greedily take the largest fitting group, then spread spaces as evenly as possible across its gaps.</p>
+    <pre><code class="language-java">import java.util.*;
+public class TextJustification {
+    public List&lt;String&gt; fullJustify(String[] words, int width) {
+        List&lt;String&gt; result = new ArrayList&lt;&gt;();
+        for (int start = 0; start &lt; words.length;) {
+            int end = start + 1, letters = words[start].length();
+            while (end &lt; words.length &amp;&amp; letters + words[end].length() + end - start &lt;= width) letters += words[end++].length();
+            int gaps = end - start - 1; StringBuilder line = new StringBuilder();
+            for (int i = start; i &lt; end; i++) { line.append(words[i]); if (i &lt; end - 1) { int spaces = end == words.length ? 1 : (width - letters) / gaps + (i - start &lt; (width - letters) % gaps ? 1 : 0); line.append(&quot; &quot;.repeat(spaces)); } }
+            while (line.length() &lt; width) line.append(' '); result.add(line.toString()); start = end;
+        } return result;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(total characters)</span><span><strong>Space</strong>O(width) excluding output</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every word and generated space is processed once.</p><p><strong>Space:</strong> A builder holds one line before it is returned.</p></div>
+</article>

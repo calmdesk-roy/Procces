@@ -1,0 +1,21 @@
+<article class="problem" id="removing-stars-from-a-string" data-source-order="193" data-topics="strings stack">
+    <h3>193. Removing Stars From a String (LeetCode 2390)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Process a string containing stars. Each star removes itself and the closest non-removed letter to its left; return the remaining string.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = &quot;leet**cod*e&quot;</code></p><p><strong>Output:</strong> <code>&quot;lecoe&quot;</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = &quot;erase*****&quot;</code></p><p><strong>Output:</strong> <code>&quot;&quot;</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Use a string builder as a stack: add letters and remove its final letter when a star appears.</p>
+    <pre><code class="language-java">public class RemovingStarsFromAString {
+    public String removeStars(String s) {
+        StringBuilder kept = new StringBuilder();
+        for (char ch : s.toCharArray()) {
+            if (ch == '*') kept.deleteCharAt(kept.length() - 1);
+            else kept.append(ch);
+        }
+        return kept.toString();
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each input symbol is added or removes one final symbol once.</p><p><strong>Space:</strong> The builder can contain all surviving letters.</p></div>
+</article>

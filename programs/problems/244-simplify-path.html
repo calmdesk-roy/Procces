@@ -1,0 +1,19 @@
+<article class="problem" id="simplify-path" data-source-order="244" data-topics="strings stack">
+    <h3>244. Simplify Path (LeetCode 71)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Convert an absolute Unix path to canonical form by resolving repeated slashes, . and ..</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>path = &quot;/home/&quot;</code></p><p><strong>Output:</strong> <code>&quot;/home&quot;</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>path = &quot;/../&quot;</code></p><p><strong>Output:</strong> <code>&quot;/&quot;</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Use a stack of directory names: ignore dots, pop for .., and push ordinary names.</p>
+    <pre><code class="language-java">import java.util.*;
+public class SimplifyPath {
+    public String simplifyPath(String path) {
+        Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();
+        for (String part : path.split(&quot;/&quot;)) { if (part.equals(&quot;&quot;) || part.equals(&quot;.&quot;)) continue; if (part.equals(&quot;..&quot;)) { if (!stack.isEmpty()) stack.removeLast(); } else stack.addLast(part); }
+        return &quot;/&quot; + String.join(&quot;/&quot;, stack);
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every path component is read once.</p><p><strong>Space:</strong> The stack holds the surviving canonical directories.</p></div>
+</article>

@@ -1,0 +1,18 @@
+<article class="problem" id="missing-number" data-source-order="156" data-topics="arrays">
+    <h3>156. Missing Number (LeetCode 268)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given n distinct numbers drawn from the inclusive range 0 through n, return the one value from that range that is missing.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3,0,1]</code></p><p><strong>Output:</strong> <code>2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[0,1]</code></p><p><strong>Output:</strong> <code>2</code></p></div></div>
+    <p><strong>Approach:</strong> XOR every array value with every expected value from 0 through n. Equal values cancel, leaving only the missing value.</p>
+    <pre><code class="language-java">public class MissingNumber {
+    public static int missingNumber(int[] numbers) {
+        int missing = numbers.length;
+        for (int i = 0; i &lt; numbers.length; i++) {
+            missing ^= i;
+            missing ^= numbers[i];
+        }
+        return missing;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The loop visits each array value once.</p><p><strong>Space:</strong> XOR accumulation uses one integer regardless of input length.</p></div>
+</article>

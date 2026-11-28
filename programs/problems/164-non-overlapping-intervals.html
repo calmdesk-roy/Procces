@@ -1,0 +1,21 @@
+<article class="problem" id="non-overlapping-intervals" data-source-order="164" data-topics="arrays">
+    <h3>164. Non-overlapping Intervals (LeetCode 435)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given intervals, return the fewest intervals that must be removed so every remaining interval is non-overlapping.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[1,2],[2,3],[3,4],[1,3]]</code></p><p><strong>Output:</strong> <code>1</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[1,2],[1,2],[1,2]]</code></p><p><strong>Output:</strong> <code>2</code></p></div></div>
+    <p><strong>Approach:</strong> Sort by ending position and keep the interval that ends first whenever possible. An interval beginning before the kept end overlaps and must be removed.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class NonOverlappingIntervals {
+    public static int eraseOverlapIntervals(int[][] intervals) {
+        Arrays.sort(intervals, Comparator.comparingInt(interval -&gt; interval[1]));
+        int removals = 0, end = intervals[0][1];
+        for (int i = 1; i &lt; intervals.length; i++) {
+            if (intervals[i][0] &lt; end) removals++;
+            else end = intervals[i][1];
+        }
+        return removals;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n log n)</span><span><strong>Space</strong>O(log n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Sorting dominates; the final scan is linear.</p><p><strong>Space:</strong> Java's object-array sort may use logarithmic stack space; the scan itself is constant space.</p></div>
+</article>

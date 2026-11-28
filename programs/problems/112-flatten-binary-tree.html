@@ -1,0 +1,49 @@
+<article class="problem" id="flatten-binary-tree" data-source-order="112">
+                <h3>112. Flatten Binary Tree to Linked List</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; reverse-preorder traversal rewires the tree in place.</div>
+                <figure class="source-visual"><img src="images/image29.jpg" alt="Binary tree flattened into a right-child linked list"><figcaption>Source visual: preorder nodes are connected through right pointers.</figcaption></figure>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,5,3,4,null,6]</code></p><p><strong>Output:</strong> <code>1 → 2 → 3 → 4 → 5 → 6</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[]</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
+                <p><strong>Approach:</strong> Visit right, then left, so the already-processed node can become the current node’s next right child.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">FlattenBinaryTree</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">TreeNode</span> left, right;
+
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">private</span> <span class="token-type">TreeNode</span> previous;
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">TreeNode</span> root = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">1</span>);
+        root.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">2</span>);
+        root.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">5</span>);
+        root.left.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">3</span>);
+        root.left.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">4</span>);
+        <span class="token-keyword">new</span> <span class="token-type">FlattenBinaryTree</span>().<span class="token-method">flatten</span>(root);
+        <span class="token-method">printRightChain</span>(root);
+    }
+
+    <span class="token-keyword">public void</span> <span class="token-method">flatten</span>(<span class="token-type">TreeNode</span> root) {
+        <span class="token-keyword">if</span> (root == <span class="token-keyword">null</span>) {
+            <span class="token-keyword">return</span>;
+        }
+        <span class="token-method">flatten</span>(root.right);
+        <span class="token-method">flatten</span>(root.left);
+        root.right = previous;
+        root.left = <span class="token-keyword">null</span>;
+        previous = root;
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">printRightChain</span>(<span class="token-type">TreeNode</span> node) {
+        <span class="token-keyword">while</span> (node != <span class="token-keyword">null</span>) {
+            System.out.<span class="token-method">print</span>(node.value + <span class="token-string">" "</span>);
+            node = node.right;
+        }
+        System.out.<span class="token-method">println</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Reverse-preorder traversal processes every tree node once.</p><p><strong>Space:</strong> The only non-output storage is the recursion stack, up to tree height h.</p></div>
+            </article>

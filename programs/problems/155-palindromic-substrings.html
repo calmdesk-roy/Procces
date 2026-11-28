@@ -1,0 +1,28 @@
+<article class="problem" id="palindromic-substrings" data-source-order="155" data-topics="strings dynamic-programming">
+    <h3>155. Palindromic Substrings (LeetCode 647)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given a string, count all contiguous substrings that are palindromes. Substrings with different start or end positions count separately even when their text is the same.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"abc"</code></p><p><strong>Output:</strong> <code>3</code></p><p><strong>Explanation:</strong> The single-character substrings are palindromes.</p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"aaa"</code></p><p><strong>Output:</strong> <code>6</code></p></div></div>
+    <p><strong>Approach:</strong> Every palindrome has a centre. Expand from each character for odd lengths and from each gap for even lengths, counting every successful expansion.</p>
+    <pre><code class="language-java">public class PalindromicSubstrings {
+    public static int countSubstrings(String text) {
+        int count = 0;
+        for (int i = 0; i &lt; text.length(); i++) {
+            count += expand(text, i, i);
+            count += expand(text, i, i + 1);
+        }
+        return count;
+    }
+
+    private static int expand(String text, int left, int right) {
+        int count = 0;
+        while (left &gt;= 0 &amp;&amp; right &lt; text.length() &amp;&amp; text.charAt(left) == text.charAt(right)) {
+            count++;
+            left--;
+            right++;
+        }
+        return count;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> There are 2n - 1 centres, and an expansion can inspect O(n) characters.</p><p><strong>Space:</strong> Expansion uses only two pointers and a counter.</p></div>
+</article>

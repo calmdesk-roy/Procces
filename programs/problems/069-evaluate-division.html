@@ -1,0 +1,64 @@
+<article class="problem" id="evaluate-division" data-source-order="69">
+                <h3>69. Evaluate Division</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Evaluate variable-division queries from given equations and their numeric ratios.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>a/b = 2.0, b/c = 3.0; query a/c</code></p><p><strong>Output:</strong> <code>6.0</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> query <code>a/e</code> when <code>e</code> is unknown</p><p><strong>Output:</strong> <code>-1.0</code></p></div></div>
+                <p><strong>Approach:</strong> The source builds a weighted bidirectional graph, then uses DFS to multiply edge weights along a query path.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">HashMap</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Map</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Set</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">EvaluateDivision</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt;&gt; equations = <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-string">"a"</span>, <span class="token-string">"b"</span>), <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-string">"b"</span>, <span class="token-string">"c"</span>));
+        <span class="token-type">double</span>[] values = {<span class="token-number">2.0</span>, <span class="token-number">3.0</span>};
+        <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt;&gt; queries = <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(
+            <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-string">"a"</span>, <span class="token-string">"c"</span>),
+            <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-string">"b"</span>, <span class="token-string">"a"</span>),
+            <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-string">"a"</span>, <span class="token-string">"e"</span>)
+        );
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">toString</span>(<span class="token-keyword">new</span> <span class="token-type">EvaluateDivision</span>().<span class="token-method">calcEquation</span>(equations, values, queries)));
+    }
+
+    <span class="token-keyword">private</span> <span class="token-type">Map</span>&lt;<span class="token-type">String</span>, <span class="token-type">Map</span>&lt;<span class="token-type">String</span>, <span class="token-type">Double</span>&gt;&gt; <span class="token-method">makeGraph</span>(<span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt;&gt; equations, <span class="token-type">double</span>[] values) {
+        <span class="token-type">Map</span>&lt;<span class="token-type">String</span>, <span class="token-type">Map</span>&lt;<span class="token-type">String</span>, <span class="token-type">Double</span>&gt;&gt; graph = <span class="token-keyword">new</span> <span class="token-type">HashMap</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; equations.<span class="token-method">size</span>(); i++) {
+            <span class="token-type">String</span> from = equations.<span class="token-method">get</span>(i).<span class="token-method">get</span>(<span class="token-number">0</span>);
+            <span class="token-type">String</span> to = equations.<span class="token-method">get</span>(i).<span class="token-method">get</span>(<span class="token-number">1</span>);
+            graph.<span class="token-method">putIfAbsent</span>(from, <span class="token-keyword">new</span> <span class="token-type">HashMap</span>&lt;&gt;());
+            graph.<span class="token-method">get</span>(from).<span class="token-method">put</span>(to, values[i]);
+            graph.<span class="token-method">putIfAbsent</span>(to, <span class="token-keyword">new</span> <span class="token-type">HashMap</span>&lt;&gt;());
+            graph.<span class="token-method">get</span>(to).<span class="token-method">put</span>(from, <span class="token-number">1</span> / values[i]);
+        }
+        <span class="token-keyword">return</span> graph;
+    }
+
+    <span class="token-keyword">public double</span>[] <span class="token-method">calcEquation</span>(<span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt;&gt; equations, <span class="token-type">double</span>[] values, <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt;&gt; queries) {
+        <span class="token-type">Map</span>&lt;<span class="token-type">String</span>, <span class="token-type">Map</span>&lt;<span class="token-type">String</span>, <span class="token-type">Double</span>&gt;&gt; graph = <span class="token-method">makeGraph</span>(equations, values);
+        <span class="token-type">double</span>[] answer = <span class="token-keyword">new double</span>[queries.<span class="token-method">size</span>()];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; queries.<span class="token-method">size</span>(); i++) {
+            answer[i] = <span class="token-method">dfs</span>(queries.<span class="token-method">get</span>(i).<span class="token-method">get</span>(<span class="token-number">0</span>), queries.<span class="token-method">get</span>(i).<span class="token-method">get</span>(<span class="token-number">1</span>), <span class="token-keyword">new</span> <span class="token-type">HashSet</span>&lt;&gt;(), graph);
+        }
+        <span class="token-keyword">return</span> answer;
+    }
+
+    <span class="token-keyword">public double</span> <span class="token-method">dfs</span>(
+        <span class="token-type">String</span> source, <span class="token-type">String</span> destination, <span class="token-type">Set</span>&lt;<span class="token-type">String</span>&gt; visited,
+        <span class="token-type">Map</span>&lt;<span class="token-type">String</span>, <span class="token-type">Map</span>&lt;<span class="token-type">String</span>, <span class="token-type">Double</span>&gt;&gt; graph
+    ) {
+        <span class="token-keyword">if</span> (!graph.<span class="token-method">containsKey</span>(source)) <span class="token-keyword">return</span> -<span class="token-number">1.0</span>;
+        <span class="token-keyword">if</span> (graph.<span class="token-method">get</span>(source).<span class="token-method">containsKey</span>(destination)) <span class="token-keyword">return</span> graph.<span class="token-method">get</span>(source).<span class="token-method">get</span>(destination);
+        visited.<span class="token-method">add</span>(source);
+        <span class="token-keyword">for</span> (<span class="token-type">Map.Entry</span>&lt;<span class="token-type">String</span>, <span class="token-type">Double</span>&gt; neighbor : graph.<span class="token-method">get</span>(source).<span class="token-method">entrySet</span>()) {
+            <span class="token-keyword">if</span> (!visited.<span class="token-method">contains</span>(neighbor.<span class="token-method">getKey</span>())) {
+                <span class="token-type">double</span> weight = <span class="token-method">dfs</span>(neighbor.<span class="token-method">getKey</span>(), destination, visited, graph);
+                <span class="token-keyword">if</span> (weight != -<span class="token-number">1.0</span>) <span class="token-keyword">return</span> neighbor.<span class="token-method">getValue</span>() * weight;
+            }
+        }
+        <span class="token-keyword">return</span> -<span class="token-number">1.0</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(q × (v + e))</span><span><strong>Space</strong>O(v + e)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Graph construction is O(e); each of q DFS queries can visit every vertex and edge in the worst case.</p><p><strong>Space:</strong> The graph holds both directions of each equation, while DFS keeps a visited set and call stack.</p></div>
+            </article>

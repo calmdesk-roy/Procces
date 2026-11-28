@@ -1,0 +1,56 @@
+<article class="problem" id="queue-using-stacks" data-source-order="43">
+                <h3>43. Implement Queue using Stacks</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Implement FIFO queue operations with two stacks.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>push(1), push(2), peek(), pop(), empty()</code></p><p><strong>Output:</strong> <code>1, 1, false</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>push(4), pop(), empty()</code></p><p><strong>Output:</strong> <code>4, true</code></p></div></div>
+                <p><strong>Approach:</strong> The source pushes into an input stack. When output is empty, it transfers all input values, reversing their order so the oldest is on top.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Stack</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">QueueUsingStacks</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">MyQueue</span> queue = <span class="token-keyword">new</span> <span class="token-type">MyQueue</span>();
+        queue.<span class="token-method">push</span>(<span class="token-number">1</span>);
+        queue.<span class="token-method">push</span>(<span class="token-number">2</span>);
+        System.out.<span class="token-method">println</span>(queue.<span class="token-method">peek</span>());
+        System.out.<span class="token-method">println</span>(queue.<span class="token-method">pop</span>());
+        System.out.<span class="token-method">println</span>(queue.<span class="token-method">empty</span>());
+    }
+
+    <span class="token-keyword">static class</span> <span class="token-type">MyQueue</span> {
+        <span class="token-keyword">private</span> <span class="token-type">Stack</span>&lt;<span class="token-type">Integer</span>&gt; input;
+        <span class="token-keyword">private</span> <span class="token-type">Stack</span>&lt;<span class="token-type">Integer</span>&gt; output;
+
+        <span class="token-keyword">public</span> <span class="token-method">MyQueue</span>() {
+            input = <span class="token-keyword">new</span> <span class="token-type">Stack</span>&lt;&gt;();
+            output = <span class="token-keyword">new</span> <span class="token-type">Stack</span>&lt;&gt;();
+        }
+
+        <span class="token-keyword">public void</span> <span class="token-method">push</span>(<span class="token-type">int</span> value) {
+            input.<span class="token-method">push</span>(value);
+        }
+
+        <span class="token-keyword">public int</span> <span class="token-method">pop</span>() {
+            <span class="token-comment">// Transfer only when no front value is ready in output.</span>
+            <span class="token-keyword">if</span> (output.<span class="token-method">isEmpty</span>()) {
+                <span class="token-keyword">while</span> (!input.<span class="token-method">isEmpty</span>()) {
+                    output.<span class="token-method">push</span>(input.<span class="token-method">pop</span>());
+                }
+            }
+            <span class="token-keyword">return</span> output.<span class="token-method">pop</span>();
+        }
+
+        <span class="token-keyword">public int</span> <span class="token-method">peek</span>() {
+            <span class="token-keyword">if</span> (output.<span class="token-method">isEmpty</span>()) {
+                <span class="token-keyword">while</span> (!input.<span class="token-method">isEmpty</span>()) {
+                    output.<span class="token-method">push</span>(input.<span class="token-method">pop</span>());
+                }
+            }
+            <span class="token-keyword">return</span> output.<span class="token-method">peek</span>();
+        }
+
+        <span class="token-keyword">public boolean</span> <span class="token-method">empty</span>() {
+            <span class="token-keyword">return</span> input.<span class="token-method">isEmpty</span>() &amp;&amp; output.<span class="token-method">isEmpty</span>();
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>amortized O(1)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each value moves from input to output no more than once, making operations amortized O(1).</p><p><strong>Space:</strong> The two stacks together store n values.</p></div>
+            </article>

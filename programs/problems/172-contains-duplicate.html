@@ -1,0 +1,16 @@
+<article class="problem" id="contains-duplicate" data-source-order="172" data-topics="arrays">
+    <h3>172. Contains Duplicate (LeetCode 217)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given an integer array, return whether any value occurs at least twice.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,1]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,3,4]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+    <p><strong>Approach:</strong> Insert values into a hash set. The first insertion that fails proves a duplicate exists.</p>
+    <pre><code class="language-java">import java.util.*;
+public class ContainsDuplicate {
+    public static boolean containsDuplicate(int[] values) {
+        Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+        for (int value : values) if (!seen.add(value)) return true;
+        return false;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each value is checked and inserted once on average.</p><p><strong>Space:</strong> The set can hold every distinct input value.</p></div>
+</article>

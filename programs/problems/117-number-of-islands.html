@@ -1,0 +1,47 @@
+<article class="problem" id="number-of-islands" data-source-order="117">
+                <h3>117. Number of Islands</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Count connected groups of land cells in a grid of <code>'1'</code> land and <code>'0'</code> water.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[1,1,1,1,0],[1,1,0,1,0],[1,1,0,0,0],[0,0,0,0,0]]</code></p><p><strong>Output:</strong> <code>1</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[1,1,0,0,0],[1,1,0,0,0],[0,0,1,0,0],[0,0,0,1,1]]</code></p><p><strong>Output:</strong> <code>3</code></p></div></div>
+                <p><strong>Approach:</strong> The source scans every cell. When it finds land, depth-first search changes its whole connected component to water before increasing the island count.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">NumberOfIslands</span> {
+    <span class="token-keyword">private int</span> rows;
+    <span class="token-keyword">private int</span> columns;
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">char</span>[][] grid = {
+            {<span class="token-string">'1'</span>, <span class="token-string">'1'</span>, <span class="token-string">'1'</span>, <span class="token-string">'1'</span>, <span class="token-string">'0'</span>},
+            {<span class="token-string">'1'</span>, <span class="token-string">'1'</span>, <span class="token-string">'0'</span>, <span class="token-string">'1'</span>, <span class="token-string">'0'</span>},
+            {<span class="token-string">'1'</span>, <span class="token-string">'1'</span>, <span class="token-string">'0'</span>, <span class="token-string">'0'</span>, <span class="token-string">'0'</span>},
+            {<span class="token-string">'0'</span>, <span class="token-string">'0'</span>, <span class="token-string">'0'</span>, <span class="token-string">'0'</span>, <span class="token-string">'0'</span>}
+        };
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">NumberOfIslands</span>().<span class="token-method">numIslands</span>(grid));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">numIslands</span>(<span class="token-type">char</span>[][] grid) {
+        <span class="token-type">int</span> islandCount = <span class="token-number">0</span>;
+        rows = grid.length;
+        <span class="token-keyword">if</span> (rows == <span class="token-number">0</span>) <span class="token-keyword">return</span> <span class="token-number">0</span>;
+        columns = grid[<span class="token-number">0</span>].length;
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">0</span>; row &lt; rows; row++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">0</span>; column &lt; columns; column++) {
+                <span class="token-keyword">if</span> (grid[row][column] == <span class="token-string">'1'</span>) {
+                    <span class="token-method">markIsland</span>(grid, row, column);
+                    islandCount++;
+                }
+            }
+        }
+        <span class="token-keyword">return</span> islandCount;
+    }
+
+    <span class="token-keyword">private void</span> <span class="token-method">markIsland</span>(<span class="token-type">char</span>[][] grid, <span class="token-type">int</span> row, <span class="token-type">int</span> column) {
+        <span class="token-keyword">if</span> (row &lt; <span class="token-number">0</span> || column &lt; <span class="token-number">0</span> || row &gt;= rows || column &gt;= columns || grid[row][column] != <span class="token-string">'1'</span>) <span class="token-keyword">return</span>;
+        grid[row][column] = <span class="token-string">'0'</span>;
+        <span class="token-method">markIsland</span>(grid, row + <span class="token-number">1</span>, column);
+        <span class="token-method">markIsland</span>(grid, row - <span class="token-number">1</span>, column);
+        <span class="token-method">markIsland</span>(grid, row, column + <span class="token-number">1</span>);
+        <span class="token-method">markIsland</span>(grid, row, column - <span class="token-number">1</span>);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(mn)</span><span><strong>Space</strong>O(mn)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The grid scan and DFS together visit each cell at most once after it is changed from land to water.</p><p><strong>Space:</strong> In the worst case, recursive DFS can keep a call stack for all land cells in the grid.</p></div>
+            </article>

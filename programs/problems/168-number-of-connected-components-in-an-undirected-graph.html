@@ -1,0 +1,21 @@
+<article class="problem" id="number-of-connected-components-in-an-undirected-graph" data-source-order="168" data-topics="graphs">
+    <h3>168. Number of Connected Components in an Undirected Graph (LeetCode 323)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given n nodes and undirected edges, return the number of connected components: groups of nodes reachable from one another.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 5, edges = [[0,1],[1,2],[3,4]]</code></p><p><strong>Output:</strong> <code>2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 5, edges = [[0,1],[1,2],[2,3],[3,4]]</code></p><p><strong>Output:</strong> <code>1</code></p></div></div>
+    <p><strong>Approach:</strong> Begin with n separate components. Union two endpoints only when their roots differ; each successful union reduces the component count by one.</p>
+    <pre><code class="language-java">public class ConnectedComponents {
+    public static int countComponents(int n, int[][] edges) {
+        int[] parent = new int[n];
+        for (int i = 0; i &lt; n; i++) parent[i] = i;
+        int components = n;
+        for (int[] edge : edges) {
+            int first = find(parent, edge[0]), second = find(parent, edge[1]);
+            if (first != second) { parent[first] = second; components--; }
+        }
+        return components;
+    }
+    private static int find(int[] parent, int node) { return parent[node] == node ? node : (parent[node] = find(parent, parent[node])); }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n + e α(n))</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Initialization is linear and each path-compressed union operation is amortized near constant time.</p><p><strong>Space:</strong> One parent entry is stored for every node.</p></div>
+</article>

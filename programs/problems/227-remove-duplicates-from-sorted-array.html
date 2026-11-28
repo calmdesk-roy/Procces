@@ -1,0 +1,19 @@
+<article class="problem" id="remove-duplicates-from-sorted-array" data-source-order="227" data-topics="arrays two-pointers">
+    <h3>227. Remove Duplicates from Sorted Array (LeetCode 26)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given a sorted array, remove duplicates in-place so each value appears once and return the number of unique values.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [1,1,2]</code></p><p><strong>Output:</strong> <code>return 2; prefix [1,2]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums = [0,0,1,1,1,2,2,3,3,4]</code></p><p><strong>Output:</strong> <code>return 5; prefix [0,1,2,3,4]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Because equal values are adjacent, write a value only when it differs from the most recent kept value.</p>
+    <pre><code class="language-java">public class RemoveDuplicatesFromSortedArray {
+    public int removeDuplicates(int[] nums) {
+        if (nums.length == 0) return 0;
+        int write = 1;
+        for (int i = 1; i &lt; nums.length; i++) if (nums[i] != nums[i - 1]) nums[write++] = nums[i];
+        return write;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> One forward scan detects every new sorted value.</p><p><strong>Space:</strong> The unique prefix is written into the supplied array.</p></div>
+</article>

@@ -1,0 +1,14 @@
+<article class="problem" id="factorial-trailing-zeroes" data-source-order="277" data-topics="math">
+    <h3>277. Factorial Trailing Zeroes (LeetCode 172)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the number of trailing zeroes in n factorial.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 3</code></p><p><strong>Output:</strong> <code>0</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 25</code></p><p><strong>Output:</strong> <code>6</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Every trailing zero comes from a factor pair of 2 and 5; twos are plentiful, so count factors of five, including 25, 125, and so on.</p>
+    <pre><code class="language-java">public class FactorialTrailingZeroes {
+    public int trailingZeroes(int n){int zeroes=0;while(n&gt;0){n/=5;zeroes+=n;}return zeroes;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(log₅ n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The value is divided by five once per power of five.</p><p><strong>Space:</strong> Only a counter and shrinking input are used.</p></div>
+</article>

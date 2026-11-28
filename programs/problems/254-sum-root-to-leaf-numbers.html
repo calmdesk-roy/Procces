@@ -1,0 +1,16 @@
+<article class="problem" id="sum-root-to-leaf-numbers" data-source-order="254" data-topics="trees dfs">
+    <h3>254. Sum Root to Leaf Numbers (LeetCode 129)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Every root-to-leaf path represents a decimal number. Return the sum of all path numbers.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [1,2,3]</code></p><p><strong>Output:</strong> <code>25</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [4,9,0,5,1]</code></p><p><strong>Output:</strong> <code>1026</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Carry the path number during DFS by multiplying the parent prefix by ten and adding the current value.</p>
+    <pre><code class="language-java">public class SumRootToLeafNumbers {
+    static class TreeNode { int val; TreeNode left,right; TreeNode(int val){this.val=val;} }
+    public int sumNumbers(TreeNode root) { return sum(root,0); }
+    private int sum(TreeNode node,int value) { if(node==null) return 0; value=value*10+node.val; if(node.left==null&amp;&amp;node.right==null) return value; return sum(node.left,value)+sum(node.right,value); }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> DFS visits each tree node once.</p><p><strong>Space:</strong> Only the current recursive path is retained.</p></div>
+</article>

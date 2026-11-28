@@ -1,0 +1,15 @@
+<article class="problem" id="find-k-pairs-with-smallest-sums" data-source-order="271" data-topics="arrays heap">
+    <h3>271. Find K Pairs with Smallest Sums (LeetCode 373)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return k pairs, one element from each sorted array, with the smallest pair sums.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums1 = [1,7,11], nums2 = [2,4,6], k = 3</code></p><p><strong>Output:</strong> <code>[[1,2],[1,4],[1,6]]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums1 = [1,1,2], nums2 = [1,2,3], k = 2</code></p><p><strong>Output:</strong> <code>[[1,1],[1,1]]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Seed the heap with pairs using nums2’s first value, then extend only the next pair from each nums1 row.</p>
+    <pre><code class="language-java">import java.util.*;
+public class FindKPairsWithSmallestSums {
+    public List&lt;List&lt;Integer&gt;&gt; kSmallestPairs(int[] first,int[] second,int k){List&lt;List&lt;Integer&gt;&gt; answer=new ArrayList&lt;&gt;();PriorityQueue&lt;int[]&gt; heap=new PriorityQueue&lt;&gt;((a,b)-&gt;Integer.compare(first[a[0]]+second[a[1]],first[b[0]]+second[b[1]]));for(int i=0;i&lt;Math.min(k,first.length);i++)heap.offer(new int[]{i,0});while(k--&gt;0&amp;&amp;!heap.isEmpty()){int[] pair=heap.poll();answer.add(List.of(first[pair[0]],second[pair[1]]));if(pair[1]+1&lt;second.length)heap.offer(new int[]{pair[0],pair[1]+1});}return answer;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(k log min(k,m))</span><span><strong>Space</strong>O(min(k,m))</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> At most k heap removals and additions occur after seeding the first-array rows.</p><p><strong>Space:</strong> The heap has at most min(k, first-array length) candidates.</p></div>
+</article>

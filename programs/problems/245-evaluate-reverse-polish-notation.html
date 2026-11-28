@@ -1,0 +1,19 @@
+<article class="problem" id="evaluate-reverse-polish-notation" data-source-order="245" data-topics="stack">
+    <h3>245. Evaluate Reverse Polish Notation (LeetCode 150)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Evaluate a postfix expression made of integer operands and +, -, *, /. Integer division truncates toward zero.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>tokens = [&quot;2&quot;,&quot;1&quot;,&quot;+&quot;,&quot;3&quot;,&quot;*&quot;]</code></p><p><strong>Output:</strong> <code>9</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>tokens = [&quot;4&quot;,&quot;13&quot;,&quot;5&quot;,&quot;/&quot;,&quot;+&quot;]</code></p><p><strong>Output:</strong> <code>6</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Push operands; when an operator arrives, pop right then left operands and push the result.</p>
+    <pre><code class="language-java">import java.util.*;
+public class EvaluateReversePolishNotation {
+    public int evalRPN(String[] tokens) {
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        for (String token : tokens) { if (token.length() == 1 &amp;&amp; &quot;+-*/&quot;.contains(token)) { int right = stack.pop(), left = stack.pop(); switch (token) { case &quot;+&quot; -&gt; stack.push(left + right); case &quot;-&quot; -&gt; stack.push(left - right); case &quot;*&quot; -&gt; stack.push(left * right); default -&gt; stack.push(left / right); } } else stack.push(Integer.parseInt(token)); }
+        return stack.pop();
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each token is pushed or combines two operands once.</p><p><strong>Space:</strong> The stack can hold a linear number of operands.</p></div>
+</article>

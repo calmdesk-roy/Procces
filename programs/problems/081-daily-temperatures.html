@@ -1,0 +1,19 @@
+<article class="problem" id="daily-temperatures" data-source-order="81"><h3>81. Daily Temperatures</h3><div class="problem-summary"><strong>Problem:</strong> For each day, return the waiting time for a warmer temperature.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[73,74,75,71,69,72,76,73]</code></p><p><strong>Output:</strong> <code>[1,1,4,2,1,1,0,0]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[30,40,50,60]</code></p><p><strong>Output:</strong> <code>[1,1,1,0]</code></p></div></div><p><strong>Approach:</strong> The source keeps indices in a decreasing-temperature stack; a warmer day resolves every smaller temperature on top.</p><pre><code class="language-java"><span class="token-keyword">import</span> java.util.*;
+<span class="token-keyword">public class</span> <span class="token-type">DailyTemperatures</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] temperatures = {<span class="token-number">73</span>,<span class="token-number">74</span>,<span class="token-number">75</span>,<span class="token-number">71</span>,<span class="token-number">69</span>,<span class="token-number">72</span>,<span class="token-number">76</span>,<span class="token-number">73</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">toString</span>(<span class="token-keyword">new</span> <span class="token-type">DailyTemperatures</span>().<span class="token-method">dailyTemperatures</span>(temperatures)));
+    }
+    <span class="token-keyword">public int</span>[] <span class="token-method">dailyTemperatures</span>(<span class="token-type">int</span>[] temperatures) {
+        <span class="token-type">Stack</span>&lt;<span class="token-type">Integer</span>&gt; stack = <span class="token-keyword">new</span> <span class="token-type">Stack</span>&lt;&gt;();
+        <span class="token-type">int</span>[] result = <span class="token-keyword">new int</span>[temperatures.length];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; temperatures.length; i++) {
+            <span class="token-keyword">while</span> (!stack.<span class="token-method">isEmpty</span>() &amp;&amp; temperatures[i] &gt; temperatures[stack.<span class="token-method">peek</span>()]) {
+                <span class="token-type">int</span> priorIndex = stack.<span class="token-method">pop</span>();
+                result[priorIndex] = i - priorIndex;
+            }
+            stack.<span class="token-method">push</span>(i);
+        }
+        <span class="token-keyword">return</span> result;
+    }
+}</code></pre><div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each index enters and leaves the stack at most once.</p><p><strong>Space:</strong> The result and worst-case decreasing stack both have n positions.</p></div></article>

@@ -1,0 +1,31 @@
+<article class="problem" id="container-most-water" data-source-order="63">
+                <h3>63. Container With Most Water</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Choose two vertical lines that hold the greatest possible water area.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,8,6,2,5,4,8,3,7]</code></p><p><strong>Output:</strong> <code>49</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,1]</code></p><p><strong>Output:</strong> <code>1</code></p></div></div>
+                <p><strong>Approach:</strong> The source starts at both ends, records the area, then moves the pointer at the shorter line.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">ContainerWithMostWater</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] height = {<span class="token-number">1</span>, <span class="token-number">8</span>, <span class="token-number">6</span>, <span class="token-number">2</span>, <span class="token-number">5</span>, <span class="token-number">4</span>, <span class="token-number">8</span>, <span class="token-number">3</span>, <span class="token-number">7</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">ContainerWithMostWater</span>().<span class="token-method">maxArea</span>(height));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">maxArea</span>(<span class="token-type">int</span>[] height) {
+        <span class="token-type">int</span> left = <span class="token-number">0</span>;
+        <span class="token-type">int</span> right = height.length - <span class="token-number">1</span>;
+        <span class="token-type">int</span> maximum = <span class="token-number">0</span>;
+        <span class="token-keyword">while</span> (left &lt; right) {
+            <span class="token-type">int</span> leftHeight = height[left];
+            <span class="token-type">int</span> rightHeight = height[right];
+            <span class="token-type">int</span> minimumHeight = <span class="token-type">Math</span>.<span class="token-method">min</span>(leftHeight, rightHeight);
+            maximum = <span class="token-type">Math</span>.<span class="token-method">max</span>(maximum, minimumHeight * (right - left));
+            <span class="token-keyword">if</span> (leftHeight &lt; rightHeight) {
+                left++;
+            } <span class="token-keyword">else</span> {
+                right--;
+            }
+        }
+        <span class="token-keyword">return</span> maximum;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each pointer moves inward at most n times and never reverses.</p><p><strong>Space:</strong> Only a fixed set of variables stores the two pointers, heights, and maximum area.</p></div>
+            </article>

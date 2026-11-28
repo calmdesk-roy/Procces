@@ -1,0 +1,27 @@
+<article class="problem" id="zigzag-conversion" data-source-order="235" data-topics="strings simulation">
+    <h3>235. Zigzag Conversion (LeetCode 6)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Write a string down and diagonally across a given number of rows, then read row by row.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = &quot;PAYPALISHIRING&quot;, numRows = 3</code></p><p><strong>Output:</strong> <code>&quot;PAHNAPLSIIGYIR&quot;</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = &quot;PAYPALISHIRING&quot;, numRows = 4</code></p><p><strong>Output:</strong> <code>&quot;PINALSIGYAHRPI&quot;</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Simulate the row direction while appending each letter to its current row.</p>
+    <pre><code class="language-java">public class ZigzagConversion {
+    public String convert(String s, int numRows) {
+        if (numRows == 1 || numRows &gt;= s.length()) return s;
+        StringBuilder[] rows = new StringBuilder[numRows];
+        for (int i = 0; i &lt; numRows; i++) rows[i] = new StringBuilder();
+        int row = 0, direction = 1;
+        for (char ch : s.toCharArray()) {
+            rows[row].append(ch);
+            if (row == 0) direction = 1;
+            else if (row == numRows - 1) direction = -1;
+            row += direction;
+        }
+        StringBuilder answer = new StringBuilder(); for (StringBuilder current : rows) answer.append(current);
+        return answer.toString();
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each input letter is appended once.</p><p><strong>Space:</strong> The row builders together contain the output letters.</p></div>
+</article>

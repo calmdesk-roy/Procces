@@ -1,0 +1,30 @@
+<article class="problem" id="coin-change" data-source-order="135">
+                <h3>135. Coin Change</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the fewest coins needed to total an amount, or <code>-1</code> if the amount is impossible.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>coins = [1,2,5], amount = 11</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>coins = [2], amount = 3</code></p><p><strong>Output:</strong> <code>-1</code></p></div></div>
+                <p><strong>Approach:</strong> The source fills a DP array with an unreachable sentinel. For each coin, it improves every reachable amount using the best result for the amount one coin smaller.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">CoinChange</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] coins = {<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">5</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">CoinChange</span>().<span class="token-method">coinChange</span>(coins, <span class="token-number">11</span>));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">coinChange</span>(<span class="token-type">int</span>[] coins, <span class="token-type">int</span> amount) {
+        <span class="token-type">int</span>[] minimumCoins = <span class="token-keyword">new int</span>[amount + <span class="token-number">1</span>];
+        <span class="token-type">Arrays</span>.<span class="token-method">fill</span>(minimumCoins, amount + <span class="token-number">1</span>);
+        minimumCoins[<span class="token-number">0</span>] = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> coin : coins) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> currentAmount = coin; currentAmount &lt;= amount; currentAmount++) {
+                minimumCoins[currentAmount] = <span class="token-type">Math</span>.<span class="token-method">min</span>(
+                    minimumCoins[currentAmount],
+                    minimumCoins[currentAmount - coin] + <span class="token-number">1</span>
+                );
+            }
+        }
+        <span class="token-keyword">return</span> (minimumCoins[amount] == amount + <span class="token-number">1</span>) ? -<span class="token-number">1</span> : minimumCoins[amount];
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(c × amount)</span><span><strong>Space</strong>O(amount)</span></div><div class="complexity-reason"><p><strong>Time:</strong> For each of c coin values, the source iterates through its applicable amounts.</p><p><strong>Space:</strong> The DP array stores one minimum count for every amount from zero through the target.</p></div>
+            </article>

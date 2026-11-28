@@ -1,0 +1,14 @@
+<article class="problem" id="bitwise-and-of-numbers-range" data-source-order="274" data-topics="bit-manipulation">
+    <h3>274. Bitwise AND of Numbers Range (LeetCode 201)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the bitwise AND of every integer from left through right inclusive.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>left = 5, right = 7</code></p><p><strong>Output:</strong> <code>4</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>left = 0, right = 0</code></p><p><strong>Output:</strong> <code>0</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Clear right’s lowest set bit until both bounds share their common binary prefix.</p>
+    <pre><code class="language-java">public class BitwiseAndOfNumbersRange {
+    public int rangeBitwiseAnd(int left,int right){while(left&lt;right)right&amp;=right-1;return right;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(1)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> At most 32 set bits are cleared for Java integers.</p><p><strong>Space:</strong> The method keeps only two integer bounds.</p></div>
+</article>

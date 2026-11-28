@@ -1,0 +1,58 @@
+<article class="problem" id="copy-list-random-pointer" data-source-order="106">
+                <h3>106. Copy List with Random Pointer</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; this interleaves copies with originals to avoid a hash map.</div>
+                <figure class="source-visual"><img src="images/image55.png" alt="Linked-list nodes with next and random pointers"><figcaption>Source visual: a copy must preserve both next and random-pointer relationships.</figcaption></figure>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[7,null],[13,0],[11,4],[10,2],[1,0]]</code></p><p><strong>Output:</strong> <code>a deep copy with the same next and random links</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[]</code></p><p><strong>Output:</strong> <code>null</code></p></div></div>
+                <p><strong>Approach:</strong> Insert each copy after its original, assign each copy’s random link through the adjacent original, then detach the two lists.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">CopyListWithRandomPointer</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">Node</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">Node</span> next;
+        <span class="token-type">Node</span> random;
+
+        <span class="token-type">Node</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">Node</span> first = <span class="token-keyword">new</span> <span class="token-type">Node</span>(<span class="token-number">7</span>);
+        first.next = <span class="token-keyword">new</span> <span class="token-type">Node</span>(<span class="token-number">13</span>);
+        first.next.random = first;
+        <span class="token-type">Node</span> copied = <span class="token-method">copyRandomList</span>(first);
+        System.out.<span class="token-method">println</span>(copied.value + <span class="token-string">", "</span> + copied.next.random.value);
+    }
+
+    <span class="token-keyword">public static</span> <span class="token-type">Node</span> <span class="token-method">copyRandomList</span>(<span class="token-type">Node</span> head) {
+        <span class="token-keyword">if</span> (head == <span class="token-keyword">null</span>) {
+            <span class="token-keyword">return</span> <span class="token-keyword">null</span>;
+        }
+
+        <span class="token-type">Node</span> current = head;
+        <span class="token-keyword">while</span> (current != <span class="token-keyword">null</span>) {
+            <span class="token-type">Node</span> copy = <span class="token-keyword">new</span> <span class="token-type">Node</span>(current.value);
+            copy.next = current.next;
+            current.next = copy;
+            current = copy.next;
+        }
+
+        current = head;
+        <span class="token-keyword">while</span> (current != <span class="token-keyword">null</span>) {
+            <span class="token-type">Node</span> copy = current.next;
+            copy.random = current.random == <span class="token-keyword">null</span> ? <span class="token-keyword">null</span> : current.random.next;
+            current = copy.next;
+        }
+
+        <span class="token-type">Node</span> copiedHead = head.next;
+        current = head;
+        <span class="token-keyword">while</span> (current != <span class="token-keyword">null</span>) {
+            <span class="token-type">Node</span> copy = current.next;
+            current.next = copy.next;
+            copy.next = copy.next == <span class="token-keyword">null</span> ? <span class="token-keyword">null</span> : copy.next.next;
+            current = current.next;
+        }
+        <span class="token-keyword">return</span> copiedHead;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1) extra</span></div><div class="complexity-reason"><p><strong>Time:</strong> The list is traversed three times, each linear in its number of nodes.</p><p><strong>Space:</strong> Copy nodes are the required output; no auxiliary map or collection is created.</p></div>
+            </article>

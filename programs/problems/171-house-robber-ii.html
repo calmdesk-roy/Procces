@@ -1,0 +1,19 @@
+<article class="problem" id="house-robber-ii" data-source-order="171" data-topics="arrays dynamic-programming">
+    <h3>171. House Robber II (LeetCode 213)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Houses are arranged in a circle with non-negative values. Return the largest amount that can be collected without taking two adjacent houses.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,3,2]</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,3,1]</code></p><p><strong>Output:</strong> <code>4</code></p></div></div>
+    <p><strong>Approach:</strong> The first and last houses cannot both be used. Solve two linear cases—exclude the first, then exclude the last—and take the larger result.</p>
+    <pre><code class="language-java">public class HouseRobberII {
+    public static int rob(int[] values) {
+        if (values.length == 1) return values[0];
+        return Math.max(robRange(values, 0, values.length - 2), robRange(values, 1, values.length - 1));
+    }
+    private static int robRange(int[] values, int start, int end) {
+        int previous = 0, current = 0;
+        for (int i = start; i &lt;= end; i++) { int next = Math.max(current, previous + values[i]); previous = current; current = next; }
+        return current;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each of the two linear cases scans at most n houses.</p><p><strong>Space:</strong> Each case stores two dynamic-programming values.</p></div>
+</article>

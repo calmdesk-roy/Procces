@@ -1,0 +1,32 @@
+<article class="problem" id="longest-substring-no-repeat" data-source-order="92">
+                <h3>92. Longest Substring Without Repeating Characters</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the length of the longest contiguous substring with no repeated character.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"abcabcbb"</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"pwwkew"</code></p><p><strong>Output:</strong> <code>3</code></p></div></div>
+                <p><strong>Approach:</strong> The source maintains a set for the current window. It expands the right pointer for new characters and removes from the left until a duplicate can be added.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Set</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">LongestSubstringWithoutRepeating</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">LongestSubstringWithoutRepeating</span>().<span class="token-method">lengthOfLongestSubstring</span>(<span class="token-string">"abcabcbb"</span>));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">lengthOfLongestSubstring</span>(<span class="token-type">String</span> text) {
+        <span class="token-type">int</span> left = <span class="token-number">0</span>;
+        <span class="token-type">int</span> right = <span class="token-number">0</span>;
+        <span class="token-type">int</span> maximumLength = <span class="token-number">0</span>;
+        <span class="token-type">Set</span>&lt;<span class="token-type">Character</span>&gt; characters = <span class="token-keyword">new</span> <span class="token-type">HashSet</span>&lt;&gt;();
+
+        <span class="token-keyword">while</span> (right &lt; text.length()) {
+            <span class="token-keyword">if</span> (!characters.<span class="token-method">contains</span>(text.<span class="token-method">charAt</span>(right))) {
+                characters.<span class="token-method">add</span>(text.<span class="token-method">charAt</span>(right++));
+                maximumLength = <span class="token-type">Math</span>.<span class="token-method">max</span>(maximumLength, characters.<span class="token-method">size</span>());
+            } <span class="token-keyword">else</span> {
+                characters.<span class="token-method">remove</span>(text.<span class="token-method">charAt</span>(left++));
+            }
+        }
+        <span class="token-keyword">return</span> maximumLength;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each character is added by the right pointer once and removed by the left pointer at most once.</p><p><strong>Space:</strong> The set can hold every distinct character in the current window, up to n characters.</p></div>
+            </article>

@@ -1,0 +1,34 @@
+<article class="problem" id="find-min-rotated-array" data-source-order="130">
+                <h3>130. Find Minimum in Rotated Sorted Array</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the smallest value from a rotated ascending array of distinct values.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3,4,5,1,2]</code></p><p><strong>Output:</strong> <code>1</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[4,5,6,7,0,1,2]</code></p><p><strong>Output:</strong> <code>0</code></p></div></div>
+                <p><strong>Approach:</strong> The source keeps a smallest value seen and uses comparisons around the middle of the current range to discard a sorted half or move toward the rotation point.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">FindMinimumRotatedArray</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">4</span>, <span class="token-number">5</span>, <span class="token-number">6</span>, <span class="token-number">7</span>, <span class="token-number">0</span>, <span class="token-number">1</span>, <span class="token-number">2</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">FindMinimumRotatedArray</span>().<span class="token-method">findMin</span>(numbers));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">findMin</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">int</span> length = numbers.length;
+        <span class="token-type">int</span> left = <span class="token-number">0</span>;
+        <span class="token-type">int</span> right = length - <span class="token-number">1</span>;
+        <span class="token-type">int</span> middle = <span class="token-number">0</span>;
+        <span class="token-type">int</span> minimum = numbers[left];
+        <span class="token-keyword">while</span> (left &lt;= right) {
+            middle = (left + right) / <span class="token-number">2</span>;
+            <span class="token-keyword">if</span> (numbers[middle] &lt; minimum) {
+                minimum = numbers[middle];
+            } <span class="token-keyword">else if</span> (numbers[left] &lt; numbers[middle]) {
+                <span class="token-keyword">if</span> (numbers[middle] &lt; numbers[right]) right = middle - <span class="token-number">1</span>;
+                <span class="token-keyword">else</span> left = middle + <span class="token-number">1</span>;
+            } <span class="token-keyword">else</span> {
+                <span class="token-keyword">if</span> (numbers[middle] &lt; numbers[right]) right = middle - <span class="token-number">1</span>;
+                <span class="token-keyword">else</span> left = middle + <span class="token-number">1</span>;
+            }
+        }
+        <span class="token-keyword">return</span> minimum;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(log n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each source iteration shrinks the active search range by roughly half.</p><p><strong>Space:</strong> It stores only indices and the smallest value encountered.</p></div>
+            </article>

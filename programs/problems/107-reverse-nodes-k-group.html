@@ -1,0 +1,72 @@
+<article class="problem" id="reverse-nodes-k-group" data-source-order="107">
+                <h3>107. Reverse Nodes in k-Group</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; this reverses complete groups in place with constant auxiliary space.</div>
+                <div class="source-visual-gallery"><figure class="source-visual"><img src="images/image36.jpg" alt="Linked list reversed in groups of two"><figcaption>Source visual: each full group of two is reversed.</figcaption></figure><figure class="source-visual"><img src="images/image60.jpg" alt="Linked list reversed in groups of three"><figcaption>Source visual: a final incomplete group remains unchanged.</figcaption></figure></div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,4,5], k = 2</code></p><p><strong>Output:</strong> <code>[2,1,4,3,5]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,3,4,5], k = 3</code></p><p><strong>Output:</strong> <code>[3,2,1,4,5]</code></p></div></div>
+                <p><strong>Approach:</strong> Find the kth node ahead. If it exists, reverse that exact segment and connect it to the next group; otherwise leave the tail untouched.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">ReverseNodesInKGroup</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">ListNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">ListNode</span> next;
+
+        <span class="token-type">ListNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">ListNode</span> head = <span class="token-method">fromValues</span>(<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">4</span>, <span class="token-number">5</span>);
+        <span class="token-method">printList</span>(<span class="token-method">reverseKGroup</span>(head, <span class="token-number">2</span>));
+    }
+
+    <span class="token-keyword">public static</span> <span class="token-type">ListNode</span> <span class="token-method">reverseKGroup</span>(<span class="token-type">ListNode</span> head, <span class="token-type">int</span> k) {
+        <span class="token-type">ListNode</span> dummy = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(<span class="token-number">0</span>);
+        dummy.next = head;
+        <span class="token-type">ListNode</span> groupPrevious = dummy;
+
+        <span class="token-keyword">while</span> (<span class="token-keyword">true</span>) {
+            <span class="token-type">ListNode</span> groupEnd = groupPrevious;
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> count = <span class="token-number">0</span>; count &lt; k &amp;&amp; groupEnd != <span class="token-keyword">null</span>; count++) {
+                groupEnd = groupEnd.next;
+            }
+            <span class="token-keyword">if</span> (groupEnd == <span class="token-keyword">null</span>) {
+                <span class="token-keyword">break</span>;
+            }
+
+            <span class="token-type">ListNode</span> groupNext = groupEnd.next;
+            <span class="token-type">ListNode</span> previous = groupNext;
+            <span class="token-type">ListNode</span> current = groupPrevious.next;
+            <span class="token-keyword">while</span> (current != groupNext) {
+                <span class="token-type">ListNode</span> next = current.next;
+                current.next = previous;
+                previous = current;
+                current = next;
+            }
+
+            <span class="token-type">ListNode</span> oldGroupStart = groupPrevious.next;
+            groupPrevious.next = groupEnd;
+            groupPrevious = oldGroupStart;
+        }
+        <span class="token-keyword">return</span> dummy.next;
+    }
+
+    <span class="token-keyword">private static</span> <span class="token-type">ListNode</span> <span class="token-method">fromValues</span>(<span class="token-type">int</span>... values) {
+        <span class="token-type">ListNode</span> dummy = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(<span class="token-number">0</span>);
+        <span class="token-type">ListNode</span> tail = dummy;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> value : values) {
+            tail.next = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(value);
+            tail = tail.next;
+        }
+        <span class="token-keyword">return</span> dummy.next;
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">printList</span>(<span class="token-type">ListNode</span> node) {
+        <span class="token-keyword">while</span> (node != <span class="token-keyword">null</span>) {
+            System.out.<span class="token-method">print</span>(node.value + <span class="token-string">" "</span>);
+            node = node.next;
+        }
+        System.out.<span class="token-method">println</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each node is inspected while finding its group and rewired at most once.</p><p><strong>Space:</strong> The algorithm keeps only a fixed set of node references and reverses links in place.</p></div>
+            </article>

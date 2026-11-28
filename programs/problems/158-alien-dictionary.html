@@ -1,0 +1,35 @@
+<article class="problem" id="alien-dictionary" data-source-order="158" data-topics="graphs strings">
+    <h3>158. Alien Dictionary (LeetCode 269)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Words are sorted according to an unknown alien alphabet. Infer one valid character order from the word list, or return an empty string when the ordering rules are contradictory.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>["wrt","wrf","er","ett","rftt"]</code></p><p><strong>Output:</strong> <code>"wertf"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>["abc","ab"]</code></p><p><strong>Output:</strong> <code>""</code></p></div></div>
+    <p><strong>Approach:</strong> Compare adjacent words to find the first differing characters, which creates a directed ordering edge. Kahn's topological sort returns a valid order unless a cycle or invalid prefix exists.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class AlienDictionary {
+    public static String alienOrder(String[] words) {
+        Map&lt;Character, Set&lt;Character&gt;&gt; graph = new HashMap&lt;&gt;();
+        Map&lt;Character, Integer&gt; degree = new HashMap&lt;&gt;();
+        for (String word : words) for (char ch : word.toCharArray()) { graph.putIfAbsent(ch, new HashSet&lt;&gt;()); degree.putIfAbsent(ch, 0); }
+
+        for (int i = 1; i &lt; words.length; i++) {
+            String first = words[i - 1], second = words[i];
+            if (first.length() &gt; second.length() &amp;&amp; first.startsWith(second)) return "";
+            for (int j = 0; j &lt; Math.min(first.length(), second.length()); j++) {
+                char before = first.charAt(j), after = second.charAt(j);
+                if (before != after) { if (graph.get(before).add(after)) degree.put(after, degree.get(after) + 1); break; }
+            }
+        }
+
+        Queue&lt;Character&gt; queue = new ArrayDeque&lt;&gt;();
+        for (char ch : degree.keySet()) if (degree.get(ch) == 0) queue.add(ch);
+        StringBuilder order = new StringBuilder();
+        while (!queue.isEmpty()) {
+            char ch = queue.remove(); order.append(ch);
+            for (char next : graph.get(ch)) if (degree.put(next, degree.get(next) - 1) == 1) queue.add(next);
+        }
+        return order.length() == degree.size() ? order.toString() : "";
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(C + E)</span><span><strong>Space</strong>O(C + E)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Graph creation and topological sorting process each discovered character and edge once.</p><p><strong>Space:</strong> The graph, degree map, queue, and result store alphabet characters and ordering edges.</p></div>
+</article>

@@ -1,0 +1,43 @@
+<article class="problem" id="reverse-linked-list" data-source-order="65">
+                <h3>65. Reverse Linked List</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Reverse a singly linked list and return its new head.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,4,5]</code></p><p><strong>Output:</strong> <code>[5,4,3,2,1]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2]</code></p><p><strong>Output:</strong> <code>[2,1]</code></p></div></div>
+                <p><strong>Approach:</strong> The source remembers the next node, reverses the current link to the previous node, then advances both references.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">ReverseLinkedList</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">ListNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">ListNode</span> next;
+        <span class="token-type">ListNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">ListNode</span> head = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(<span class="token-number">1</span>);
+        head.next = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(<span class="token-number">2</span>);
+        head.next.next = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(<span class="token-number">3</span>);
+        head.next.next.next = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(<span class="token-number">4</span>);
+        <span class="token-type">ListNode</span> reversed = <span class="token-keyword">new</span> <span class="token-type">ReverseLinkedList</span>().<span class="token-method">reverseList</span>(head);
+        <span class="token-method">printList</span>(reversed);
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">ListNode</span> <span class="token-method">reverseList</span>(<span class="token-type">ListNode</span> head) {
+        <span class="token-type">ListNode</span> previous = <span class="token-keyword">null</span>;
+        <span class="token-keyword">while</span> (head != <span class="token-keyword">null</span>) {
+            <span class="token-type">ListNode</span> next = head.next;
+            head.next = previous;
+            previous = head;
+            head = next;
+        }
+        <span class="token-keyword">return</span> previous;
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">printList</span>(<span class="token-type">ListNode</span> node) {
+        <span class="token-keyword">while</span> (node != <span class="token-keyword">null</span>) {
+            System.out.<span class="token-method">print</span>(node.value + <span class="token-string">" "</span>);
+            node = node.next;
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Every node is visited once to reverse its one next reference.</p><p><strong>Space:</strong> The algorithm uses only previous, next, and head references; it does not allocate another list.</p></div>
+            </article>

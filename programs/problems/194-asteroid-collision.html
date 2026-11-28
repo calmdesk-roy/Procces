@@ -1,0 +1,28 @@
+<article class="problem" id="asteroid-collision" data-source-order="194" data-topics="arrays stack">
+    <h3>194. Asteroid Collision (LeetCode 735)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Asteroids move left or right at equal speed. When opposing asteroids meet, the smaller one explodes; equal sizes both explode. Return the survivors in order.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>asteroids = [5,10,-5]</code></p><p><strong>Output:</strong> <code>[5,10]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>asteroids = [8,-8]</code></p><p><strong>Output:</strong> <code>[]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Keep right-moving asteroids on a stack. A left-moving asteroid resolves collisions only against the stack top until it explodes or survives.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class AsteroidCollision {
+    public int[] asteroidCollision(int[] asteroids) {
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        for (int asteroid : asteroids) {
+            boolean alive = true;
+            while (alive &amp;&amp; asteroid &lt; 0 &amp;&amp; !stack.isEmpty() &amp;&amp; stack.peekLast() &gt; 0) {
+                int top = stack.peekLast();
+                if (top &lt; -asteroid) stack.removeLast();
+                else { if (top == -asteroid) stack.removeLast(); alive = false; }
+            }
+            if (alive) stack.addLast(asteroid);
+        }
+        return stack.stream().mapToInt(Integer::intValue).toArray();
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every asteroid enters the stack once and can be removed once.</p><p><strong>Space:</strong> The survivor stack can hold all asteroids.</p></div>
+</article>

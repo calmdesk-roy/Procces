@@ -1,0 +1,29 @@
+<article class="problem" id="running-sum" data-source-order="23">
+                <h3>23. Running Sum of 1D Array</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Replace every position with the sum of itself and all previous positions.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1, 2, 3, 4]</code></p><p><strong>Output:</strong> <code>[1, 3, 6, 10]</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1, 1, 1, 1, 1]</code></p><p><strong>Output:</strong> <code>[1, 2, 3, 4, 5]</code></p></div>
+                </div>
+                <p><strong>Approach:</strong> The source maintains an accumulated sum and writes it back into the same array through a separate output index.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">RunningSum</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">int</span>[] <span class="token-variable">numbers</span> = {<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">4</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">toString</span>(<span class="token-method">runningSum2</span>(<span class="token-variable">numbers</span>)));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-type">int</span>[] <span class="token-method">runningSum2</span>(<span class="token-type">int</span>[] <span class="token-variable">numbers</span>) {
+        <span class="token-type">int</span> <span class="token-variable">sum</span> = <span class="token-number">0</span>;
+        <span class="token-type">int</span> <span class="token-variable">outputIndex</span> = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">0</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">numbers</span>.length; <span class="token-variable">i</span>++) {
+            <span class="token-variable">sum</span> += <span class="token-variable">numbers</span>[<span class="token-variable">i</span>];
+            <span class="token-variable">numbers</span>[<span class="token-variable">outputIndex</span>++] = <span class="token-variable">sum</span>;
+        }
+        <span class="token-keyword">return</span> <span class="token-variable">numbers</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> There is one constant-time update for each element.</p><p><strong>Space:</strong> The source modifies the supplied array and uses only two integer counters.</p></div>
+            </article>

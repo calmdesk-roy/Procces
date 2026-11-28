@@ -1,0 +1,34 @@
+<article class="problem" id="edit-distance" data-source-order="77">
+                <h3>77. Edit Distance</h3><div class="problem-summary"><strong>Problem:</strong> Return the fewest insertions, deletions, and replacements needed to transform one word into another.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"horse", "ros"</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"intention", "execution"</code></p><p><strong>Output:</strong> <code>5</code></p></div></div>
+                <p><strong>Approach:</strong> The source initializes the cost of converting to or from the empty string, then chooses the best of replace, delete, and insert for each unequal pair.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">EditDistance</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">EditDistance</span>().<span class="token-method">minDistance</span>(<span class="token-string">"horse"</span>, <span class="token-string">"ros"</span>));
+    }
+    <span class="token-keyword">public int</span> <span class="token-method">minDistance</span>(<span class="token-type">String</span> first, <span class="token-type">String</span> second) {
+        <span class="token-keyword">final int</span> rows = first.length(), columns = second.length();
+        <span class="token-type">int</span>[][] dp = <span class="token-keyword">new int</span>[rows + <span class="token-number">1</span>][columns + <span class="token-number">1</span>];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">1</span>; row &lt;= rows; ++row) {
+            dp[row][<span class="token-number">0</span>] = row;
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">1</span>; column &lt;= columns; ++column) {
+            dp[<span class="token-number">0</span>][column] = column;
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">1</span>; row &lt;= rows; ++row) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">1</span>; column &lt;= columns; ++column) {
+                <span class="token-keyword">if</span> (first.charAt(row - <span class="token-number">1</span>) == second.charAt(column - <span class="token-number">1</span>)) {
+                    dp[row][column] = dp[row - <span class="token-number">1</span>][column - <span class="token-number">1</span>];
+                } <span class="token-keyword">else</span> {
+                    dp[row][column] = <span class="token-type">Math</span>.<span class="token-method">min</span>(
+                        dp[row - <span class="token-number">1</span>][column - <span class="token-number">1</span>],
+                        <span class="token-type">Math</span>.<span class="token-method">min</span>(dp[row - <span class="token-number">1</span>][column], dp[row][column - <span class="token-number">1</span>])
+                    ) + <span class="token-number">1</span>;
+                }
+            }
+        }
+        <span class="token-keyword">return</span> dp[rows][columns];
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(mn)</span><span><strong>Space</strong>O(mn)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source fills every cell in the two-dimensional edit-cost table once.</p><p><strong>Space:</strong> The complete table contains (m + 1)(n + 1) integers.</p></div>
+            </article>

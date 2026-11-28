@@ -1,0 +1,42 @@
+<article class="problem" id="decode-string" data-source-order="64">
+                <h3>64. Decode String</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Decode nested expressions of the form <code>k[encoded_string]</code>.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"3[a]2[bc]"</code></p><p><strong>Output:</strong> <code>"aaabcbc"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"3[a2[c]]"</code></p><p><strong>Output:</strong> <code>"accaccacc"</code></p></div></div>
+                <p><strong>Approach:</strong> The source saves the current string and repeat count at each opening bracket, then appends the completed nested string when it reaches the matching closing bracket.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Stack</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">DecodeString</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">DecodeString</span>().<span class="token-method">decodeString</span>(<span class="token-string">"3[a]2[bc]"</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">String</span> <span class="token-method">decodeString</span>(<span class="token-type">String</span> text) {
+        <span class="token-type">Stack</span>&lt;<span class="token-type">Integer</span>&gt; numberStack = <span class="token-keyword">new</span> <span class="token-type">Stack</span>&lt;&gt;();
+        <span class="token-type">Stack</span>&lt;<span class="token-type">StringBuilder</span>&gt; stringStack = <span class="token-keyword">new</span> <span class="token-type">Stack</span>&lt;&gt;();
+        <span class="token-type">StringBuilder</span> current = <span class="token-keyword">new</span> <span class="token-type">StringBuilder</span>();
+        <span class="token-type">int</span> number = <span class="token-number">0</span>;
+
+        <span class="token-keyword">for</span> (<span class="token-type">char</span> ch : text.<span class="token-method">toCharArray</span>()) {
+            <span class="token-keyword">if</span> (ch &gt;= <span class="token-string">'0'</span> &amp;&amp; ch &lt;= <span class="token-string">'9'</span>) {
+                number = number * <span class="token-number">10</span> + ch - <span class="token-string">'0'</span>;
+            } <span class="token-keyword">else if</span> (ch == <span class="token-string">'['</span>) {
+                stringStack.<span class="token-method">push</span>(current);
+                current = <span class="token-keyword">new</span> <span class="token-type">StringBuilder</span>();
+                numberStack.<span class="token-method">push</span>(number);
+                number = <span class="token-number">0</span>;
+            } <span class="token-keyword">else if</span> (ch == <span class="token-string">']'</span>) {
+                <span class="token-type">StringBuilder</span> temporary = current;
+                current = stringStack.<span class="token-method">pop</span>();
+                <span class="token-type">int</span> count = numberStack.<span class="token-method">pop</span>();
+                <span class="token-keyword">while</span> (count-- &gt; <span class="token-number">0</span>) {
+                    current.<span class="token-method">append</span>(temporary);
+                }
+            } <span class="token-keyword">else</span> {
+                current.<span class="token-method">append</span>(ch);
+            }
+        }
+        <span class="token-keyword">return</span> current.<span class="token-method">toString</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n + d)</span><span><strong>Space</strong>O(n + d)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source scans n encoded characters and performs append work for d decoded output characters.</p><p><strong>Space:</strong> The stacks and string builders retain nested state and the decoded text, which can grow to the output size.</p></div>
+            </article>

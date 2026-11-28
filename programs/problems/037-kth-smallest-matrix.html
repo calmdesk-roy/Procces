@@ -1,0 +1,32 @@
+<article class="problem" id="kth-smallest-matrix" data-source-order="37">
+                <h3>37. Kth Smallest Element in a Sorted Matrix</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Find the kth smallest value in a matrix whose rows and columns are sorted.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[1,5,9],[10,11,13],[12,13,15]], k = 8</code></p><p><strong>Output:</strong> <code>13</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[-5]], k = 1</code></p><p><strong>Output:</strong> <code>-5</code></p></div></div>
+                <p><strong>Approach:</strong> The source binary-searches the value range. For each candidate value, it counts entries no larger than it by walking from the top-right corner.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">KthSmallestMatrix</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">int</span>[][] <span class="token-variable">matrix</span> = {{<span class="token-number">1</span>, <span class="token-number">5</span>, <span class="token-number">9</span>}, {<span class="token-number">10</span>, <span class="token-number">11</span>, <span class="token-number">13</span>}, {<span class="token-number">12</span>, <span class="token-number">13</span>, <span class="token-number">15</span>}};
+        <span class="token-type">KthSmallestMatrix</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">KthSmallestMatrix</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-variable">solution</span>.<span class="token-method">kthSmallest</span>(<span class="token-variable">matrix</span>, <span class="token-number">8</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">int</span> <span class="token-method">kthSmallest</span>(<span class="token-type">int</span>[][] <span class="token-variable">matrix</span>, <span class="token-type">int</span> <span class="token-variable">k</span>) {
+        <span class="token-type">int</span> <span class="token-variable">low</span> = <span class="token-variable">matrix</span>[<span class="token-number">0</span>][<span class="token-number">0</span>];
+        <span class="token-type">int</span> <span class="token-variable">high</span> = <span class="token-variable">matrix</span>[<span class="token-variable">matrix</span>.length - <span class="token-number">1</span>][<span class="token-variable">matrix</span>[<span class="token-number">0</span>].length - <span class="token-number">1</span>] + <span class="token-number">1</span>;
+        <span class="token-keyword">while</span> (<span class="token-variable">low</span> &lt; <span class="token-variable">high</span>) {
+            <span class="token-type">int</span> <span class="token-variable">middle</span> = <span class="token-variable">low</span> + (<span class="token-variable">high</span> - <span class="token-variable">low</span>) / <span class="token-number">2</span>;
+            <span class="token-type">int</span> <span class="token-variable">count</span> = <span class="token-number">0</span>;
+            <span class="token-type">int</span> <span class="token-variable">column</span> = <span class="token-variable">matrix</span>[<span class="token-number">0</span>].length - <span class="token-number">1</span>;
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">row</span> = <span class="token-number">0</span>; <span class="token-variable">row</span> &lt; <span class="token-variable">matrix</span>.length; <span class="token-variable">row</span>++) {
+                <span class="token-keyword">while</span> (<span class="token-variable">column</span> &gt;= <span class="token-number">0</span> &amp;&amp; <span class="token-variable">matrix</span>[<span class="token-variable">row</span>][<span class="token-variable">column</span>] &gt; <span class="token-variable">middle</span>) <span class="token-variable">column</span>--;
+                <span class="token-variable">count</span> += (<span class="token-variable">column</span> + <span class="token-number">1</span>);
+            }
+            <span class="token-keyword">if</span> (<span class="token-variable">count</span> &lt; <span class="token-variable">k</span>) <span class="token-variable">low</span> = <span class="token-variable">middle</span> + <span class="token-number">1</span>;
+            <span class="token-keyword">else</span> <span class="token-variable">high</span> = <span class="token-variable">middle</span>;
+        }
+        <span class="token-keyword">return</span> <span class="token-variable">low</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n log R)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Each value-range search step counts in O(n) for an n × n matrix, and there are O(log R) candidate values in range R.</p><p><strong>Space:</strong> It keeps only scalar bounds, counters, and indices.</p></div>
+            </article>

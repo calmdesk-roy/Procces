@@ -1,0 +1,30 @@
+<article class="problem" id="minimum-path-sum" data-source-order="138">
+                <h3>138. Minimum Path Sum</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; one-dimensional DP retains only the previous row’s minimum sums.</div>
+                <figure class="source-visual"><img src="images/image57.jpg" alt="Minimum-sum path across a three by three grid highlighted from top left to bottom right"><figcaption>Source visual: the highlighted route has the smallest permitted path sum.</figcaption></figure>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[1,3,1],[1,5,1],[4,2,1]]</code></p><p><strong>Output:</strong> <code>7</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[1,2,3],[4,5,6]]</code></p><p><strong>Output:</strong> <code>12</code></p></div></div>
+                <p><strong>Approach:</strong> For each cell, combine its value with the cheaper of the path arriving from above or from the left.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">MinimumPathSum</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[][] grid = {{<span class="token-number">1</span>, <span class="token-number">3</span>, <span class="token-number">1</span>}, {<span class="token-number">1</span>, <span class="token-number">5</span>, <span class="token-number">1</span>}, {<span class="token-number">4</span>, <span class="token-number">2</span>, <span class="token-number">1</span>}};
+        System.out.<span class="token-method">println</span>(<span class="token-method">minPathSum</span>(grid));
+    }
+
+    <span class="token-keyword">public static int</span> <span class="token-method">minPathSum</span>(<span class="token-type">int</span>[][] grid) {
+        <span class="token-type">int</span>[] minimum = <span class="token-keyword">new int</span>[grid[<span class="token-number">0</span>].length];
+        <span class="token-type">Arrays</span>.<span class="token-method">fill</span>(minimum, <span class="token-type">Integer</span>.MAX_VALUE);
+        minimum[<span class="token-number">0</span>] = <span class="token-number">0</span>;
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span>[] row : grid) {
+            minimum[<span class="token-number">0</span>] += row[<span class="token-number">0</span>];
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">1</span>; column &lt; row.length; column++) {
+                minimum[column] = row[column] + <span class="token-type">Math</span>.<span class="token-method">min</span>(minimum[column], minimum[column - <span class="token-number">1</span>]);
+            }
+        }
+        <span class="token-keyword">return</span> minimum[minimum.length - <span class="token-number">1</span>];
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(mn)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each grid cell updates one DP value once.</p><p><strong>Space:</strong> Only one row of n minimum sums is kept instead of an m × n table.</p></div>
+            </article>

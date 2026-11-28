@@ -1,0 +1,42 @@
+<article class="problem" id="last-four-characters" data-source-order="3">
+                <h3>3. Print the Last Four Characters of a String</h3>
+                <div class="problem-summary">
+                    <strong>Problem:</strong> Print the last four characters of a string. The document’s loop assumes that the input contains at least four characters.
+                </div>
+                <div class="examples">
+                    <div class="example">
+                        <strong>Example 1</strong>
+                        <p><strong>Input:</strong> <code>"leetcode"</code></p>
+                        <p><strong>Output:</strong> <code>"code"</code></p>
+                    </div>
+                    <div class="example">
+                        <strong>Example 2</strong>
+                        <p><strong>Input:</strong> <code>"Java"</code></p>
+                        <p><strong>Output:</strong> <code>"Java"</code></p>
+                    </div>
+                </div>
+                <p><strong>Approach:</strong> The document loops from <code>length - 4</code> through the end and prints one character at a time. Its input is assumed to have at least four characters.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Scanner</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">LastFourCharacters</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">Scanner</span> <span class="token-variable">scanner</span> = <span class="token-keyword">new</span> <span class="token-type">Scanner</span>(<span class="token-type">System</span>.<span class="token-variable">in</span>);
+        System.out.<span class="token-method">print</span>(<span class="token-string">"Enter a string with at least four characters: "</span>);
+        <span class="token-method">last4</span>(<span class="token-variable">scanner</span>.<span class="token-method">nextLine</span>());
+        <span class="token-variable">scanner</span>.<span class="token-method">close</span>();
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">last4</span>(<span class="token-type">String</span> <span class="token-variable">text</span>) {
+        <span class="token-type">int</span> <span class="token-variable">length</span> = <span class="token-variable">text</span>.<span class="token-method">length</span>();
+        <span class="token-comment">// Source loop: print each of the final four positions.</span>
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-variable">length</span> - <span class="token-number">4</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">text</span>.<span class="token-method">length</span>(); <span class="token-variable">i</span>++) {
+            System.out.<span class="token-method">print</span>(<span class="token-variable">text</span>.<span class="token-method">charAt</span>(<span class="token-variable">i</span>));
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(1)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason">
+                    <p><strong>Time:</strong> The loop executes exactly four times for a valid input.</p>
+                    <p><strong>Space:</strong> It stores only a length and loop index and does not build a returned string.</p>
+                </div>
+            </article>

@@ -1,0 +1,14 @@
+<article class="problem" id="single-number-ii" data-source-order="273" data-topics="bit-manipulation">
+    <h3>273. Single Number II (LeetCode 137)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Every array value appears three times except one value that appears once. Return the unique value.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [2,2,3,2]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums = [0,1,0,1,0,1,99]</code></p><p><strong>Output:</strong> <code>99</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Bit masks track bits seen once and twice; a third occurrence clears that bit from both masks.</p>
+    <pre><code class="language-java">public class SingleNumberII {
+    public int singleNumber(int[] nums){int once=0,twice=0;for(int value:nums){once=(once^value)&amp;~twice;twice=(twice^value)&amp;~once;}return once;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each number updates two fixed-width bit masks once.</p><p><strong>Space:</strong> Only two integer masks are used.</p></div>
+</article>

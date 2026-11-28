@@ -1,0 +1,23 @@
+<article class="problem" id="maximum-subarray" data-source-order="125">
+                <h3>125. Maximum Subarray</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the largest sum among all contiguous subarrays.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[-2,1,-3,4,-1,2,1,-5,4]</code></p><p><strong>Output:</strong> <code>6</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[5,4,-1,7,8]</code></p><p><strong>Output:</strong> <code>23</code></p></div></div>
+                <p><strong>Approach:</strong> The source applies Kadane’s recurrence: at each value, either begin a new subarray there or extend the previous one, then update the overall maximum.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">MaximumSubarray</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {-<span class="token-number">2</span>, <span class="token-number">1</span>, -<span class="token-number">3</span>, <span class="token-number">4</span>, -<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">1</span>, -<span class="token-number">5</span>, <span class="token-number">4</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">MaximumSubarray</span>().<span class="token-method">maxSubArray</span>(numbers));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">maxSubArray</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">int</span> maximumSum = numbers[<span class="token-number">0</span>];
+        <span class="token-type">int</span> currentSum = numbers[<span class="token-number">0</span>];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">1</span>; i &lt; numbers.length; i++) {
+            currentSum = <span class="token-type">Math</span>.<span class="token-method">max</span>(numbers[i], currentSum + numbers[i]);
+            maximumSum = <span class="token-type">Math</span>.<span class="token-method">max</span>(maximumSum, currentSum);
+        }
+        <span class="token-keyword">return</span> maximumSum;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source computes its recurrence once for each array value.</p><p><strong>Space:</strong> It retains only the current and overall maximum sums.</p></div>
+            </article>

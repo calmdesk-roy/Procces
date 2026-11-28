@@ -1,0 +1,34 @@
+<article class="problem" id="word-break" data-source-order="134">
+                <h3>134. Word Break</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Determine whether a string can be segmented into one or more dictionary words.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = "leetcode", wordDict = ["leet","code"]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = "catsandog", wordDict = ["cats","dog","sand","and","cat"]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+                <p><strong>Approach:</strong> The source uses a boolean DP array where <code>dp[i]</code> means the prefix ending before position <code>i</code> can be segmented. It only tests substrings no longer than the longest dictionary word.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">WordBreak</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; dictionary = <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-string">"leet"</span>, <span class="token-string">"code"</span>);
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">WordBreak</span>().<span class="token-method">wordBreak</span>(<span class="token-string">"leetcode"</span>, dictionary));
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">wordBreak</span>(<span class="token-type">String</span> text, <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; dictionary) {
+        <span class="token-type">int</span> length = text.<span class="token-method">length</span>();
+        <span class="token-keyword">boolean</span>[] canSegment = <span class="token-keyword">new boolean</span>[length + <span class="token-number">1</span>];
+        canSegment[<span class="token-number">0</span>] = <span class="token-keyword">true</span>;
+        <span class="token-type">int</span> maximumWordLength = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">String</span> word : dictionary) maximumWordLength = <span class="token-type">Math</span>.<span class="token-method">max</span>(maximumWordLength, word.<span class="token-method">length</span>());
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> end = <span class="token-number">1</span>; end &lt;= length; end++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> start = end - <span class="token-number">1</span>; start &gt;= <span class="token-type">Math</span>.<span class="token-method">max</span>(end - maximumWordLength - <span class="token-number">1</span>, <span class="token-number">0</span>); start--) {
+                <span class="token-keyword">if</span> (canSegment[start] &amp;&amp; dictionary.<span class="token-method">contains</span>(text.<span class="token-method">substring</span>(start, end))) {
+                    canSegment[end] = <span class="token-keyword">true</span>;
+                    <span class="token-keyword">break</span>;
+                }
+            }
+        }
+        <span class="token-keyword">return</span> canSegment[length];
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n × d × L²)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source tries up to L ending substrings at each of n positions. Because the dictionary remains a list, <code>contains</code> may scan d words and compare up to L characters.</p><p><strong>Space:</strong> The DP array has one boolean entry for every text prefix.</p></div>
+            </article>

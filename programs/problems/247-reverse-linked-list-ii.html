@@ -1,0 +1,21 @@
+<article class="problem" id="reverse-linked-list-ii" data-source-order="247" data-topics="linked-lists">
+    <h3>247. Reverse Linked List II (LeetCode 92)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Reverse the nodes from 1-based position left through right in a singly linked list.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [1,2,3,4,5], left = 2, right = 4</code></p><p><strong>Output:</strong> <code>[1,4,3,2,5]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [5], left = 1, right = 1</code></p><p><strong>Output:</strong> <code>[5]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Use a dummy node, locate the node before the range, then repeatedly move the next range node to the front.</p>
+    <pre><code class="language-java">public class ReverseLinkedListII {
+    static class ListNode { int val; ListNode next; ListNode(int val) { this.val = val; } }
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+        ListNode dummy = new ListNode(0); dummy.next = head; ListNode before = dummy;
+        for (int i = 1; i &lt; left; i++) before = before.next;
+        ListNode current = before.next;
+        for (int i = 0; i &lt; right - left; i++) { ListNode moved = current.next; current.next = moved.next; moved.next = before.next; before.next = moved; }
+        return dummy.next;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The method walks to the range and relinks each selected node once.</p><p><strong>Space:</strong> Only fixed list pointers are used.</p></div>
+</article>

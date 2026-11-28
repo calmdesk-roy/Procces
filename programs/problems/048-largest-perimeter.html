@@ -1,0 +1,18 @@
+<article class="problem" id="largest-perimeter" data-source-order="48"><h3>48. Largest Perimeter Triangle</h3><div class="problem-summary"><strong>Problem:</strong> Return the largest valid triangle perimeter, or zero.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,1,2]</code></p><p><strong>Output:</strong> <code>5</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,1,10]</code></p><p><strong>Output:</strong> <code>0</code></p></div></div><p><strong>Approach:</strong> The source sorts and checks adjacent triples from largest down; the first satisfying the triangle inequality has the greatest perimeter.</p><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">LargestPerimeterTriangle</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] values = {<span class="token-number">2</span>, <span class="token-number">1</span>, <span class="token-number">2</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">LargestPerimeterTriangle</span>().<span class="token-method">largestPerimeter</span>(values));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">largestPerimeter</span>(<span class="token-type">int</span>[] values) {
+        <span class="token-type">Arrays</span>.<span class="token-method">sort</span>(values);
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = values.length - <span class="token-number">3</span>; i &gt;= <span class="token-number">0</span>; i--) {
+            <span class="token-keyword">if</span> (values[i] + values[i + <span class="token-number">1</span>] &gt; values[i + <span class="token-number">2</span>]) {
+                <span class="token-keyword">return</span> values[i] + values[i + <span class="token-number">1</span>] + values[i + <span class="token-number">2</span>];
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-number">0</span>;
+    }
+}</code></pre><div class="complexity"><span><strong>Time</strong>O(n log n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Sorting dominates the backward scan.</p><p><strong>Space:</strong> Apart from the in-place sort, the method uses indices only.</p></div></article>

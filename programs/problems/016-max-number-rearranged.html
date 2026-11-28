@@ -1,0 +1,27 @@
+<article class="problem" id="max-number-rearranged" data-source-order="16">
+                <h3>16. MaxNumRearraged make largest number</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Arrange values to make the largest number.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [3, 30, 34, 5, 9]</code></p><p><strong>Output:</strong> <code>9534330</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input used by the source snippet:</strong> <code>["3", "9497", "37"]</code></p><p><strong>Output:</strong> characters printed in descending sort order.</p></div>
+                </div>
+                <p><strong>Approach in the document:</strong> Convert the displayed string array to characters, sort the characters, and print from the end. This preserves the source method. It is a character-sort demonstration, so it does not implement the concatenation comparator required to guarantee Example 1.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Scanner</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">MaxNumRearraged</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">Scanner</span> <span class="token-variable">scanner</span> = <span class="token-keyword">new</span> <span class="token-type">Scanner</span>(<span class="token-type">System</span>.<span class="token-variable">in</span>);
+        <span class="token-type">String</span> <span class="token-variable">num</span> = <span class="token-string">"12345"</span>;
+        <span class="token-type">int</span> <span class="token-variable">number</span> = <span class="token-number">259678425</span>;
+        <span class="token-type">String</span>[] values = {<span class="token-string">"3"</span>, <span class="token-string">"9497"</span>, <span class="token-string">"37"</span>};
+        <span class="token-type">char</span>[] characters = <span class="token-type">Arrays</span>.<span class="token-method">toString</span>(values)
+                .<span class="token-method">replaceAll</span>(<span class="token-string">"[{},]+"</span>, <span class="token-string">""</span>).<span class="token-method">toCharArray</span>();
+        <span class="token-type">Arrays</span>.<span class="token-method">sort</span>(characters);
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = characters.length - <span class="token-number">1</span>; i &gt;= <span class="token-number">0</span>; i--) System.out.<span class="token-method">print</span>(characters[i]);
+        <span class="token-variable">scanner</span>.<span class="token-method">close</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(c log c)</span><span><strong>Space</strong>O(c)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Sorting c characters dominates the method at O(c log c).</p><p><strong>Space:</strong> Converting the displayed values to a character array creates storage proportional to c.</p></div>
+            </article>

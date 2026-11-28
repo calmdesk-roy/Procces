@@ -1,0 +1,16 @@
+<article class="problem" id="construct-quad-tree" data-source-order="268" data-topics="matrices recursion">
+    <h3>268. Construct Quad Tree (LeetCode 427)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Build a quad tree for a binary square grid. A uniform region becomes one leaf; otherwise split it into four equal quadrants.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>grid = [[0,1],[1,0]]</code></p><p><strong>Output:</strong> <code>non-leaf root with four leaf children</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>grid = [[1,1],[1,1]]</code></p><p><strong>Output:</strong> <code>leaf(true)</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Recursively test a region for uniformity; only non-uniform regions are divided.</p>
+    <pre><code class="language-java">public class ConstructQuadTree {
+    static class Node { boolean val,isLeaf; Node topLeft,topRight,bottomLeft,bottomRight; Node(boolean v,boolean leaf){val=v;isLeaf=leaf;} }
+    public Node construct(int[][] grid){return build(grid,0,0,grid.length);}
+    private Node build(int[][] grid,int row,int col,int size){boolean same=true;for(int i=row;i&lt;row+size&amp;&amp;same;i++)for(int j=col;j&lt;col+size;j++)if(grid[i][j]!=grid[row][col]){same=false;break;}if(same)return new Node(grid[row][col]==1,true);int half=size/2;Node root=new Node(true,false);root.topLeft=build(grid,row,col,half);root.topRight=build(grid,row,col+half,half);root.bottomLeft=build(grid,row+half,col,half);root.bottomRight=build(grid,row+half,col+half,half);return root;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n² log n) worst case</span><span><strong>Space</strong>O(log n) excluding tree</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Repeated uniformity checks can revisit cells at each subdivision level.</p><p><strong>Space:</strong> The recursive depth is logarithmic in side length; constructed nodes are output.</p></div>
+</article>

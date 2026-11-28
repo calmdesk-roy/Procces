@@ -1,0 +1,20 @@
+<article class="problem" id="unique-number-of-occurrences" data-source-order="190" data-topics="arrays hash-table">
+    <h3>190. Unique Number of Occurrences (LeetCode 1207)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return true only if no two distinct values in an integer array occur the same number of times.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>arr = [1,2,2,1,1,3]</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>arr = [1,2]</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Count every value, then insert the frequencies into another set. A duplicate frequency means the condition fails.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class UniqueNumberOfOccurrences {
+    public boolean uniqueOccurrences(int[] arr) {
+        Map&lt;Integer, Integer&gt; frequency = new HashMap&lt;&gt;();
+        for (int value : arr) frequency.merge(value, 1, Integer::sum);
+        return new HashSet&lt;&gt;(frequency.values()).size() == frequency.size();
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The array is counted once and each distinct frequency is checked once.</p><p><strong>Space:</strong> The map and frequency set can both grow with the number of distinct values.</p></div>
+</article>

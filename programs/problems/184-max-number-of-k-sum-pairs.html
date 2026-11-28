@@ -1,0 +1,26 @@
+<article class="problem" id="max-number-of-k-sum-pairs" data-source-order="184" data-topics="arrays two-pointers sorting">
+    <h3>184. Max Number of K-Sum Pairs (LeetCode 1679)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Remove as many disjoint pairs from an integer array as possible so that each removed pair sums to k.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [1,2,3,4], k = 5</code></p><p><strong>Output:</strong> <code>2</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums = [3,1,3,4,3], k = 6</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Sort the numbers. The smallest and largest remaining values either form a pair or one of them can never be part of a valid pair.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class MaxNumberOfKSumPairs {
+    public int maxOperations(int[] nums, int k) {
+        Arrays.sort(nums);
+        int left = 0, right = nums.length - 1, pairs = 0;
+        while (left &lt; right) {
+            int sum = nums[left] + nums[right];
+            if (sum == k) { pairs++; left++; right--; }
+            else if (sum &lt; k) left++;
+            else right--;
+        }
+        return pairs;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n log n)</span><span><strong>Space</strong>O(log n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Sorting dominates the linear two-pointer scan.</p><p><strong>Space:</strong> Java’s primitive-array sort uses logarithmic stack space.</p></div>
+</article>

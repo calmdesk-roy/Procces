@@ -1,0 +1,14 @@
+<article class="problem" id="best-time-to-buy-and-sell-stock-iii" data-source-order="284" data-topics="dynamic-programming arrays">
+    <h3>284. Best Time to Buy and Sell Stock III (LeetCode 123)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the maximum profit from at most two stock transactions.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>prices = [3,3,5,0,0,3,1,4]</code></p><p><strong>Output:</strong> <code>6</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>prices = [1,2,3,4,5]</code></p><p><strong>Output:</strong> <code>4</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Track the best state after first buy, first sell, second buy, and second sell for each price.</p>
+    <pre><code class="language-java">public class BestTimeToBuyAndSellStockIII {
+    public int maxProfit(int[] prices){int buy1=Integer.MIN_VALUE,buy2=Integer.MIN_VALUE,sell1=0,sell2=0;for(int price:prices){buy1=Math.max(buy1,-price);sell1=Math.max(sell1,buy1+price);buy2=Math.max(buy2,sell1-price);sell2=Math.max(sell2,buy2+price);}return sell2;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each price updates four constant-time transaction states.</p><p><strong>Space:</strong> Only four profit states are stored.</p></div>
+</article>

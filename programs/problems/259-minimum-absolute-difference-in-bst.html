@@ -1,0 +1,17 @@
+<article class="problem" id="minimum-absolute-difference-in-bst" data-source-order="259" data-topics="trees dfs">
+    <h3>259. Minimum Absolute Difference in BST (LeetCode 530)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Find the smallest absolute difference between values of any two nodes in a BST.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [4,2,6,1,3]</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [1,0,48,null,null,12,49]</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Inorder traversal yields sorted values, so the smallest difference must occur between neighbouring visited values.</p>
+    <pre><code class="language-java">public class MinimumAbsoluteDifferenceInBST {
+    static class TreeNode { int val; TreeNode left,right; TreeNode(int val){this.val=val;} }
+    private Integer previous=null; private int best=Integer.MAX_VALUE;
+    public int getMinimumDifference(TreeNode root){walk(root);return best;}
+    private void walk(TreeNode node){if(node==null)return; walk(node.left); if(previous!=null)best=Math.min(best,node.val-previous); previous=node.val; walk(node.right);}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Inorder traversal visits each node once.</p><p><strong>Space:</strong> The recursion stack follows a tree path of height h.</p></div>
+</article>

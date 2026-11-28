@@ -1,0 +1,24 @@
+<article class="problem" id="can-place-flowers" data-source-order="181" data-topics="arrays greedy">
+    <h3>181. Can Place Flowers (LeetCode 605)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Determine whether n new flowers can be planted in a flowerbed without placing flowers in adjacent plots.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>flowerbed = [1,0,0,0,1], n = 1</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>flowerbed = [1,0,0,0,1], n = 2</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> At each empty plot, plant greedily only when both neighbours are empty or outside the flowerbed. This never harms a later placement.</p>
+    <pre><code class="language-java">public class CanPlaceFlowers {
+    public boolean canPlaceFlowers(int[] flowerbed, int n) {
+        for (int i = 0; i &lt; flowerbed.length &amp;&amp; n &gt; 0; i++) {
+            boolean leftEmpty = i == 0 || flowerbed[i - 1] == 0;
+            boolean rightEmpty = i == flowerbed.length - 1 || flowerbed[i + 1] == 0;
+            if (flowerbed[i] == 0 &amp;&amp; leftEmpty &amp;&amp; rightEmpty) {
+                flowerbed[i] = 1;
+                n--;
+            }
+        }
+        return n == 0;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each plot is inspected at most once.</p><p><strong>Space:</strong> The method changes the supplied array and keeps only a few variables.</p></div>
+</article>

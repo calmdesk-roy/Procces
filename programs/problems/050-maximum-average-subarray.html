@@ -1,0 +1,28 @@
+<article class="problem" id="maximum-average-subarray" data-source-order="50">
+                <h3>50. Maximum Average Subarray I</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the maximum average of a contiguous subarray of length <code>k</code>.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,12,-5,-6,50,3], k = 4</code></p><p><strong>Output:</strong> <code>12.75</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[5], k = 1</code></p><p><strong>Output:</strong> <code>5.0</code></p></div></div>
+                <p><strong>Approach:</strong> The source computes the first window sum, then slides it by adding the incoming value and removing the outgoing value.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">MaximumAverageSubarray</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">1</span>, <span class="token-number">12</span>, <span class="token-number">-5</span>, <span class="token-number">-6</span>, <span class="token-number">50</span>, <span class="token-number">3</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">MaximumAverageSubarray</span>().<span class="token-method">findMaxAverage</span>(numbers, <span class="token-number">4</span>));
+    }
+
+    <span class="token-keyword">public double</span> <span class="token-method">findMaxAverage</span>(<span class="token-type">int</span>[] numbers, <span class="token-type">int</span> k) {
+        <span class="token-type">int</span> sum = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; k; i++) {
+            sum += numbers[i];
+        }
+
+        <span class="token-type">int</span> maximum = sum;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = k; i &lt; numbers.length; i++) {
+            <span class="token-comment">// Add the incoming value and remove the value k positions behind.</span>
+            sum += numbers[i] - numbers[i - k];
+            maximum = <span class="token-type">Math</span>.<span class="token-method">max</span>(maximum, sum);
+        }
+        <span class="token-keyword">return</span> (<span class="token-type">double</span>) maximum / k;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each value enters and leaves the window once.</p><p><strong>Space:</strong> The method uses only scalar counters.</p></div>
+            </article>

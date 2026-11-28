@@ -1,0 +1,48 @@
+<article class="problem" id="min-stack" data-source-order="102">
+                <h3>102. Min Stack</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Implement a stack that can also return its current minimum value in constant time.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>push(-2), push(0), push(-3), getMin(), pop(), top(), getMin()</code></p><p><strong>Output:</strong> <code>-3, 0, -2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>push(2), push(1), pop(), getMin()</code></p><p><strong>Output:</strong> <code>2</code></p></div></div>
+                <p><strong>Approach:</strong> The source pushes the old minimum immediately before any new value that becomes the minimum. When that minimum is popped, the saved value restores it.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Stack</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">MinStackDemo</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">MinStack</span> minStack = <span class="token-keyword">new</span> <span class="token-type">MinStack</span>();
+        minStack.<span class="token-method">push</span>(-<span class="token-number">2</span>);
+        minStack.<span class="token-method">push</span>(<span class="token-number">0</span>);
+        minStack.<span class="token-method">push</span>(-<span class="token-number">3</span>);
+        System.out.<span class="token-method">println</span>(minStack.<span class="token-method">getMin</span>());
+        minStack.<span class="token-method">pop</span>();
+        System.out.<span class="token-method">println</span>(minStack.<span class="token-method">top</span>());
+        System.out.<span class="token-method">println</span>(minStack.<span class="token-method">getMin</span>());
+    }
+
+    <span class="token-keyword">static class</span> <span class="token-type">MinStack</span> {
+        <span class="token-type">int</span> minimum = <span class="token-type">Integer</span>.MAX_VALUE;
+        <span class="token-type">Stack</span>&lt;<span class="token-type">Integer</span>&gt; stack = <span class="token-keyword">new</span> <span class="token-type">Stack</span>&lt;&gt;();
+
+        <span class="token-keyword">public void</span> <span class="token-method">push</span>(<span class="token-type">int</span> value) {
+            <span class="token-comment">// Save the old minimum before replacing it.</span>
+            <span class="token-keyword">if</span> (value &lt;= minimum) {
+                stack.<span class="token-method">push</span>(minimum);
+                minimum = value;
+            }
+            stack.<span class="token-method">push</span>(value);
+        }
+
+        <span class="token-keyword">public void</span> <span class="token-method">pop</span>() {
+            <span class="token-comment">// Restore the previous minimum when the current one is removed.</span>
+            <span class="token-keyword">if</span> (stack.<span class="token-method">pop</span>() == minimum) minimum = stack.<span class="token-method">pop</span>();
+        }
+
+        <span class="token-keyword">public int</span> <span class="token-method">top</span>() {
+            <span class="token-keyword">return</span> stack.<span class="token-method">peek</span>();
+        }
+
+        <span class="token-keyword">public int</span> <span class="token-method">getMin</span>() {
+            <span class="token-keyword">return</span> minimum;
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(1)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each operation performs only a fixed number of stack operations.</p><p><strong>Space:</strong> In the worst case each pushed value is a new minimum, so the source stores one additional saved minimum per value.</p></div>
+            </article>

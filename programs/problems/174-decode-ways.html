@@ -1,0 +1,22 @@
+<article class="problem" id="decode-ways" data-source-order="174" data-topics="strings dynamic-programming">
+    <h3>174. Decode Ways (LeetCode 91)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> A digit string uses 1 through 26 to represent letters A through Z. Return the number of valid ways to decode the entire string; zero cannot decode by itself.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"12"</code></p><p><strong>Output:</strong> <code>2</code></p><p><strong>Explanation:</strong> It may be decoded as AB or L.</p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"06"</code></p><p><strong>Output:</strong> <code>0</code></p></div></div>
+    <p><strong>Approach:</strong> At each position, extend valid decodings with a one-digit value when non-zero and with a two-digit value when it lies from 10 through 26.</p>
+    <pre><code class="language-java">public class DecodeWays {
+    public static int numDecodings(String digits) {
+        if (digits.isEmpty() || digits.charAt(0) == '0') return 0;
+        int twoBack = 1, oneBack = 1;
+        for (int i = 1; i &lt; digits.length(); i++) {
+            int current = 0;
+            if (digits.charAt(i) != '0') current += oneBack;
+            int pair = Integer.parseInt(digits.substring(i - 1, i + 1));
+            if (pair &gt;= 10 &amp;&amp; pair &lt;= 26) current += twoBack;
+            twoBack = oneBack; oneBack = current;
+        }
+        return oneBack;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each digit is considered once with its previous neighbour.</p><p><strong>Space:</strong> Only the two previous dynamic-programming totals are retained.</p></div>
+</article>

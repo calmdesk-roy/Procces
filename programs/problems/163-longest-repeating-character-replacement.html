@@ -1,0 +1,20 @@
+<article class="problem" id="longest-repeating-character-replacement" data-source-order="163" data-topics="strings">
+    <h3>163. Longest Repeating Character Replacement (LeetCode 424)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given an uppercase string and k replacements, return the maximum length of a substring that can be changed so all of its characters are equal using at most k replacements.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = "ABAB", k = 2</code></p><p><strong>Output:</strong> <code>4</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = "AABABBA", k = 1</code></p><p><strong>Output:</strong> <code>4</code></p></div></div>
+    <p><strong>Approach:</strong> Maintain a sliding window and its largest character frequency. The other characters are exactly the replacements needed; shrink only when that number exceeds k.</p>
+    <pre><code class="language-java">public class LongestRepeatingCharacterReplacement {
+    public static int characterReplacement(String text, int k) {
+        int[] counts = new int[26];
+        int left = 0, mostFrequent = 0, best = 0;
+        for (int right = 0; right &lt; text.length(); right++) {
+            mostFrequent = Math.max(mostFrequent, ++counts[text.charAt(right) - 'A']);
+            while (right - left + 1 - mostFrequent &gt; k) counts[text.charAt(left++) - 'A']--;
+            best = Math.max(best, right - left + 1);
+        }
+        return best;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each pointer moves forward at most n times.</p><p><strong>Space:</strong> The frequency array has a fixed 26-letter size.</p></div>
+</article>

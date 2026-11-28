@@ -1,0 +1,46 @@
+<article class="problem" id="word-search-repeat" data-source-order="146">
+                <h3>146. Word Search</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> This second source entry contains no code; DFS backtracking marks the active path in place.</div>
+                <figure class="source-visual"><img src="images/image34.jpg" alt="Word search board with highlighted path"><figcaption>Source visual: adjacent cells can form the requested word.</figcaption></figure>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>board, word = "ABCCED"</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>board, word = "ABCB"</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+                <p><strong>Approach:</strong> Start from each possible first character, search four directions, and temporarily mark a used cell so one path cannot reuse it.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">WordSearchOptimized</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">char</span>[][] board = {{<span class="token-string">'A'</span>, <span class="token-string">'B'</span>, <span class="token-string">'C'</span>, <span class="token-string">'E'</span>}, {<span class="token-string">'S'</span>, <span class="token-string">'F'</span>, <span class="token-string">'C'</span>, <span class="token-string">'S'</span>}, {<span class="token-string">'A'</span>, <span class="token-string">'D'</span>, <span class="token-string">'E'</span>, <span class="token-string">'E'</span>}};
+        System.out.<span class="token-method">println</span>(<span class="token-method">exist</span>(board, <span class="token-string">"ABCCED"</span>));
+    }
+
+    <span class="token-keyword">public static boolean</span> <span class="token-method">exist</span>(<span class="token-type">char</span>[][] board, <span class="token-type">String</span> word) {
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">0</span>; row &lt; board.length; row++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">0</span>; column &lt; board[<span class="token-number">0</span>].length; column++) {
+                <span class="token-keyword">if</span> (<span class="token-method">search</span>(board, word, row, column, <span class="token-number">0</span>)) {
+                    <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+                }
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+    }
+
+    <span class="token-keyword">private static boolean</span> <span class="token-method">search</span>(<span class="token-type">char</span>[][] board, <span class="token-type">String</span> word, <span class="token-type">int</span> row, <span class="token-type">int</span> column, <span class="token-type">int</span> i) {
+        <span class="token-keyword">if</span> (i == word.<span class="token-method">length</span>()) {
+            <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+        }
+        <span class="token-keyword">if</span> (
+            row &lt; <span class="token-number">0</span> || row == board.length || column &lt; <span class="token-number">0</span> ||
+            column == board[<span class="token-number">0</span>].length || board[row][column] != word.<span class="token-method">charAt</span>(i)
+        ) {
+            <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+        }
+        <span class="token-type">char</span> saved = board[row][column];
+        board[row][column] = <span class="token-string">'#'</span>;
+        <span class="token-type">boolean</span> found =
+            <span class="token-method">search</span>(board, word, row + <span class="token-number">1</span>, column, i + <span class="token-number">1</span>) ||
+            <span class="token-method">search</span>(board, word, row - <span class="token-number">1</span>, column, i + <span class="token-number">1</span>) ||
+            <span class="token-method">search</span>(board, word, row, column + <span class="token-number">1</span>, i + <span class="token-number">1</span>) ||
+            <span class="token-method">search</span>(board, word, row, column - <span class="token-number">1</span>, i + <span class="token-number">1</span>);
+        board[row][column] = saved;
+        <span class="token-keyword">return</span> found;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(mn × 4ᴸ)</span><span><strong>Space</strong>O(L)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each of mn starting cells can branch to at most four neighbours for each of L word characters.</p><p><strong>Space:</strong> The active DFS call stack holds at most L cells; the board itself is marked and restored in place.</p></div>
+            </article>

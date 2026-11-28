@@ -1,0 +1,22 @@
+<article class="problem" id="online-stock-span" data-source-order="224" data-topics="stack design">
+    <h3>224. Online Stock Span (LeetCode 901)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> For each incoming stock price, return how many consecutive days ending today had price less than or equal to today’s price.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>next(100), next(80), next(60), next(70), next(60), next(75), next(85)</code></p><p><strong>Output:</strong> <code>[1,1,1,2,1,4,6]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>next(31), next(41), next(48), next(59), next(79)</code></p><p><strong>Output:</strong> <code>[1,2,3,4,5]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Keep a decreasing stack of price and accumulated span. Pop every smaller or equal price and combine its span into today’s span.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class StockSpanner {
+    private final Deque&lt;int[]&gt; stack = new ArrayDeque&lt;&gt;();
+    public int next(int price) {
+        int span = 1;
+        while (!stack.isEmpty() &amp;&amp; stack.peek()[0] &lt;= price) span += stack.pop()[1];
+        stack.push(new int[]{price, span});
+        return span;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(1) amortized</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every price enters the monotonic stack once and is removed at most once.</p><p><strong>Space:</strong> The stack retains unresolved decreasing prices.</p></div>
+</article>

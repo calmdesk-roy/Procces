@@ -1,0 +1,24 @@
+<article class="problem" id="sorted-squares" data-source-order="46"><h3>46. Squares of a Sorted Array</h3><div class="problem-summary"><strong>Problem:</strong> Return squared values in non-decreasing order.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[-4,-1,0,3,10]</code></p><p><strong>Output:</strong> <code>[0,1,9,16,100]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[-7,-3,2,3,11]</code></p><p><strong>Output:</strong> <code>[4,9,9,49,121]</code></p></div></div><p><strong>Approach:</strong> The source compares absolute values at both ends and fills the result from its largest position backward.</p><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">SortedSquares</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">-4</span>, <span class="token-number">-1</span>, <span class="token-number">0</span>, <span class="token-number">3</span>, <span class="token-number">10</span>};
+        <span class="token-type">int</span>[] result = <span class="token-keyword">new</span> <span class="token-type">SortedSquares</span>().<span class="token-method">sortedSquares</span>(numbers);
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">toString</span>(result));
+    }
+
+    <span class="token-keyword">public int</span>[] <span class="token-method">sortedSquares</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">int</span> length = numbers.length;
+        <span class="token-type">int</span>[] result = <span class="token-keyword">new int</span>[length];
+        <span class="token-type">int</span> left = <span class="token-number">0</span>, right = length - <span class="token-number">1</span>;
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = length - <span class="token-number">1</span>; i &gt;= <span class="token-number">0</span>; i--) {
+            <span class="token-keyword">if</span> (<span class="token-type">Math</span>.<span class="token-method">abs</span>(numbers[left]) &gt; <span class="token-type">Math</span>.<span class="token-method">abs</span>(numbers[right])) {
+                result[i] = numbers[left] * numbers[left++];
+            } <span class="token-keyword">else</span> {
+                result[i] = numbers[right] * numbers[right--];
+            }
+        }
+        <span class="token-keyword">return</span> result;
+    }
+}</code></pre><div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each endpoint advances at most n times.</p><p><strong>Space:</strong> The returned result array has n positions.</p></div></article>

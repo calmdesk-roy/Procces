@@ -1,0 +1,22 @@
+<article class="problem" id="number-of-provinces" data-source-order="208" data-topics="graphs dfs matrices">
+    <h3>208. Number of Provinces (LeetCode 547)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given an adjacency matrix for directly connected cities, return the number of connected components (provinces).</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>isConnected = [[1,1,0],[1,1,0],[0,0,1]]</code></p><p><strong>Output:</strong> <code>2</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>isConnected = [[1,0,0],[0,1,0],[0,0,1]]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Start a DFS at every unvisited city. One DFS marks exactly one province, so the number of starts is the answer.</p>
+    <pre><code class="language-java">public class NumberOfProvinces {
+    public int findCircleNum(int[][] isConnected) {
+        boolean[] seen = new boolean[isConnected.length]; int provinces = 0;
+        for (int i = 0; i &lt; seen.length; i++) if (!seen[i]) { provinces++; mark(i, isConnected, seen); }
+        return provinces;
+    }
+    private void mark(int city, int[][] graph, boolean[] seen) {
+        seen[city] = true;
+        for (int next = 0; next &lt; graph.length; next++) if (graph[city][next] == 1 &amp;&amp; !seen[next]) mark(next, graph, seen);
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each DFS may inspect a full row of the n by n adjacency matrix.</p><p><strong>Space:</strong> The visited array and recursion depth are at most n.</p></div>
+</article>

@@ -1,0 +1,28 @@
+<article class="problem" id="path-sum-iii" data-source-order="202" data-topics="trees prefix-sum hash-table">
+    <h3>202. Path Sum III (LeetCode 437)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Count downward paths in a binary tree whose node values sum to targetSum. A path may start and end at any nodes but must go from parent to child.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [10,5,-3,3,2,null,11,3,-2,null,1], targetSum = 8</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Track prefix sums on the current root-to-node path. A previous prefix of currentSum - targetSum marks a valid path ending here.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class PathSumIII {
+    static class TreeNode { int val; TreeNode left, right; TreeNode(int val) { this.val = val; } }
+    public int pathSum(TreeNode root, int targetSum) {
+        Map&lt;Long, Integer&gt; prefix = new HashMap&lt;&gt;(); prefix.put(0L, 1);
+        return dfs(root, 0, targetSum, prefix);
+    }
+    private int dfs(TreeNode node, long sum, int target, Map&lt;Long, Integer&gt; prefix) {
+        if (node == null) return 0;
+        sum += node.val; int count = prefix.getOrDefault(sum - target, 0);
+        prefix.merge(sum, 1, Integer::sum);
+        count += dfs(node.left, sum, target, prefix) + dfs(node.right, sum, target, prefix);
+        prefix.put(sum, prefix.get(sum) - 1);
+        return count;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each node updates and queries the prefix map once.</p><p><strong>Space:</strong> The map holds prefix sums only for the current path, up to height h.</p></div>
+</article>

@@ -1,0 +1,17 @@
+<article class="problem" id="n-repeated-element-source" data-source-order="143"><h3>143. N-Repeated Element in Size 2N Array</h3><div class="problem-summary"><strong>Source implementation:</strong> The document’s method is retained exactly; it reports whether any duplicate exists rather than returning the repeated value requested by the title.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,3]</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[2,1,2,5,3,2]</code></p><p><strong>Output:</strong> <code>2</code></p></div></div><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
+<span class="token-keyword">public class</span> <span class="token-type">NRepeatedElementSource</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">3</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">NRepeatedElementSource</span>().<span class="token-method">containsDuplicate</span>(numbers));
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">containsDuplicate</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">HashSet</span>&lt;<span class="token-type">Integer</span>&gt; seen = <span class="token-keyword">new</span> <span class="token-type">HashSet</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> number : numbers) {
+            <span class="token-keyword">if</span> (!seen.<span class="token-method">add</span>(number)) {
+                <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+    }
+}</code></pre><div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source processes each value until it finds a repeated one.</p><p><strong>Space:</strong> Its set can hold every distinct value encountered.</p></div></article>

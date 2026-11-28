@@ -1,0 +1,24 @@
+<article class="problem" id="climbing-stairs" data-source-order="133">
+                <h3>133. Climbing Stairs</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Count distinct ways to reach step <code>n</code> using one- or two-step moves.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 2</code></p><p><strong>Output:</strong> <code>2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 3</code></p><p><strong>Output:</strong> <code>3</code></p></div></div>
+                <p><strong>Approach:</strong> The source iteratively computes the Fibonacci-style recurrence, retaining only the two previous step counts.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">ClimbingStairs</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">ClimbingStairs</span>().<span class="token-method">climbStairs</span>(<span class="token-number">3</span>));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">climbStairs</span>(<span class="token-type">int</span> steps) {
+        <span class="token-keyword">if</span> (steps == <span class="token-number">0</span> || steps == <span class="token-number">1</span>) <span class="token-keyword">return</span> <span class="token-number">1</span>;
+        <span class="token-type">int</span> previous = <span class="token-number">1</span>;
+        <span class="token-type">int</span> current = <span class="token-number">1</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> step = <span class="token-number">2</span>; step &lt;= steps; step++) {
+            <span class="token-type">int</span> temporary = current;
+            current = previous + current;
+            previous = temporary;
+        }
+        <span class="token-keyword">return</span> current;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source loops once for every step from 2 through n.</p><p><strong>Space:</strong> It retains only the previous, current, and temporary counts.</p></div>
+            </article>

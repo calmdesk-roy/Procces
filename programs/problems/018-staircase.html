@@ -1,0 +1,31 @@
+<article class="problem" id="staircase" data-source-order="18">
+                <h3>18. Staircase</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Print a right-aligned staircase of <code>#</code> characters with height <code>n</code>.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>5</code></p><p><strong>Output:</strong> <code>    # /   ## /  ### / #### / #####</code> (each slash denotes a new line).</p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>3</code></p><p><strong>Output:</strong> <code>  # / ## / ###</code> (each slash denotes a new line).</p></div>
+                </div>
+                <figure class="source-visual">
+                    <img src="images/image66.png" alt="Right-aligned staircase pattern with five rows">
+                    <figcaption>Source visual: a staircase of height 5.</figcaption>
+                </figure>
+                <p><strong>Approach:</strong> For each row, the source creates <code>n - i</code> spaces and <code>i</code> hash characters.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Scanner</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">PatternStairCase</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">Scanner</span> <span class="token-variable">scanner</span> = <span class="token-keyword">new</span> <span class="token-type">Scanner</span>(<span class="token-type">System</span>.<span class="token-variable">in</span>);
+        <span class="token-type">int</span> <span class="token-variable">n</span> = <span class="token-variable">scanner</span>.<span class="token-method">nextInt</span>();
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">1</span>; <span class="token-variable">i</span> &lt;= <span class="token-variable">n</span>; <span class="token-variable">i</span>++) {
+            System.out.<span class="token-method">println</span>(
+                <span class="token-keyword">new</span> <span class="token-type">String</span>(<span class="token-keyword">new</span> <span class="token-type">char</span>[<span class="token-variable">n</span> - <span class="token-variable">i</span>]).<span class="token-method">replace</span>(<span class="token-string">"\0"</span>, <span class="token-string">" "</span>)
+                + <span class="token-keyword">new</span> <span class="token-type">String</span>(<span class="token-keyword">new</span> <span class="token-type">char</span>[<span class="token-variable">i</span>]).<span class="token-method">replace</span>(<span class="token-string">"\0"</span>, <span class="token-string">"#"</span>)
+            );
+        }
+        <span class="token-variable">scanner</span>.<span class="token-method">close</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Across n rows, n characters are formed and printed per row, yielding n × n output work.</p><p><strong>Space:</strong> The largest temporary character array/string for a row contains n characters.</p></div>
+            </article>

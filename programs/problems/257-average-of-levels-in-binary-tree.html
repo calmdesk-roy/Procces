@@ -1,0 +1,16 @@
+<article class="problem" id="average-of-levels-in-binary-tree" data-source-order="257" data-topics="trees bfs queue">
+    <h3>257. Average of Levels in Binary Tree (LeetCode 637)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the average value of the nodes on each binary-tree level.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [3,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>[3.0,14.5,11.0]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [3,9,20,15,7]</code></p><p><strong>Output:</strong> <code>[3.0,14.5,11.0]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> BFS groups nodes by level, so each group sum can be divided by its size.</p>
+    <pre><code class="language-java">import java.util.*;
+public class AverageOfLevelsInBinaryTree {
+    static class TreeNode { int val; TreeNode left,right; TreeNode(int val){this.val=val;} }
+    public List&lt;Double&gt; averageOfLevels(TreeNode root) { List&lt;Double&gt; answer=new ArrayList&lt;&gt;(); Queue&lt;TreeNode&gt; queue=new ArrayDeque&lt;&gt;(); queue.offer(root); while(!queue.isEmpty()){int size=queue.size(); double sum=0; for(int i=0;i&lt;size;i++){TreeNode node=queue.poll(); sum+=node.val; if(node.left!=null)queue.offer(node.left); if(node.right!=null)queue.offer(node.right);} answer.add(sum/size);} return answer; }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(w)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every node is added to and removed from the queue once.</p><p><strong>Space:</strong> The queue holds at most the widest level, w.</p></div>
+</article>

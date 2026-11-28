@@ -1,0 +1,48 @@
+<article class="problem" id="lowest-common-ancestor-bst" data-source-order="30">
+                <h3>30. 235. Lowest Common Ancestor of a Binary Search Tree</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Find the lowest node in a BST that has both specified nodes in its subtree.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> BST <code>[6,2,8,0,4,7,9,null,null,3,5]</code>, <code>p = 2</code>, <code>q = 8</code>.</p><p><strong>Output:</strong> <code>6</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> same BST, <code>p = 2</code>, <code>q = 4</code>.</p><p><strong>Output:</strong> <code>2</code></p></div>
+                </div>
+                <div class="source-visual-gallery">
+                    <figure class="source-visual">
+                        <img src="images/image19.png" alt="Binary search tree showing nodes 2 and 8 with lowest common ancestor 6">
+                        <figcaption>Source visual: nodes 2 and 8 meet at 6.</figcaption>
+                    </figure>
+                    <figure class="source-visual">
+                        <img src="images/image64.png" alt="Binary search tree showing node 2 as the lowest common ancestor of nodes 2 and 4">
+                        <figcaption>Source visual: a node may be its own ancestor.</figcaption>
+                    </figure>
+                </div>
+                <p><strong>Approach:</strong> The document follows BST ordering: recurse left if both values are smaller, right if both are larger, otherwise the current root separates them and is the answer.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">LowestCommonAncestorBst</span> {
+    <span class="token-keyword">static</span> <span class="token-keyword">class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> <span class="token-variable">val</span>;
+        <span class="token-type">TreeNode</span> <span class="token-variable">left</span>, <span class="token-variable">right</span>;
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> <span class="token-variable">val</span>) {
+            <span class="token-keyword">this</span>.<span class="token-variable">val</span> = <span class="token-variable">val</span>;
+        }
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">TreeNode</span> <span class="token-variable">root</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">6</span>);
+        <span class="token-variable">root</span>.<span class="token-variable">left</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">2</span>);
+        <span class="token-variable">root</span>.<span class="token-variable">right</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">8</span>);
+        <span class="token-variable">root</span>.<span class="token-variable">left</span>.<span class="token-variable">right</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">4</span>);
+        <span class="token-type">LowestCommonAncestorBst</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">LowestCommonAncestorBst</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-variable">solution</span>.<span class="token-method">lowestCommonAncestor</span>(<span class="token-variable">root</span>, <span class="token-variable">root</span>.<span class="token-variable">left</span>, <span class="token-variable">root</span>.<span class="token-variable">right</span>).<span class="token-variable">val</span>);
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">TreeNode</span> <span class="token-method">lowestCommonAncestor</span>(<span class="token-type">TreeNode</span> <span class="token-variable">root</span>, <span class="token-type">TreeNode</span> <span class="token-variable">first</span>, <span class="token-type">TreeNode</span> <span class="token-variable">second</span>) {
+        <span class="token-keyword">if</span> (<span class="token-variable">root</span> == <span class="token-keyword">null</span>) <span class="token-keyword">return</span> <span class="token-keyword">null</span>;
+        <span class="token-keyword">if</span> (<span class="token-variable">first</span>.<span class="token-variable">val</span> &lt; <span class="token-variable">root</span>.<span class="token-variable">val</span> &amp;&amp; <span class="token-variable">second</span>.<span class="token-variable">val</span> &lt; <span class="token-variable">root</span>.<span class="token-variable">val</span>) {
+            <span class="token-keyword">return</span> <span class="token-method">lowestCommonAncestor</span>(<span class="token-variable">root</span>.<span class="token-variable">left</span>, <span class="token-variable">first</span>, <span class="token-variable">second</span>);
+        } <span class="token-keyword">else</span> <span class="token-keyword">if</span> (<span class="token-variable">first</span>.<span class="token-variable">val</span> &gt; <span class="token-variable">root</span>.<span class="token-variable">val</span> &amp;&amp; <span class="token-variable">second</span>.<span class="token-variable">val</span> &gt; <span class="token-variable">root</span>.<span class="token-variable">val</span>) {
+            <span class="token-keyword">return</span> <span class="token-method">lowestCommonAncestor</span>(<span class="token-variable">root</span>.<span class="token-variable">right</span>, <span class="token-variable">first</span>, <span class="token-variable">second</span>);
+        } <span class="token-keyword">else</span> <span class="token-keyword">return</span> <span class="token-variable">root</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(h)</span><span><strong>Space</strong>O(h)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> The algorithm chooses only one child per level and therefore follows one root-to-node path of height h.</p><p><strong>Space:</strong> Recursive calls occupy up to h stack frames; h is O(log n) for a balanced BST and O(n) when skewed.</p></div>
+            </article>

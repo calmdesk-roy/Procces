@@ -1,0 +1,25 @@
+<article class="problem" id="insert-delete-getrandom-o1" data-source-order="230" data-topics="arrays hash-table design">
+    <h3>230. Insert Delete GetRandom O(1) (LeetCode 380)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Design a set supporting insert, remove, and returning a uniformly random element in expected constant time.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>insert(1), remove(2), insert(2), getRandom(), remove(1), insert(2), getRandom()</code></p><p><strong>Output:</strong> <code>[true,false,true,1 or 2,true,false,2]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>insert(5), remove(5)</code></p><p><strong>Output:</strong> <code>[true,true]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Store values in an array and map each value to its array position. Removal swaps the last value into the removed slot.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class RandomizedSet {
+    private final List&lt;Integer&gt; values = new ArrayList&lt;&gt;();
+    private final Map&lt;Integer, Integer&gt; positions = new HashMap&lt;&gt;();
+    private final Random random = new Random();
+    public boolean insert(int val) { if (positions.containsKey(val)) return false; positions.put(val, values.size()); values.add(val); return true; }
+    public boolean remove(int val) {
+        Integer i = positions.get(val); if (i == null) return false;
+        int last = values.get(values.size() - 1); values.set(i, last); positions.put(last, i);
+        values.remove(values.size() - 1); positions.remove(val); return true;
+    }
+    public int getRandom() { return values.get(random.nextInt(values.size())); }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(1) expected</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Hash-map operations and array-list final-slot removal are expected constant time.</p><p><strong>Space:</strong> The list and map store one entry for every set member.</p></div>
+</article>

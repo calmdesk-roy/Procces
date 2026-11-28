@@ -1,0 +1,49 @@
+<article class="problem" id="course-schedule" data-source-order="118">
+                <h3>118. Course Schedule</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; Kahn’s topological sort detects whether a prerequisite cycle exists.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>2, [[1,0]]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>2, [[1,0],[0,1]]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+                <p><strong>Approach:</strong> Repeatedly take courses with no unfinished prerequisites. A cycle leaves at least one course unprocessed.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayDeque</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Queue</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">CourseSchedule</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[][] prerequisites = {{<span class="token-number">1</span>, <span class="token-number">0</span>}};
+        System.out.<span class="token-method">println</span>(<span class="token-method">canFinish</span>(<span class="token-number">2</span>, prerequisites));
+    }
+
+    <span class="token-keyword">public static boolean</span> <span class="token-method">canFinish</span>(<span class="token-type">int</span> courseCount, <span class="token-type">int</span>[][] prerequisites) {
+        <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; nextCourses = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+        <span class="token-type">int</span>[] indegree = <span class="token-keyword">new int</span>[courseCount];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> course = <span class="token-number">0</span>; course &lt; courseCount; course++) {
+            nextCourses.<span class="token-method">add</span>(<span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;());
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">int</span>[] prerequisite : prerequisites) {
+            nextCourses.<span class="token-method">get</span>(prerequisite[<span class="token-number">1</span>]).<span class="token-method">add</span>(prerequisite[<span class="token-number">0</span>]);
+            indegree[prerequisite[<span class="token-number">0</span>]]++;
+        }
+
+        <span class="token-type">Queue</span>&lt;<span class="token-type">Integer</span>&gt; available = <span class="token-keyword">new</span> <span class="token-type">ArrayDeque</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> course = <span class="token-number">0</span>; course &lt; courseCount; course++) {
+            <span class="token-keyword">if</span> (indegree[course] == <span class="token-number">0</span>) {
+                available.<span class="token-method">add</span>(course);
+            }
+        }
+
+        <span class="token-type">int</span> completed = <span class="token-number">0</span>;
+        <span class="token-keyword">while</span> (!available.<span class="token-method">isEmpty</span>()) {
+            <span class="token-type">int</span> course = available.<span class="token-method">remove</span>();
+            completed++;
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> next : nextCourses.<span class="token-method">get</span>(course)) {
+                <span class="token-keyword">if</span> (--indegree[next] == <span class="token-number">0</span>) {
+                    available.<span class="token-method">add</span>(next);
+                }
+            }
+        }
+        <span class="token-keyword">return</span> completed == courseCount;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(V + E)</span><span><strong>Space</strong>O(V + E)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Every course enters the queue once and every prerequisite edge is inspected once.</p><p><strong>Space:</strong> The adjacency list, indegree array, and queue store at most the courses and prerequisite edges.</p></div>
+            </article>

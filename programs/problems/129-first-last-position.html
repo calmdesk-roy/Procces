@@ -1,0 +1,38 @@
+<article class="problem" id="first-last-position" data-source-order="129">
+                <h3>129. Find First and Last Position of Element in Sorted Array</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the first and last indices of a target in a sorted array, or <code>[-1,-1]</code> when absent.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [5,7,7,8,8,10], target = 8</code></p><p><strong>Output:</strong> <code>[3,4]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums = [5,7,7,8,8,10], target = 6</code></p><p><strong>Output:</strong> <code>[-1,-1]</code></p></div></div>
+                <p><strong>Approach:</strong> The source runs binary search twice: on a match it continues left for the first occurrence and right for the last occurrence.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">FirstLastPosition</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">5</span>, <span class="token-number">7</span>, <span class="token-number">7</span>, <span class="token-number">8</span>, <span class="token-number">8</span>, <span class="token-number">10</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">toString</span>(<span class="token-keyword">new</span> <span class="token-type">FirstLastPosition</span>().<span class="token-method">searchRange</span>(numbers, <span class="token-number">8</span>)));
+    }
+
+    <span class="token-keyword">public int</span>[] <span class="token-method">searchRange</span>(<span class="token-type">int</span>[] numbers, <span class="token-type">int</span> target) {
+        <span class="token-type">int</span>[] result = {-<span class="token-number">1</span>, -<span class="token-number">1</span>};
+        result[<span class="token-number">0</span>] = <span class="token-method">binarySearch</span>(numbers, target, <span class="token-keyword">true</span>);
+        result[<span class="token-number">1</span>] = <span class="token-method">binarySearch</span>(numbers, target, <span class="token-keyword">false</span>);
+        <span class="token-keyword">return</span> result;
+    }
+
+    <span class="token-keyword">private int</span> <span class="token-method">binarySearch</span>(<span class="token-type">int</span>[] numbers, <span class="token-type">int</span> target, <span class="token-keyword">boolean</span> firstOccurrence) {
+        <span class="token-type">int</span> i = -<span class="token-number">1</span>;
+        <span class="token-type">int</span> left = <span class="token-number">0</span>;
+        <span class="token-type">int</span> right = numbers.length - <span class="token-number">1</span>;
+        <span class="token-keyword">while</span> (left &lt;= right) {
+            <span class="token-type">int</span> middle = left + (right - left) / <span class="token-number">2</span>;
+            <span class="token-keyword">if</span> (numbers[middle] == target) {
+                i = middle;
+                <span class="token-keyword">if</span> (firstOccurrence) right = middle - <span class="token-number">1</span>;
+                <span class="token-keyword">else</span> left = middle + <span class="token-number">1</span>;
+            } <span class="token-keyword">else if</span> (numbers[middle] &lt; target) left = middle + <span class="token-number">1</span>;
+            <span class="token-keyword">else</span> right = middle - <span class="token-number">1</span>;
+        }
+        <span class="token-keyword">return</span> i;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(log n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source performs two independent binary searches, which is still O(log n).</p><p><strong>Space:</strong> It uses a two-element result array and a fixed number of index variables.</p></div>
+            </article>

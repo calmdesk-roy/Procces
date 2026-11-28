@@ -1,0 +1,22 @@
+<article class="problem" id="candy" data-source-order="232" data-topics="arrays greedy">
+    <h3>232. Candy (LeetCode 135)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Assign at least one candy to every child so a child with a higher rating than an immediate neighbour gets more candy. Minimize the total.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>ratings = [1,0,2]</code></p><p><strong>Output:</strong> <code>5</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>ratings = [1,2,2]</code></p><p><strong>Output:</strong> <code>4</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> A left-to-right pass satisfies rising slopes; a right-to-left pass fixes falling slopes and takes the larger requirement.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class Candy {
+    public int candy(int[] ratings) {
+        int[] candies = new int[ratings.length]; Arrays.fill(candies, 1);
+        for (int i = 1; i &lt; ratings.length; i++) if (ratings[i] &gt; ratings[i - 1]) candies[i] = candies[i - 1] + 1;
+        int total = candies[ratings.length - 1];
+        for (int i = ratings.length - 2; i &gt;= 0; i--) { if (ratings[i] &gt; ratings[i + 1]) candies[i] = Math.max(candies[i], candies[i + 1] + 1); total += candies[i]; }
+        return total;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Two linear passes determine all local constraints.</p><p><strong>Space:</strong> One candy count is stored for each child.</p></div>
+</article>

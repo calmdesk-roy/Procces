@@ -1,0 +1,25 @@
+<article class="problem" id="valid-parentheses" data-source-order="101">
+                <h3>101. Valid Parentheses</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Decide whether opening brackets are closed by the correct type in the correct order.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"()[]{}"</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"(]"</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+                <p><strong>Approach:</strong> The source pushes the required closing bracket for each opener. A closer must match the stack top; otherwise the string is invalid.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Stack</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">ValidParentheses</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">ValidParentheses</span>().<span class="token-method">isValid</span>(<span class="token-string">"()[]{}"</span>));
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">isValid</span>(<span class="token-type">String</span> text) {
+        <span class="token-type">Stack</span>&lt;<span class="token-type">Character</span>&gt; expectedClosers = <span class="token-keyword">new</span> <span class="token-type">Stack</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">char</span> ch : text.<span class="token-method">toCharArray</span>()) {
+            <span class="token-keyword">if</span> (ch == <span class="token-string">'('</span>) expectedClosers.<span class="token-method">push</span>(<span class="token-string">')'</span>);
+            <span class="token-keyword">else if</span> (ch == <span class="token-string">'{'</span>) expectedClosers.<span class="token-method">push</span>(<span class="token-string">'}'</span>);
+            <span class="token-keyword">else if</span> (ch == <span class="token-string">'['</span>) expectedClosers.<span class="token-method">push</span>(<span class="token-string">']'</span>);
+            <span class="token-keyword">else if</span> (expectedClosers.<span class="token-method">empty</span>() || expectedClosers.<span class="token-method">pop</span>() != ch) <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+        }
+        <span class="token-keyword">return</span> expectedClosers.<span class="token-method">isEmpty</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source reads each bracket once and performs at most one stack operation for it.</p><p><strong>Space:</strong> All opening brackets may be stored as expected closing brackets before a closer appears.</p></div>
+            </article>

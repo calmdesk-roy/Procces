@@ -1,0 +1,24 @@
+<article class="problem" id="ransom-note" data-source-order="33">
+                <h3>33. Ransom Note</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return whether every letter of <code>ransomNote</code> can be supplied by <code>magazine</code> at most once.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>ransomNote = "a", magazine = "b"</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>ransomNote = "aa", magazine = "aab"</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+                </div>
+                <p><strong>Approach:</strong> The source counts available magazine letters, then decrements the matching counter for each ransom-note letter. A negative count means a required letter is unavailable.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">RansomNote</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">RansomNote</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">RansomNote</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-variable">solution</span>.<span class="token-method">canConstruct</span>(<span class="token-string">"aa"</span>, <span class="token-string">"aab"</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">boolean</span> <span class="token-method">canConstruct</span>(<span class="token-type">String</span> <span class="token-variable">ransomNote</span>, <span class="token-type">String</span> <span class="token-variable">magazine</span>) {
+        <span class="token-type">int</span>[] <span class="token-variable">counts</span> = <span class="token-keyword">new</span> <span class="token-type">int</span>[<span class="token-number">26</span>];
+        <span class="token-keyword">for</span> (<span class="token-type">char</span> <span class="token-variable">ch</span> : <span class="token-variable">magazine</span>.<span class="token-method">toCharArray</span>()) ++<span class="token-variable">counts</span>[<span class="token-variable">ch</span> - <span class="token-string">'a'</span>];
+        <span class="token-keyword">for</span> (<span class="token-type">char</span> <span class="token-variable">ch</span> : <span class="token-variable">ransomNote</span>.<span class="token-method">toCharArray</span>()) <span class="token-keyword">if</span> (--<span class="token-variable">counts</span>[<span class="token-variable">ch</span> - <span class="token-string">'a'</span>] &lt; <span class="token-number">0</span>) <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+        <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(m + r)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> It scans all m magazine characters and all r ransom-note characters once.</p><p><strong>Space:</strong> The 26-counter array is fixed-size for lowercase English letters.</p></div>
+            </article>

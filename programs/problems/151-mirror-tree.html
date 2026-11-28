@@ -1,0 +1,35 @@
+<article class="problem" id="mirror-tree" data-source-order="151">
+                <h3>151. Mirror a Binary Tree</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original gives only a title; recursively swap each node’s two child pointers.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[4,2,7,1,3,6,9]</code></p><p><strong>Output:</strong> <code>[4,7,2,9,6,3,1]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[]</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
+                <p><strong>Approach:</strong> At each node, mirror both subtrees and exchange their positions.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">MirrorBinaryTree</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">TreeNode</span> left, right;
+
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">TreeNode</span> root = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">4</span>);
+        root.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">2</span>);
+        root.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">7</span>);
+        <span class="token-method">mirror</span>(root);
+        System.out.<span class="token-method">println</span>(root.left.value + <span class="token-string">", "</span> + root.right.value);
+    }
+
+    <span class="token-keyword">public static</span> <span class="token-type">TreeNode</span> <span class="token-method">mirror</span>(<span class="token-type">TreeNode</span> root) {
+        <span class="token-keyword">if</span> (root == <span class="token-keyword">null</span>) {
+            <span class="token-keyword">return</span> <span class="token-keyword">null</span>;
+        }
+        <span class="token-type">TreeNode</span> left = <span class="token-method">mirror</span>(root.left);
+        root.left = <span class="token-method">mirror</span>(root.right);
+        root.right = left;
+        <span class="token-keyword">return</span> root;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each tree node is visited once and has its child references exchanged.</p><p><strong>Space:</strong> The recursion stack holds at most one root-to-leaf path of height h.</p></div>
+            </article>

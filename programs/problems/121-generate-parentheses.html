@@ -1,0 +1,41 @@
+<article class="problem" id="generate-parentheses" data-source-order="121">
+                <h3>121. Generate Parentheses</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; valid-prefix backtracking avoids generating invalid strings.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 3</code></p><p><strong>Output:</strong> <code>[((())),(()()),(())(),()(()) ,()()()]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 1</code></p><p><strong>Output:</strong> <code>[()]</code></p></div></div>
+                <p><strong>Approach:</strong> Add an opening bracket while openings remain; add a closing bracket only when it cannot make the prefix invalid.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">GenerateParentheses</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        System.out.<span class="token-method">println</span>(<span class="token-method">generateParenthesis</span>(<span class="token-number">3</span>));
+    }
+
+    <span class="token-keyword">public static</span> <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; <span class="token-method">generateParenthesis</span>(<span class="token-type">int</span> pairs) {
+        <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; results = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+        <span class="token-method">build</span>(pairs, <span class="token-number">0</span>, <span class="token-number">0</span>, <span class="token-keyword">new</span> <span class="token-type">StringBuilder</span>(), results);
+        <span class="token-keyword">return</span> results;
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">build</span>(
+        <span class="token-type">int</span> pairs, <span class="token-type">int</span> opened, <span class="token-type">int</span> closed,
+        <span class="token-type">StringBuilder</span> current, <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; results
+    ) {
+        <span class="token-keyword">if</span> (current.length() == pairs * <span class="token-number">2</span>) {
+            results.<span class="token-method">add</span>(current.<span class="token-method">toString</span>());
+            <span class="token-keyword">return</span>;
+        }
+        <span class="token-keyword">if</span> (opened &lt; pairs) {
+            current.<span class="token-method">append</span>(<span class="token-string">'('</span>);
+            <span class="token-method">build</span>(pairs, opened + <span class="token-number">1</span>, closed, current, results);
+            current.<span class="token-method">deleteCharAt</span>(current.length() - <span class="token-number">1</span>);
+        }
+        <span class="token-keyword">if</span> (closed &lt; opened) {
+            current.<span class="token-method">append</span>(<span class="token-string">')'</span>);
+            <span class="token-method">build</span>(pairs, opened, closed + <span class="token-number">1</span>, current, results);
+            current.<span class="token-method">deleteCharAt</span>(current.length() - <span class="token-number">1</span>);
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(Cₙ × n)</span><span><strong>Space</strong>O(n) auxiliary</span></div><div class="complexity-reason"><p><strong>Time:</strong> Cₙ valid strings are emitted, and each has length 2n.</p><p><strong>Space:</strong> The builder and recursive call stack hold at most 2n characters, excluding returned strings.</p></div>
+            </article>

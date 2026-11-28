@@ -1,0 +1,23 @@
+<article class="problem" id="merge-strings-alternately" data-source-order="178" data-topics="strings">
+    <h3>178. Merge Strings Alternately (LeetCode 1768)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given two strings, build one string by taking one letter from each in turn, starting with the first string. Append the unused suffix when one string finishes.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>word1 = &quot;abc&quot;, word2 = &quot;pqr&quot;</code></p><p><strong>Output:</strong> <code>&quot;apbqcr&quot;</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>word1 = &quot;ab&quot;, word2 = &quot;pqrs&quot;</code></p><p><strong>Output:</strong> <code>&quot;apbqrs&quot;</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Walk through both strings with one position and append an available letter from each string on every pass.</p>
+    <pre><code class="language-java">public class MergeStringsAlternately {
+    public String mergeAlternately(String word1, String word2) {
+        StringBuilder merged = new StringBuilder();
+        int i = 0;
+        while (i &lt; word1.length() || i &lt; word2.length()) {
+            if (i &lt; word1.length()) merged.append(word1.charAt(i));
+            if (i &lt; word2.length()) merged.append(word2.charAt(i));
+            i++;
+        }
+        return merged.toString();
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(m + n)</span><span><strong>Space</strong>O(m + n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every letter from both input strings is appended once.</p><p><strong>Space:</strong> The result builder stores all m + n output letters.</p></div>
+</article>

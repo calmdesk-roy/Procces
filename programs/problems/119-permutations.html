@@ -1,0 +1,42 @@
+<article class="problem" id="permutations" data-source-order="119">
+                <h3>119. Permutations</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; backtracking generates each required permutation exactly once.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3]</code></p><p><strong>Output:</strong> <code>[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[0,1]</code></p><p><strong>Output:</strong> <code>[[0,1],[1,0]]</code></p></div></div>
+                <p><strong>Approach:</strong> Choose each unused value for the next position, recurse, then remove it to explore the next choice.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">Permutations</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-method">permute</span>(numbers));
+    }
+
+    <span class="token-keyword">public static</span> <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; <span class="token-method">permute</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; results = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+        <span class="token-method">buildPermutations</span>(numbers, <span class="token-keyword">new boolean</span>[numbers.length], <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;(), results);
+        <span class="token-keyword">return</span> results;
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">buildPermutations</span>(
+        <span class="token-type">int</span>[] numbers, <span class="token-type">boolean</span>[] used, <span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt; current,
+        <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; results
+    ) {
+        <span class="token-keyword">if</span> (current.<span class="token-method">size</span>() == numbers.length) {
+            results.<span class="token-method">add</span>(<span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;(current));
+            <span class="token-keyword">return</span>;
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; numbers.length; i++) {
+            <span class="token-keyword">if</span> (used[i]) {
+                <span class="token-keyword">continue</span>;
+            }
+            used[i] = <span class="token-keyword">true</span>;
+            current.<span class="token-method">add</span>(numbers[i]);
+            <span class="token-method">buildPermutations</span>(numbers, used, current, results);
+            current.<span class="token-method">remove</span>(current.<span class="token-method">size</span>() - <span class="token-number">1</span>);
+            used[i] = <span class="token-keyword">false</span>;
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n × n!)</span><span><strong>Space</strong>O(n) auxiliary</span></div><div class="complexity-reason"><p><strong>Time:</strong> There are n! output permutations and copying each one costs O(n).</p><p><strong>Space:</strong> The active path, used array, and recursion depth each require O(n), excluding returned permutations.</p></div>
+            </article>

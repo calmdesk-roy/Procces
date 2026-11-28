@@ -1,0 +1,35 @@
+<article class="problem" id="reverse-preserving-spaces" data-source-order="40">
+                <h3>40. Reverse a String Preserving the Order of Spaces</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Reverse non-space characters while leaving each space at its original position.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"My name is Ram"</code></p><p><strong>Output:</strong> <code>"ma Rsie ma nyM"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"a b"</code></p><p><strong>Output:</strong> <code>"b a"</code></p></div></div>
+                <p><strong>Approach:</strong> The source keeps two pointers. When either pointer reaches a space it skips it; otherwise it swaps the two characters.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">ReversePreserveSpace</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-method">reverseString</span>(<span class="token-string">"My name is Ram"</span>);
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">reverseString</span>(<span class="token-type">String</span> <span class="token-variable">text</span>) {
+        <span class="token-type">char</span>[] <span class="token-variable">result</span> = <span class="token-variable">text</span>.<span class="token-method">toCharArray</span>();
+        <span class="token-type">int</span> <span class="token-variable">start</span> = <span class="token-number">0</span>;
+        <span class="token-type">int</span> <span class="token-variable">end</span> = <span class="token-variable">text</span>.<span class="token-method">length</span>() - <span class="token-number">1</span>;
+        <span class="token-keyword">while</span> (<span class="token-variable">start</span> &lt; <span class="token-variable">end</span>) {
+            <span class="token-keyword">if</span> (<span class="token-variable">result</span>[<span class="token-variable">start</span>] == <span class="token-string">' '</span>) {
+                <span class="token-variable">start</span>++;
+                <span class="token-keyword">continue</span>;
+            } <span class="token-keyword">else</span> <span class="token-keyword">if</span> (<span class="token-variable">result</span>[<span class="token-variable">end</span>] == <span class="token-string">' '</span>) {
+                <span class="token-variable">end</span>--;
+                <span class="token-keyword">continue</span>;
+            } <span class="token-keyword">else</span> {
+                <span class="token-type">char</span> <span class="token-variable">temporary</span> = <span class="token-variable">result</span>[<span class="token-variable">start</span>];
+                <span class="token-variable">result</span>[<span class="token-variable">start</span>] = <span class="token-variable">result</span>[<span class="token-variable">end</span>];
+                <span class="token-variable">result</span>[<span class="token-variable">end</span>] = <span class="token-variable">temporary</span>;
+                <span class="token-variable">start</span>++;
+                <span class="token-variable">end</span>--;
+            }
+        }
+        System.out.<span class="token-method">println</span>(<span class="token-type">String</span>.<span class="token-method">valueOf</span>(<span class="token-variable">result</span>));
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Each pointer moves inward over each position at most once.</p><p><strong>Space:</strong> The source creates a character array copy of the input string.</p></div>
+            </article>

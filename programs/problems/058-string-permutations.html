@@ -1,0 +1,99 @@
+<article class="problem" id="string-permutations" data-source-order="58">
+                <h3>58. Print All Permutations of a String</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Print every ordering of a string’s characters.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"abc"</code></p><p><strong>Output:</strong> <code>abc acb bac bca cab cba</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"ab"</code></p><p><strong>Output:</strong> <code>ab ba</code></p></div></div>
+                <p><strong>Approach 1:</strong> The source recursively swaps each candidate character into the current position, recurses, then swaps back to restore the input.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Scanner</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">StringPermutations</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">Scanner</span> scanner = <span class="token-keyword">new</span> <span class="token-type">Scanner</span>(System.in);
+        System.out.<span class="token-method">print</span>(<span class="token-string">"Enter a string: "</span>);
+        <span class="token-type">String</span> input = scanner.<span class="token-method">nextLine</span>();
+
+        System.out.<span class="token-method">println</span>(<span class="token-string">"Permutations of the string '"</span> + input + <span class="token-string">"':"</span>);
+        <span class="token-method">printPermutations</span>(input);
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">printPermutations</span>(<span class="token-type">String</span> text) {
+        <span class="token-method">printPermutationsHelper</span>(text, <span class="token-number">0</span>, text.<span class="token-method">length</span>() - <span class="token-number">1</span>);
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">printPermutationsHelper</span>(<span class="token-type">String</span> text, <span class="token-type">int</span> left, <span class="token-type">int</span> right) {
+        <span class="token-keyword">if</span> (left == right) {
+            System.out.<span class="token-method">println</span>(text);
+        } <span class="token-keyword">else</span> {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> i = left; i &lt;= right; i++) {
+                text = <span class="token-method">swap</span>(text, left, i);
+                <span class="token-method">printPermutationsHelper</span>(text, left + <span class="token-number">1</span>, right);
+                <span class="token-comment">// Backtrack to restore the original character order.</span>
+                text = <span class="token-method">swap</span>(text, left, i);
+            }
+        }
+    }
+
+    <span class="token-keyword">private static</span> <span class="token-type">String</span> <span class="token-method">swap</span>(<span class="token-type">String</span> text, <span class="token-type">int</span> first, <span class="token-type">int</span> second) {
+        <span class="token-type">char</span>[] characters = text.<span class="token-method">toCharArray</span>();
+        <span class="token-type">char</span> temporary = characters[first];
+        characters[first] = characters[second];
+        characters[second] = temporary;
+        <span class="token-keyword">return new</span> <span class="token-type">String</span>(characters);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n × n!)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> There are n! permutations and printing/copying each string takes O(n).</p><p><strong>Space:</strong> The recursion depth and temporary character arrays grow with n, excluding output.</p></div>
+                <p><strong>Approach 2:</strong> The document also includes an iterative next-permutation method that finds a pivot, swaps with the next larger suffix value, then reverses the suffix.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">IterativeStringPermutations</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">String</span> input = <span class="token-string">"abc"</span>;
+        <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; permutations = <span class="token-method">generatePermutations</span>(input);
+
+        System.out.<span class="token-method">println</span>(<span class="token-string">"Permutations of the string '"</span> + input + <span class="token-string">"':"</span>);
+        <span class="token-keyword">for</span> (<span class="token-type">String</span> permutation : permutations) {
+            System.out.<span class="token-method">println</span>(permutation);
+        }
+    }
+
+    <span class="token-keyword">private static</span> <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; <span class="token-method">generatePermutations</span>(<span class="token-type">String</span> text) {
+        <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; result = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+        result.<span class="token-method">add</span>(text);
+
+        <span class="token-type">char</span>[] characters = text.<span class="token-method">toCharArray</span>();
+        <span class="token-keyword">while</span> (<span class="token-keyword">true</span>) {
+            <span class="token-type">int</span> i = characters.length - <span class="token-number">1</span>;
+            <span class="token-keyword">while</span> (i &gt; <span class="token-number">0</span> &amp;&amp; characters[i - <span class="token-number">1</span>] &gt;= characters[i]) {
+                i--;
+            }
+
+            <span class="token-keyword">if</span> (i &lt;= <span class="token-number">0</span>) {
+                <span class="token-keyword">break</span>;
+            }
+
+            <span class="token-type">int</span> swapIndex = characters.length - <span class="token-number">1</span>;
+            <span class="token-keyword">while</span> (characters[swapIndex] &lt;= characters[i - <span class="token-number">1</span>]) {
+                swapIndex--;
+            }
+
+            <span class="token-comment">// Swap the pivot with the next larger character.</span>
+            <span class="token-type">char</span> temporary = characters[i - <span class="token-number">1</span>];
+            characters[i - <span class="token-number">1</span>] = characters[swapIndex];
+            characters[swapIndex] = temporary;
+
+            <span class="token-comment">// Reverse the suffix to obtain the next ordering.</span>
+            swapIndex = characters.length - <span class="token-number">1</span>;
+            <span class="token-keyword">while</span> (i &lt; swapIndex) {
+                temporary = characters[i];
+                characters[i] = characters[swapIndex];
+                characters[swapIndex] = temporary;
+                i++;
+                swapIndex--;
+            }
+            result.<span class="token-method">add</span>(<span class="token-keyword">new</span> <span class="token-type">String</span>(characters));
+        }
+        <span class="token-keyword">return</span> result;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n × n!)</span><span><strong>Space</strong>O(n × n!)</span></div><div class="complexity-reason"><p><strong>Time:</strong> It generates and stores every permutation, with O(n) work to build each resulting string.</p><p><strong>Space:</strong> The returned list contains n! strings of length n.</p></div>
+            </article>

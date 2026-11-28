@@ -1,0 +1,21 @@
+<article class="problem" id="maximum-product-subarray" data-source-order="160" data-topics="arrays dynamic-programming">
+    <h3>160. Maximum Product Subarray (LeetCode 152)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given an integer array, return the largest product obtainable from a non-empty contiguous subarray.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,3,-2,4]</code></p><p><strong>Output:</strong> <code>6</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[-2,0,-1]</code></p><p><strong>Output:</strong> <code>0</code></p></div></div>
+    <p><strong>Approach:</strong> Track both the greatest and smallest product ending at each position. A negative value can turn the previous smallest product into the new maximum.</p>
+    <pre><code class="language-java">public class MaximumProductSubarray {
+    public static int maxProduct(int[] numbers) {
+        int best = numbers[0], maximum = numbers[0], minimum = numbers[0];
+        for (int i = 1; i &lt; numbers.length; i++) {
+            int value = numbers[i];
+            if (value &lt; 0) { int temporary = maximum; maximum = minimum; minimum = temporary; }
+            maximum = Math.max(value, maximum * value);
+            minimum = Math.min(value, minimum * value);
+            best = Math.max(best, maximum);
+        }
+        return best;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each value updates the running maximum and minimum once.</p><p><strong>Space:</strong> Only three running product values are stored.</p></div>
+</article>

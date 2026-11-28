@@ -1,0 +1,14 @@
+<article class="problem" id="find-the-index-of-the-first-occurrence-in-a-string" data-source-order="236" data-topics="strings">
+    <h3>236. Find the Index of the First Occurrence in a String (LeetCode 28)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the first starting position of needle in haystack, or -1 if it does not occur.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>haystack = &quot;sadbutsad&quot;, needle = &quot;sad&quot;</code></p><p><strong>Output:</strong> <code>0</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>haystack = &quot;leetcode&quot;, needle = &quot;leeto&quot;</code></p><p><strong>Output:</strong> <code>-1</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Use Java’s direct first-occurrence search, which has exactly the required behaviour.</p>
+    <pre><code class="language-java">public class FirstOccurrenceInAString {
+    public int strStr(String haystack, String needle) { return haystack.indexOf(needle); }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(mn) worst case</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> A basic substring search may compare the needle at multiple starting positions.</p><p><strong>Space:</strong> No extra collection is used.</p></div>
+</article>

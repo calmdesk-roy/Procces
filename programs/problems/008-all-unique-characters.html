@@ -1,0 +1,49 @@
+<article class="problem" id="all-unique-characters" data-source-order="8">
+                <h3>8. To Determine If a String Has All Unique Characters</h3>
+                <div class="problem-summary">
+                    <strong>Problem:</strong> Return <code>true</code> when no character occurs more than once in a string; otherwise return <code>false</code>. Matching is case-sensitive.
+                </div>
+                <div class="examples">
+                    <div class="example">
+                        <strong>Example 1</strong>
+                        <p><strong>Input:</strong> <code>"kite"</code></p>
+                        <p><strong>Output:</strong> <code>true</code></p>
+                    </div>
+                    <div class="example">
+                        <strong>Example 2</strong>
+                        <p><strong>Input:</strong> <code>"bubble"</code></p>
+                        <p><strong>Output:</strong> <code>false</code></p>
+                    </div>
+                </div>
+                <p><strong>Approach:</strong> Add each character to a set. If <code>add</code> returns <code>false</code>, that character was already present and the string is not unique.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Set</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">UniqueCharacters</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">java.util.Scanner</span> <span class="token-variable">scanner</span> = <span class="token-keyword">new</span> <span class="token-type">java.util.Scanner</span>(<span class="token-type">System</span>.<span class="token-variable">in</span>);
+        System.out.<span class="token-method">print</span>(<span class="token-string">"Enter a string: "</span>);
+        <span class="token-type">String</span> <span class="token-variable">text</span> = <span class="token-variable">scanner</span>.<span class="token-method">nextLine</span>();
+
+        <span class="token-comment">// Source logic inserts characters into a HashSet and stops at the first repeat.</span>
+        System.out.<span class="token-method">println</span>(<span class="token-method">hasAllUniqueCharacters</span>(<span class="token-variable">text</span>) ? <span class="token-string">"True"</span> : <span class="token-string">"False"</span>);
+        <span class="token-variable">scanner</span>.<span class="token-method">close</span>();
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-type">boolean</span> <span class="token-method">hasAllUniqueCharacters</span>(<span class="token-type">String</span> <span class="token-variable">text</span>) {
+        <span class="token-type">Set</span>&lt;<span class="token-type">Character</span>&gt; <span class="token-variable">seen</span> = <span class="token-keyword">new</span> <span class="token-type">HashSet</span>&lt;&gt;();
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">0</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">text</span>.<span class="token-method">length</span>(); <span class="token-variable">i</span>++) {
+            <span class="token-keyword">if</span> (!<span class="token-variable">seen</span>.<span class="token-method">add</span>(<span class="token-variable">text</span>.<span class="token-method">charAt</span>(<span class="token-variable">i</span>))) {
+                <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason">
+                    <p><strong>Time:</strong> The scan stops at the first duplicate or processes all n characters. Each set insertion is expected O(1), so total expected time is O(n).</p>
+                    <p><strong>Space:</strong> In the all-unique case, the set contains every character in the input, so it can require O(n) additional entries.</p>
+                </div>
+            </article>

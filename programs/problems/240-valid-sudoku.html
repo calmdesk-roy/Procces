@@ -1,0 +1,19 @@
+<article class="problem" id="valid-sudoku" data-source-order="240" data-topics="matrices hash-table">
+    <h3>240. Valid Sudoku (LeetCode 36)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Check whether a partially filled 9 by 9 board contains no repeated digit in any row, column, or 3 by 3 box.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>board = valid partially-filled Sudoku</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>board = same board with duplicate 8 in a column</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Record each digit’s row, column, and box identity; a repeated identity is invalid.</p>
+    <pre><code class="language-java">import java.util.*;
+public class ValidSudoku {
+    public boolean isValidSudoku(char[][] board) {
+        Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+        for (int row = 0; row &lt; 9; row++) for (int col = 0; col &lt; 9; col++) { char ch = board[row][col]; if (ch != '.' &amp;&amp; (!seen.add(ch + &quot; row &quot; + row) || !seen.add(ch + &quot; col &quot; + col) || !seen.add(ch + &quot; box &quot; + row / 3 + &quot;-&quot; + col / 3))) return false; }
+        return true;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(1)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> A Sudoku board always has 81 cells.</p><p><strong>Space:</strong> At most a fixed number of constraints are stored.</p></div>
+</article>

@@ -1,0 +1,23 @@
+<article class="problem" id="combination-sum-iii" data-source-order="217" data-topics="recursion-backtracking arrays">
+    <h3>217. Combination Sum III (LeetCode 216)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Find all combinations of k distinct digits from 1 through 9 whose sum is n. Return each valid combination once.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>k = 3, n = 7</code></p><p><strong>Output:</strong> <code>[[1,2,4]]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>k = 3, n = 9</code></p><p><strong>Output:</strong> <code>[[1,2,6],[1,3,5],[2,3,4]]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Backtrack through increasing candidate digits so every combination is naturally unique. Stop once too many digits or too large a sum is chosen.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class CombinationSumIII {
+    public List&lt;List&lt;Integer&gt;&gt; combinationSum3(int k, int n) {
+        List&lt;List&lt;Integer&gt;&gt; answer = new ArrayList&lt;&gt;();
+        choose(1, k, n, new ArrayList&lt;&gt;(), answer); return answer;
+    }
+    private void choose(int start, int remainingCount, int remainingSum, List&lt;Integer&gt; current, List&lt;List&lt;Integer&gt;&gt; answer) {
+        if (remainingCount == 0) { if (remainingSum == 0) answer.add(new ArrayList&lt;&gt;(current)); return; }
+        for (int value = start; value &lt;= 9 &amp;&amp; value &lt;= remainingSum; value++) { current.add(value); choose(value + 1, remainingCount - 1, remainingSum - value, current, answer); current.remove(current.size() - 1); }
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(C(9, k) · k)</span><span><strong>Space</strong>O(k) excluding output</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> At most the combinations of k values from nine digits are explored and copied.</p><p><strong>Space:</strong> The current recursion path holds at most k chosen digits.</p></div>
+</article>

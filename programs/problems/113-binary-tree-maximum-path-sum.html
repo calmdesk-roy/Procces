@@ -1,0 +1,44 @@
+<article class="problem" id="binary-tree-maximum-path-sum" data-source-order="113">
+                <h3>113. Binary Tree Maximum Path Sum</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; this post-order solution computes the best usable downward gain at every node.</div>
+                <div class="source-visual-gallery"><figure class="source-visual"><img src="images/image41.jpg" alt="Binary tree path through 2, 1, and 3 with sum six"><figcaption>Source visual: the best path can pass through the root.</figcaption></figure><figure class="source-visual"><img src="images/image12.jpg" alt="Binary tree path through 15, 20, and 7 with sum forty-two"><figcaption>Source visual: the best path does not have to include the root.</figcaption></figure></div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3]</code></p><p><strong>Output:</strong> <code>6</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[-10,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>42</code></p></div></div>
+                <p><strong>Approach:</strong> A path through a node can use positive gain from both children, while its parent can receive only one downward branch.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">BinaryTreeMaximumPathSum</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">TreeNode</span> left, right;
+
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">private int</span> maximum = <span class="token-type">Integer</span>.MIN_VALUE;
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">TreeNode</span> root = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(-<span class="token-number">10</span>);
+        root.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">9</span>);
+        root.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">20</span>);
+        root.right.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">15</span>);
+        root.right.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">7</span>);
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">BinaryTreeMaximumPathSum</span>().<span class="token-method">maxPathSum</span>(root));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">maxPathSum</span>(<span class="token-type">TreeNode</span> root) {
+        <span class="token-method">maximumGain</span>(root);
+        <span class="token-keyword">return</span> maximum;
+    }
+
+    <span class="token-keyword">private int</span> <span class="token-method">maximumGain</span>(<span class="token-type">TreeNode</span> node) {
+        <span class="token-keyword">if</span> (node == <span class="token-keyword">null</span>) {
+            <span class="token-keyword">return</span> <span class="token-number">0</span>;
+        }
+        <span class="token-type">int</span> leftGain = <span class="token-type">Math</span>.<span class="token-method">max</span>(<span class="token-number">0</span>, <span class="token-method">maximumGain</span>(node.left));
+        <span class="token-type">int</span> rightGain = <span class="token-type">Math</span>.<span class="token-method">max</span>(<span class="token-number">0</span>, <span class="token-method">maximumGain</span>(node.right));
+        maximum = <span class="token-type">Math</span>.<span class="token-method">max</span>(maximum, node.value + leftGain + rightGain);
+        <span class="token-keyword">return</span> node.value + <span class="token-type">Math</span>.<span class="token-method">max</span>(leftGain, rightGain);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The post-order traversal evaluates each node and its two gains once.</p><p><strong>Space:</strong> Recursion holds at most one root-to-leaf path, whose length is h.</p></div>
+            </article>

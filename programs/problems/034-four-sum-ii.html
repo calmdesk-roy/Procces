@@ -1,0 +1,30 @@
+<article class="problem" id="four-sum-ii" data-source-order="34">
+                <h3>34. 4 Sum II</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Count tuples where <code>nums1[i] + nums2[j] + nums3[k] + nums4[l] == 0</code>.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums1 = [1,2], nums2 = [-2,-1], nums3 = [-1,2], nums4 = [0,2]</code></p><p><strong>Output:</strong> <code>2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> all four arrays are <code>[0]</code></p><p><strong>Output:</strong> <code>1</code></p></div></div>
+                <figure class="source-visual"><img src="images/image21.png" alt="4 Sum II examples and the two tuples that total zero"><figcaption>Source visual: two valid zero-sum tuples.</figcaption></figure>
+                <p><strong>Approach:</strong> The source stores every sum from the first two arrays in a frequency map, then looks up the complement of each sum from the last two arrays.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">HashMap</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Map</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">FourSumII</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">int</span>[] <span class="token-variable">first</span> = {<span class="token-number">1</span>, <span class="token-number">2</span>};
+        <span class="token-type">int</span>[] <span class="token-variable">second</span> = {-<span class="token-number">2</span>, -<span class="token-number">1</span>};
+        <span class="token-type">int</span>[] <span class="token-variable">third</span> = {-<span class="token-number">1</span>, <span class="token-number">2</span>};
+        <span class="token-type">int</span>[] <span class="token-variable">fourth</span> = {<span class="token-number">0</span>, <span class="token-number">2</span>};
+        <span class="token-type">FourSumII</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">FourSumII</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-variable">solution</span>.<span class="token-method">fourSumCount</span>(<span class="token-variable">first</span>, <span class="token-variable">second</span>, <span class="token-variable">third</span>, <span class="token-variable">fourth</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">int</span> <span class="token-method">fourSumCount</span>(<span class="token-type">int</span>[] <span class="token-variable">first</span>, <span class="token-type">int</span>[] <span class="token-variable">second</span>, <span class="token-type">int</span>[] <span class="token-variable">third</span>, <span class="token-type">int</span>[] <span class="token-variable">fourth</span>) {
+        <span class="token-type">Map</span>&lt;<span class="token-type">Integer</span>, <span class="token-type">Integer</span>&gt; <span class="token-variable">sums</span> = <span class="token-keyword">new</span> <span class="token-type">HashMap</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">a</span> : <span class="token-variable">first</span>) <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">b</span> : <span class="token-variable">second</span>) <span class="token-variable">sums</span>.<span class="token-method">put</span>(<span class="token-variable">a</span> + <span class="token-variable">b</span>, <span class="token-variable">sums</span>.<span class="token-method">getOrDefault</span>(<span class="token-variable">a</span> + <span class="token-variable">b</span>, <span class="token-number">0</span>) + <span class="token-number">1</span>);
+        <span class="token-type">int</span> <span class="token-variable">count</span> = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">c</span> : <span class="token-variable">third</span>) <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">d</span> : <span class="token-variable">fourth</span>) <span class="token-variable">count</span> += <span class="token-variable">sums</span>.<span class="token-method">getOrDefault</span>(-(<span class="token-variable">c</span> + <span class="token-variable">d</span>), <span class="token-number">0</span>);
+        <span class="token-keyword">return</span> <span class="token-variable">count</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(n²)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> There are n² pairs in each half of the four arrays.</p><p><strong>Space:</strong> The map may store a count for every first-half pair sum.</p></div>
+            </article>

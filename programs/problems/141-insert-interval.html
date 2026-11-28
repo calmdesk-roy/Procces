@@ -1,0 +1,35 @@
+<article class="problem" id="insert-interval" data-source-order="141">
+                <h3>141. Insert Interval</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; a single ordered scan copies, merges, then copies intervals.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[1,3],[6,9]], [2,5]</code></p><p><strong>Output:</strong> <code>[[1,5],[6,9]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[1,2],[3,5],[6,7],[8,10],[12,16]], [4,8]</code></p><p><strong>Output:</strong> <code>[[1,2],[3,10],[12,16]]</code></p></div></div>
+                <p><strong>Approach:</strong> Add intervals ending before the new interval, merge overlapping ranges, then append all remaining ranges.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">InsertInterval</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[][] intervals = {{<span class="token-number">1</span>, <span class="token-number">3</span>}, {<span class="token-number">6</span>, <span class="token-number">9</span>}};
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">deepToString</span>(<span class="token-method">insert</span>(intervals, <span class="token-keyword">new int</span>[] {<span class="token-number">2</span>, <span class="token-number">5</span>})));
+    }
+
+    <span class="token-keyword">public static int</span>[][] <span class="token-method">insert</span>(<span class="token-type">int</span>[][] intervals, <span class="token-type">int</span>[] newInterval) {
+        <span class="token-type">List</span>&lt;<span class="token-type">int</span>[]&gt; merged = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+        <span class="token-type">int</span> i = <span class="token-number">0</span>;
+        <span class="token-keyword">while</span> (i &lt; intervals.length &amp;&amp; intervals[i][<span class="token-number">1</span>] &lt; newInterval[<span class="token-number">0</span>]) {
+            merged.<span class="token-method">add</span>(intervals[i++]);
+        }
+        <span class="token-keyword">while</span> (i &lt; intervals.length &amp;&amp; intervals[i][<span class="token-number">0</span>] &lt;= newInterval[<span class="token-number">1</span>]) {
+            newInterval[<span class="token-number">0</span>] = <span class="token-type">Math</span>.<span class="token-method">min</span>(newInterval[<span class="token-number">0</span>], intervals[i][<span class="token-number">0</span>]);
+            newInterval[<span class="token-number">1</span>] = <span class="token-type">Math</span>.<span class="token-method">max</span>(newInterval[<span class="token-number">1</span>], intervals[i][<span class="token-number">1</span>]);
+            i++;
+        }
+        merged.<span class="token-method">add</span>(newInterval);
+        <span class="token-keyword">while</span> (i &lt; intervals.length) {
+            merged.<span class="token-method">add</span>(intervals[i++]);
+        }
+        <span class="token-keyword">return</span> merged.<span class="token-method">toArray</span>(<span class="token-keyword">new int</span>[merged.<span class="token-method">size</span>()][]);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The interval index moves from left to right without revisiting an interval.</p><p><strong>Space:</strong> The result list can contain every input interval plus the new interval.</p></div>
+            </article>

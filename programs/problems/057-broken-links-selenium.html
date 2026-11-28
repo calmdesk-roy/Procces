@@ -1,0 +1,37 @@
+<article class="problem" id="broken-links-selenium" data-source-order="57">
+                <h3>57. Find Broken Links with Selenium WebDriver</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Open a page, inspect its anchors, and report links whose HTTP response code is at least 400.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> a page containing link URLs.</p><p><strong>Output:</strong> each URL labelled valid or broken.</p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> a <code>404</code> response.</p><p><strong>Output:</strong> <code>Broken Link: &lt;url&gt;</code></p></div></div>
+                <p><strong>Approach:</strong> The source obtains all <code>a</code> elements, opens an <code>HttpURLConnection</code> for each <code>href</code>, and checks its response code.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.net.<span class="token-type">HttpURLConnection</span>;
+<span class="token-keyword">import</span> java.net.<span class="token-type">URL</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+<span class="token-keyword">import</span> org.openqa.selenium.<span class="token-type">By</span>;
+<span class="token-keyword">import</span> org.openqa.selenium.<span class="token-type">WebDriver</span>;
+<span class="token-keyword">import</span> org.openqa.selenium.<span class="token-type">WebElement</span>;
+<span class="token-keyword">import</span> org.openqa.selenium.chrome.<span class="token-type">ChromeDriver</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">BrokenLinks</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) <span class="token-keyword">throws Exception</span> {
+        <span class="token-type">WebDriver</span> driver = <span class="token-keyword">new</span> <span class="token-type">ChromeDriver</span>();
+        <span class="token-keyword">try</span> {
+            driver.<span class="token-method">get</span>(<span class="token-string">"https://example.com"</span>);
+            <span class="token-method">checkLinks</span>(driver);
+        } <span class="token-keyword">finally</span> {
+            driver.<span class="token-method">quit</span>();
+        }
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">checkLinks</span>(<span class="token-type">WebDriver</span> driver) <span class="token-keyword">throws Exception</span> {
+        <span class="token-type">List</span>&lt;<span class="token-type">WebElement</span>&gt; links = driver.<span class="token-method">findElements</span>(<span class="token-type">By</span>.<span class="token-method">tagName</span>(<span class="token-string">"a"</span>));
+        <span class="token-keyword">for</span> (<span class="token-type">WebElement</span> element : links) {
+            <span class="token-type">String</span> url = element.<span class="token-method">getAttribute</span>(<span class="token-string">"href"</span>);
+            <span class="token-keyword">if</span> (url == <span class="token-keyword">null</span> || url.<span class="token-method">isBlank</span>()) <span class="token-keyword">continue</span>;
+            <span class="token-type">HttpURLConnection</span> connection = (<span class="token-type">HttpURLConnection</span>) <span class="token-keyword">new</span> <span class="token-type">URL</span>(url).<span class="token-method">openConnection</span>();
+            connection.<span class="token-method">connect</span>();
+            System.out.<span class="token-method">println</span>((connection.<span class="token-method">getResponseCode</span>() &gt;= <span class="token-number">400</span> ? <span class="token-string">"Broken: "</span> : <span class="token-string">"Valid: "</span>) + url);
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(l) network requests</span><span><strong>Space</strong>O(l)</span></div><div class="complexity-reason"><p><strong>Time:</strong> One HTTP request is made for each of l links; network latency dominates.</p><p><strong>Space:</strong> Selenium retains the list of l matched link elements.</p></div>
+            </article>

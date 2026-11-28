@@ -1,0 +1,48 @@
+<article class="problem" id="minimum-window-substring" data-source-order="93">
+                <h3>93. Minimum Window Substring</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original document supplies no code; this is the linear sliding-window solution.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = "ADOBECODEBANC", t = "ABC"</code></p><p><strong>Output:</strong> <code>"BANC"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = "a", t = "aa"</code></p><p><strong>Output:</strong> <code>""</code></p></div></div>
+                <p><strong>Approach:</strong> Expand the right edge until all target characters are covered, then shrink the left edge as far as possible while preserving coverage.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">MinimumWindowSubstring</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        System.out.<span class="token-method">println</span>(<span class="token-method">minWindow</span>(<span class="token-string">"ADOBECODEBANC"</span>, <span class="token-string">"ABC"</span>));
+    }
+
+    <span class="token-keyword">public static</span> <span class="token-type">String</span> <span class="token-method">minWindow</span>(<span class="token-type">String</span> source, <span class="token-type">String</span> target) {
+        <span class="token-keyword">if</span> (target.length() &gt; source.length()) {
+            <span class="token-keyword">return</span> <span class="token-string">""</span>;
+        }
+
+        <span class="token-type">int</span>[] needed = <span class="token-keyword">new int</span>[<span class="token-number">128</span>];
+        <span class="token-keyword">for</span> (<span class="token-type">char</span> ch : target.<span class="token-method">toCharArray</span>()) {
+            needed[ch]++;
+        }
+
+        <span class="token-type">int</span> remaining = target.length();
+        <span class="token-type">int</span> bestStart = <span class="token-number">0</span>;
+        <span class="token-type">int</span> bestLength = <span class="token-type">Integer</span>.MAX_VALUE;
+        <span class="token-type">int</span> left = <span class="token-number">0</span>;
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> right = <span class="token-number">0</span>; right &lt; source.length(); right++) {
+            <span class="token-type">char</span> rightCharacter = source.<span class="token-method">charAt</span>(right);
+            <span class="token-keyword">if</span> (needed[rightCharacter]-- &gt; <span class="token-number">0</span>) {
+                remaining--;
+            }
+
+            <span class="token-keyword">while</span> (remaining == <span class="token-number">0</span>) {
+                <span class="token-keyword">if</span> (right - left + <span class="token-number">1</span> &lt; bestLength) {
+                    bestStart = left;
+                    bestLength = right - left + <span class="token-number">1</span>;
+                }
+                <span class="token-type">char</span> leftCharacter = source.<span class="token-method">charAt</span>(left++);
+                <span class="token-keyword">if</span> (++needed[leftCharacter] &gt; <span class="token-number">0</span>) {
+                    remaining++;
+                }
+            }
+        }
+        <span class="token-keyword">return</span> bestLength == <span class="token-type">Integer</span>.MAX_VALUE
+            ? <span class="token-string">""</span> : source.<span class="token-method">substring</span>(bestStart, bestStart + bestLength);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(s + t)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each source character enters the window once and leaves it at most once; the target is counted once.</p><p><strong>Space:</strong> The fixed 128-entry frequency array is constant for the stated ASCII-character approach.</p></div>
+            </article>

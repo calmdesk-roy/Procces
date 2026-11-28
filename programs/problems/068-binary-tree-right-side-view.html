@@ -1,0 +1,42 @@
+<article class="problem" id="binary-tree-right-side-view" data-source-order="68">
+                <h3>68. Binary Tree Right Side View</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the first visible node from the right at each depth.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,null,5,null,4]</code></p><p><strong>Output:</strong> <code>[1,3,4]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,null,3]</code></p><p><strong>Output:</strong> <code>[1,3]</code></p></div></div>
+                <p><strong>Approach:</strong> The source performs depth-first traversal right before left. The first node reached at each new depth is therefore visible from the right.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">BinaryTreeRightSideView</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">TreeNode</span> left, right;
+
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">TreeNode</span> root = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">1</span>);
+        root.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">2</span>);
+        root.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">3</span>);
+        root.left.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">5</span>);
+        root.right.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">4</span>);
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">BinaryTreeRightSideView</span>().<span class="token-method">rightSideView</span>(root));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt; <span class="token-method">rightSideView</span>(<span class="token-type">TreeNode</span> root) {
+        <span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt; result = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+        <span class="token-method">rightView</span>(root, result, <span class="token-number">0</span>);
+        <span class="token-keyword">return</span> result;
+    }
+
+    <span class="token-keyword">public void</span> <span class="token-method">rightView</span>(<span class="token-type">TreeNode</span> current, <span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt; result, <span class="token-type">int</span> depth) {
+        <span class="token-keyword">if</span> (current == <span class="token-keyword">null</span>) <span class="token-keyword">return</span>;
+        <span class="token-keyword">if</span> (depth == result.<span class="token-method">size</span>()) result.<span class="token-method">add</span>(current.value);
+        <span class="token-method">rightView</span>(current.right, result, depth + <span class="token-number">1</span>);
+        <span class="token-method">rightView</span>(current.left, result, depth + <span class="token-number">1</span>);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The depth-first traversal visits each node once.</p><p><strong>Space:</strong> Its recursive call stack grows to h; the returned result itself has one value per visible level.</p></div>
+            </article>

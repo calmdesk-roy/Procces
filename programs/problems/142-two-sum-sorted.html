@@ -1,0 +1,25 @@
+<article class="problem" id="two-sum-sorted" data-source-order="142">
+                <h3>142. Two Sum II - Input Array Is Sorted</h3><div class="problem-summary"><strong>Problem:</strong> Return the one-based indices of two sorted-array values that add to the target.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,7,11,15], target = 9</code></p><p><strong>Output:</strong> <code>[1,2]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[2,3,4], target = 6</code></p><p><strong>Output:</strong> <code>[1,3]</code></p></div></div><p><strong>Approach:</strong> The source starts with both ends of the sorted array. A sum that is too large moves the right pointer left; a small sum moves the left pointer right.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<span class="token-keyword">public class</span> <span class="token-type">TwoSumSorted</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">2</span>, <span class="token-number">7</span>, <span class="token-number">11</span>, <span class="token-number">15</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">toString</span>(<span class="token-keyword">new</span> <span class="token-type">TwoSumSorted</span>().<span class="token-method">twoSum</span>(numbers, <span class="token-number">9</span>)));
+    }
+    <span class="token-keyword">public int</span>[] <span class="token-method">twoSum</span>(<span class="token-type">int</span>[] numbers, <span class="token-type">int</span> target) {
+        <span class="token-type">int</span> left = <span class="token-number">0</span>, right = numbers.length - <span class="token-number">1</span>;
+        <span class="token-keyword">while</span> (left &lt; right) {
+            <span class="token-type">int</span> sum = numbers[left] + numbers[right];
+            <span class="token-keyword">if</span> (sum &gt; target) {
+                right--;
+            } <span class="token-keyword">else if</span> (sum &lt; target) {
+                left++;
+            } <span class="token-keyword">else</span> {
+                <span class="token-keyword">return</span> <span class="token-keyword">new int</span>[] {left + <span class="token-number">1</span>, right + <span class="token-number">1</span>};
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-keyword">new int</span>[] {};
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each pointer only moves inward, so there are at most n iterations.</p><p><strong>Space:</strong> The source uses two indices and the returned two-element array.</p></div>
+            </article>

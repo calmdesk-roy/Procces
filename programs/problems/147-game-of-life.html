@@ -1,0 +1,42 @@
+<article class="problem" id="game-of-life" data-source-order="147">
+                <h3>147. Game of Life</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; two bits per cell preserve the old state while the next generation is written in place.</div>
+                <div class="source-visual-gallery"><figure class="source-visual"><img src="images/image58.jpg" alt="Game of Life board before and after one generation"><figcaption>Source visual: cells update simultaneously into the next generation.</figcaption></figure><figure class="source-visual"><img src="images/image44.jpg" alt="Second Game of Life example"><figcaption>Source visual: neighbour counts determine the new cell state.</figcaption></figure></div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[0,1,0],[0,0,1],[1,1,1],[0,0,0]]</code></p><p><strong>Output:</strong> <code>[[0,0,0],[1,0,1],[0,1,1],[0,1,0]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[1,1],[1,0]]</code></p><p><strong>Output:</strong> <code>[[1,1],[1,1]]</code></p></div></div>
+                <p><strong>Approach:</strong> Bit 0 stores the old cell state; bit 1 stores the next state. Shift right after every cell has been evaluated.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">GameOfLife</span> {
+    <span class="token-keyword">private static final int</span>[][] DIRECTIONS = {{-<span class="token-number">1</span>, -<span class="token-number">1</span>}, {-<span class="token-number">1</span>, <span class="token-number">0</span>}, {-<span class="token-number">1</span>, <span class="token-number">1</span>}, {<span class="token-number">0</span>, -<span class="token-number">1</span>}, {<span class="token-number">0</span>, <span class="token-number">1</span>}, {<span class="token-number">1</span>, -<span class="token-number">1</span>}, {<span class="token-number">1</span>, <span class="token-number">0</span>}, {<span class="token-number">1</span>, <span class="token-number">1</span>}};
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[][] board = {{<span class="token-number">0</span>, <span class="token-number">1</span>, <span class="token-number">0</span>}, {<span class="token-number">0</span>, <span class="token-number">0</span>, <span class="token-number">1</span>}, {<span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">1</span>}, {<span class="token-number">0</span>, <span class="token-number">0</span>, <span class="token-number">0</span>}};
+        <span class="token-method">gameOfLife</span>(board);
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">deepToString</span>(board));
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">gameOfLife</span>(<span class="token-type">int</span>[][] board) {
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">0</span>; row &lt; board.length; row++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">0</span>; column &lt; board[<span class="token-number">0</span>].length; column++) {
+                <span class="token-type">int</span> liveNeighbors = <span class="token-number">0</span>;
+                <span class="token-keyword">for</span> (<span class="token-type">int</span>[] direction : DIRECTIONS) {
+                    <span class="token-type">int</span> nextRow = row + direction[<span class="token-number">0</span>];
+                    <span class="token-type">int</span> nextColumn = column + direction[<span class="token-number">1</span>];
+                    <span class="token-keyword">if</span> (nextRow &gt;= <span class="token-number">0</span> &amp;&amp; nextRow &lt; board.length &amp;&amp; nextColumn &gt;= <span class="token-number">0</span> &amp;&amp; nextColumn &lt; board[<span class="token-number">0</span>].length) {
+                        liveNeighbors += board[nextRow][nextColumn] &amp; <span class="token-number">1</span>;
+                    }
+                }
+                <span class="token-keyword">if</span> (liveNeighbors == <span class="token-number">3</span> || board[row][column] == <span class="token-number">1</span> &amp;&amp; liveNeighbors == <span class="token-number">2</span>) {
+                    board[row][column] |= <span class="token-number">2</span>;
+                }
+            }
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">int</span>[] row : board) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">0</span>; column &lt; row.length; column++) {
+                row[column] &gt;&gt;= <span class="token-number">1</span>;
+            }
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(mn)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Every cell counts its fixed eight neighbouring positions and is finalized once.</p><p><strong>Space:</strong> The old and next state share each board cell’s two bits, so no second board is allocated.</p></div>
+            </article>

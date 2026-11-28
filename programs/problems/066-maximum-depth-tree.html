@@ -1,0 +1,32 @@
+<article class="problem" id="maximum-depth-tree" data-source-order="66">
+                <h3>66. Maximum Depth of Binary Tree</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the number of nodes on the longest root-to-leaf path.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,null,2]</code></p><p><strong>Output:</strong> <code>2</code></p></div></div>
+                <p><strong>Approach:</strong> The source recursively obtains both subtree depths and adds one to their maximum.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">MaximumDepthBinaryTree</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">TreeNode</span> left, right;
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">TreeNode</span> root = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">3</span>);
+        root.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">9</span>);
+        root.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">20</span>);
+        root.right.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">15</span>);
+        root.right.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">7</span>);
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">MaximumDepthBinaryTree</span>().<span class="token-method">maxDepth</span>(root));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">maxDepth</span>(<span class="token-type">TreeNode</span> root) {
+        <span class="token-keyword">if</span> (root == <span class="token-keyword">null</span>) <span class="token-keyword">return</span> <span class="token-number">0</span>;
+        <span class="token-type">int</span> left = <span class="token-method">maxDepth</span>(root.left);
+        <span class="token-type">int</span> right = <span class="token-method">maxDepth</span>(root.right);
+        <span class="token-keyword">return</span> <span class="token-type">Math</span>.<span class="token-method">max</span>(left, right) + <span class="token-number">1</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The recursion visits each of n nodes once.</p><p><strong>Space:</strong> The call stack contains at most h nodes, where h is the tree height; it is O(n) in a skewed tree.</p></div>
+            </article>

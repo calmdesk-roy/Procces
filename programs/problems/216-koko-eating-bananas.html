@@ -1,0 +1,23 @@
+<article class="problem" id="koko-eating-bananas" data-source-order="216" data-topics="binary-search arrays">
+    <h3>216. Koko Eating Bananas (LeetCode 875)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Koko eats at a constant integer speed from one pile per hour. Find the minimum speed that lets her finish all piles within h hours.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>piles = [3,6,7,11], h = 8</code></p><p><strong>Output:</strong> <code>4</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>piles = [30,11,23,4,20], h = 5</code></p><p><strong>Output:</strong> <code>30</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> The required hours decrease monotonically as speed rises, so binary-search the smallest feasible speed.</p>
+    <pre><code class="language-java">public class KokoEatingBananas {
+    public int minEatingSpeed(int[] piles, int h) {
+        int left = 1, right = 1;
+        for (int pile : piles) right = Math.max(right, pile);
+        while (left &lt; right) {
+            int middle = left + (right - left) / 2;
+            long hours = 0; for (int pile : piles) hours += (pile + middle - 1L) / middle;
+            if (hours &lt;= h) right = middle; else left = middle + 1;
+        }
+        return left;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n log M)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each speed check scans n piles and binary search tries logarithmically many speeds up to maximum pile M.</p><p><strong>Space:</strong> Only bounds and a running hour total are used.</p></div>
+</article>

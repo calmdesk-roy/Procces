@@ -1,0 +1,16 @@
+<article class="problem" id="combinations" data-source-order="265" data-topics="recursion-backtracking">
+    <h3>265. Combinations (LeetCode 77)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return every combination of k distinct integers selected from 1 through n.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 4, k = 2</code></p><p><strong>Output:</strong> <code>[[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 1, k = 1</code></p><p><strong>Output:</strong> <code>[[1]]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Backtrack in increasing order, which prevents duplicate arrangements of the same selection.</p>
+    <pre><code class="language-java">import java.util.*;
+public class Combinations {
+    public List&lt;List&lt;Integer&gt;&gt; combine(int n,int k){List&lt;List&lt;Integer&gt;&gt; answer=new ArrayList&lt;&gt;();choose(1,n,k,new ArrayList&lt;&gt;(),answer);return answer;}
+    private void choose(int start,int n,int left,List&lt;Integer&gt; current,List&lt;List&lt;Integer&gt;&gt; answer){if(left==0){answer.add(new ArrayList&lt;&gt;(current));return;}for(int value=start;value&lt;=n-left+1;value++){current.add(value);choose(value+1,n,left-1,current,answer);current.remove(current.size()-1);}}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(C(n,k) · k)</span><span><strong>Space</strong>O(k) excluding output</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every returned combination is built and copied once.</p><p><strong>Space:</strong> The recursive choice path has k numbers.</p></div>
+</article>

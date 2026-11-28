@@ -1,0 +1,32 @@
+<article class="problem" id="reverse-words-source" data-source-order="59">
+                <h3>59. Reverse Words in a String</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Reverse the word order, normalize whitespace, and return a single-space-separated result.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"the sky is blue"</code></p><p><strong>Output:</strong> <code>"blue is sky the"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>" hello world "</code></p><p><strong>Output:</strong> <code>"world hello"</code></p></div></div>
+                <p><strong>Approach:</strong> The source splits on consecutive whitespace, iterates from the final word to the first, and trims the constructed result.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Scanner</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">ReverseWordsInString</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">Scanner</span> scanner = <span class="token-keyword">new</span> <span class="token-type">Scanner</span>(System.in);
+        System.out.<span class="token-method">print</span>(<span class="token-string">"Enter a sentence: "</span>);
+        <span class="token-type">String</span> input = scanner.<span class="token-method">nextLine</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">ReverseWordsInString</span>().<span class="token-method">reverseWords</span>(input));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">String</span> <span class="token-method">reverseWords</span>(<span class="token-type">String</span> text) {
+        <span class="token-type">String</span>[] words = text.<span class="token-method">split</span>(<span class="token-string">"\\s+"</span>);
+        <span class="token-type">StringBuilder</span> result = <span class="token-keyword">new</span> <span class="token-type">StringBuilder</span>();
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = words.length - <span class="token-number">1</span>; i &gt;= <span class="token-number">0</span>; i--) {
+            <span class="token-keyword">if</span> (!words[i].<span class="token-method">isEmpty</span>()) {
+                result.<span class="token-method">append</span>(words[i]);
+                <span class="token-keyword">if</span> (i &gt; <span class="token-number">0</span>) {
+                    result.<span class="token-method">append</span>(<span class="token-string">" "</span>);
+                }
+            }
+        }
+        <span class="token-keyword">return</span> result.<span class="token-method">toString</span>().<span class="token-method">trim</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Splitting and the reverse traversal each process the input characters or words once.</p><p><strong>Space:</strong> The split-word array and output builder together grow with the sentence length.</p></div>
+            </article>

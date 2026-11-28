@@ -1,0 +1,15 @@
+<article class="problem" id="ipo" data-source-order="270" data-topics="arrays heap greedy sorting">
+    <h3>270. IPO (LeetCode 502)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Choose at most k projects, starting with capital w. A project becomes available when its capital requirement is met; maximize final capital.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>k = 2, w = 0, profits = [1,2,3], capital = [0,1,1]</code></p><p><strong>Output:</strong> <code>4</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>k = 3, w = 0, profits = [1,2,3], capital = [0,1,2]</code></p><p><strong>Output:</strong> <code>6</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Sort projects by required capital and push every affordable profit into a max-heap; always choose the best affordable project.</p>
+    <pre><code class="language-java">import java.util.*;
+public class IPO {
+    public int findMaximizedCapital(int k,int w,int[] profits,int[] capital){Integer[] order=new Integer[profits.length];for(int i=0;i&lt;order.length;i++)order[i]=i;Arrays.sort(order,(a,b)-&gt;Integer.compare(capital[a],capital[b]));PriorityQueue&lt;Integer&gt; affordable=new PriorityQueue&lt;&gt;(Collections.reverseOrder());int i=0;while(k--&gt;0){while(i&lt;order.length&amp;&amp;capital[order[i]]&lt;=w)affordable.offer(profits[order[i++]]);if(affordable.isEmpty())break;w+=affordable.poll();}return w;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n log n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Sorting and heap operations dominate project selection.</p><p><strong>Space:</strong> The ordering array and heap can hold n projects.</p></div>
+</article>

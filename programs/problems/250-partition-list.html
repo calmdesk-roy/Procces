@@ -1,0 +1,19 @@
+<article class="problem" id="partition-list" data-source-order="250" data-topics="linked-lists">
+    <h3>250. Partition List (LeetCode 86)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Rearrange a linked list so nodes less than x come before nodes at least x, preserving relative order in both groups.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [1,4,3,2,5,2], x = 3</code></p><p><strong>Output:</strong> <code>[1,2,2,4,3,5]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [2,1], x = 2</code></p><p><strong>Output:</strong> <code>[1,2]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Append each node to a less-than or greater-or-equal chain, then join the chains.</p>
+    <pre><code class="language-java">public class PartitionList {
+    static class ListNode { int val; ListNode next; ListNode(int val) { this.val = val; } }
+    public ListNode partition(ListNode head, int x) {
+        ListNode smallDummy = new ListNode(0), largeDummy = new ListNode(0), small = smallDummy, large = largeDummy;
+        while (head != null) { if (head.val &lt; x) { small.next = head; small = small.next; } else { large.next = head; large = large.next; } head = head.next; }
+        large.next = null; small.next = largeDummy.next; return smallDummy.next;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every node is appended once to one of two chains.</p><p><strong>Space:</strong> Dummy heads and tail pointers are constant storage.</p></div>
+</article>

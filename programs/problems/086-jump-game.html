@@ -1,0 +1,31 @@
+<article class="problem" id="jump-game" data-source-order="86">
+                <h3>86. Jump Game</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Determine whether the final array index can be reached when each value gives the maximum jump length from that position.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,3,1,1,4]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[3,2,1,0,4]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+                <p><strong>Approach:</strong> The source scans only indices within the current reachable range and expands that range whenever the current jump reaches farther.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">JumpGame</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] jumps = {<span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">4</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">JumpGame</span>().<span class="token-method">canJump</span>(jumps));
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">canJump</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">int</span> length = numbers.length;
+        <span class="token-keyword">if</span> (length == <span class="token-number">1</span>) {
+            <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+        }
+
+        <span class="token-type">int</span> farthestReachable = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; farthestReachable &gt;= i &amp;&amp; i &lt; length - <span class="token-number">1</span>; i++) {
+            <span class="token-keyword">if</span> (farthestReachable &lt; i + numbers[i]) {
+                farthestReachable = i + numbers[i];
+            }
+            <span class="token-keyword">if</span> (farthestReachable &gt;= length - <span class="token-number">1</span>) {
+                <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source advances through at most every array index once.</p><p><strong>Space:</strong> It records only the array length and one farthest-reachable index.</p></div>
+            </article>

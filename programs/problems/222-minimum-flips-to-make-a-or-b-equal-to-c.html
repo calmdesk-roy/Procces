@@ -1,0 +1,23 @@
+<article class="problem" id="minimum-flips-to-make-a-or-b-equal-to-c" data-source-order="222" data-topics="bit-manipulation">
+    <h3>222. Minimum Flips to Make a OR b Equal to c (LeetCode 1318)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Flip individual bits in integers a and b so that a OR b equals c using as few flips as possible.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>a = 2, b = 6, c = 5</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>a = 4, b = 2, c = 7</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Inspect every bit. A one in c needs at least one one in a or b; a zero in c requires clearing every one among a and b.</p>
+    <pre><code class="language-java">public class MinimumFlipsToMakeOrEqualC {
+    public int minFlips(int a, int b, int c) {
+        int flips = 0;
+        while (a != 0 || b != 0 || c != 0) {
+            int first = a &amp; 1, second = b &amp; 1, target = c &amp; 1;
+            if (target == 1) { if ((first | second) == 0) flips++; }
+            else flips += first + second;
+            a &gt;&gt;&gt;= 1; b &gt;&gt;&gt;= 1; c &gt;&gt;&gt;= 1;
+        }
+        return flips;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(1)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Java integers have a fixed 32-bit width, so at most 32 positions are examined.</p><p><strong>Space:</strong> Only fixed-size counters and bit values are stored.</p></div>
+</article>

@@ -1,0 +1,26 @@
+<article class="problem" id="substring-with-concatenation-of-all-words" data-source-order="239" data-topics="strings sliding-window hash-table">
+    <h3>239. Substring with Concatenation of All Words (LeetCode 30)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Find every starting position whose following words are exactly the given equal-length words in any order.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = &quot;barfoothefoobarman&quot;, words = [&quot;foo&quot;,&quot;bar&quot;]</code></p><p><strong>Output:</strong> <code>[0,9]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = &quot;wordgoodgoodgoodbestword&quot;, words = [&quot;word&quot;,&quot;good&quot;,&quot;best&quot;,&quot;word&quot;]</code></p><p><strong>Output:</strong> <code>[]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> For each word-length offset, slide in whole words and retain at most the required count of each.</p>
+    <pre><code class="language-java">import java.util.*;
+public class SubstringWithConcatenationOfAllWords {
+    public List&lt;Integer&gt; findSubstring(String s, String[] words) {
+        List&lt;Integer&gt; result = new ArrayList&lt;&gt;(); if (words.length == 0) return result;
+        int size = words[0].length(); Map&lt;String,Integer&gt; need = new HashMap&lt;&gt;(); for (String word : words) need.merge(word,1,Integer::sum);
+        for (int offset = 0; offset &lt; size; offset++) { Map&lt;String,Integer&gt; have = new HashMap&lt;&gt;(); int left = offset, count = 0;
+            for (int right = offset; right + size &lt;= s.length(); right += size) { String word = s.substring(right,right+size);
+                if (!need.containsKey(word)) { have.clear(); count = 0; left = right + size; continue; }
+                have.merge(word,1,Integer::sum); count++;
+                while (have.get(word) &gt; need.get(word)) { String removed = s.substring(left,left+size); have.put(removed,have.get(removed)-1); count--; left += size; }
+                if (count == words.length) result.add(left);
+            }
+        } return result;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n · w)</span><span><strong>Space</strong>O(w)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each of w starting offsets scans the string in word-sized steps.</p><p><strong>Space:</strong> The maps store counts for the distinct given words.</p></div>
+</article>

@@ -1,0 +1,34 @@
+<article class="problem" id="longest-increasing-subsequence" data-source-order="137">
+                <h3>137. Longest Increasing Subsequence</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; binary search over candidate tails improves the DP solution to O(n log n).</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[10,9,2,5,3,7,101,18]</code></p><p><strong>Output:</strong> <code>4</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[0,1,0,3,2,3]</code></p><p><strong>Output:</strong> <code>4</code></p></div></div>
+                <p><strong>Approach:</strong> Maintain the smallest possible tail for every subsequence length, replacing a tail with binary search when a smaller candidate arrives.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">LongestIncreasingSubsequence</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">10</span>, <span class="token-number">9</span>, <span class="token-number">2</span>, <span class="token-number">5</span>, <span class="token-number">3</span>, <span class="token-number">7</span>, <span class="token-number">101</span>, <span class="token-number">18</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-method">lengthOfLIS</span>(numbers));
+    }
+
+    <span class="token-keyword">public static int</span> <span class="token-method">lengthOfLIS</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">int</span>[] tails = <span class="token-keyword">new int</span>[numbers.length];
+        <span class="token-type">int</span> length = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> number : numbers) {
+            <span class="token-type">int</span> left = <span class="token-number">0</span>, right = length;
+            <span class="token-keyword">while</span> (left &lt; right) {
+                <span class="token-type">int</span> middle = left + (right - left) / <span class="token-number">2</span>;
+                <span class="token-keyword">if</span> (tails[middle] &lt; number) {
+                    left = middle + <span class="token-number">1</span>;
+                } <span class="token-keyword">else</span> {
+                    right = middle;
+                }
+            }
+            tails[left] = number;
+            <span class="token-keyword">if</span> (left == length) {
+                length++;
+            }
+        }
+        <span class="token-keyword">return</span> length;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n log n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each input number performs one binary search over at most n candidate tails.</p><p><strong>Space:</strong> The tails array stores at most one value for each possible subsequence length.</p></div>
+            </article>

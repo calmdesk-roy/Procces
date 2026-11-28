@@ -1,0 +1,22 @@
+<article class="problem" id="best-time-to-buy-and-sell-stock-with-transaction-fee" data-source-order="221" data-topics="dynamic-programming arrays">
+    <h3>221. Best Time to Buy and Sell Stock with Transaction Fee (LeetCode 714)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> You may complete any number of stock transactions, but each sale costs a fixed fee. Return the maximum possible profit without holding multiple shares.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>prices = [1,3,2,8,4,9], fee = 2</code></p><p><strong>Output:</strong> <code>8</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>prices = [1,3,7,5,10,3], fee = 3</code></p><p><strong>Output:</strong> <code>6</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> For each day track the best profit while holding a share and while holding no share. A sale pays the fee.</p>
+    <pre><code class="language-java">public class StockWithTransactionFee {
+    public int maxProfit(int[] prices, int fee) {
+        int cash = 0, hold = -prices[0];
+        for (int i = 1; i &lt; prices.length; i++) {
+            int oldCash = cash;
+            cash = Math.max(cash, hold + prices[i] - fee);
+            hold = Math.max(hold, oldCash - prices[i]);
+        }
+        return cash;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every price updates the two possible end-of-day states once.</p><p><strong>Space:</strong> Only the two state values from the previous day are stored.</p></div>
+</article>

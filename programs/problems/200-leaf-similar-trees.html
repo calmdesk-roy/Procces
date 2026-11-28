@@ -1,0 +1,26 @@
+<article class="problem" id="leaf-similar-trees" data-source-order="200" data-topics="trees dfs">
+    <h3>200. Leaf-Similar Trees (LeetCode 872)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Two binary trees are leaf-similar when their leaf values, read from left to right, form exactly the same sequence.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root1 = [3,5,1,6,2,9,8,null,null,7,4], root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8]</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root1 = [1,2,3], root2 = [1,3,2]</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Collect the leaves of each tree in DFS left-to-right order, then compare the two lists.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class LeafSimilarTrees {
+    static class TreeNode { int val; TreeNode left, right; TreeNode(int val) { this.val = val; } }
+    public boolean leafSimilar(TreeNode root1, TreeNode root2) {
+        List&lt;Integer&gt; first = new ArrayList&lt;&gt;(), second = new ArrayList&lt;&gt;();
+        collect(root1, first); collect(root2, second);
+        return first.equals(second);
+    }
+    private void collect(TreeNode node, List&lt;Integer&gt; leaves) {
+        if (node == null) return;
+        if (node.left == null &amp;&amp; node.right == null) { leaves.add(node.val); return; }
+        collect(node.left, leaves); collect(node.right, leaves);
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n + m)</span><span><strong>Space</strong>O(n + m)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each node in both trees is visited once.</p><p><strong>Space:</strong> The leaf lists and recursive call stacks grow with the tree sizes.</p></div>
+</article>

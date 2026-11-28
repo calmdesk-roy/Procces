@@ -1,0 +1,14 @@
+<article class="problem" id="add-binary" data-source-order="272" data-topics="strings">
+    <h3>272. Add Binary (LeetCode 67)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Add two non-empty binary strings and return their binary sum.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>a = &quot;11&quot;, b = &quot;1&quot;</code></p><p><strong>Output:</strong> <code>&quot;100&quot;</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>a = &quot;1010&quot;, b = &quot;1011&quot;</code></p><p><strong>Output:</strong> <code>&quot;10101&quot;</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Add from the right with a carry exactly as in decimal addition, but use base two.</p>
+    <pre><code class="language-java">public class AddBinary {
+    public String addBinary(String a,String b){StringBuilder sum=new StringBuilder();int i=a.length()-1,j=b.length()-1,carry=0;while(i&gt;=0||j&gt;=0||carry&gt;0){if(i&gt;=0)carry+=a.charAt(i--)-'0';if(j&gt;=0)carry+=b.charAt(j--)-'0';sum.append(carry%2);carry/=2;}return sum.reverse().toString();}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(m + n)</span><span><strong>Space</strong>O(m + n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every binary digit is read once.</p><p><strong>Space:</strong> The builder stores the resulting digits.</p></div>
+</article>

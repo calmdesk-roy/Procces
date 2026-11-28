@@ -1,0 +1,59 @@
+<article class="problem" id="set-matrix-zeroes" data-source-order="96">
+                <h3>96. Set Matrix Zeroes</h3>
+                <div class="problem-summary"><strong>Problem:</strong> If a matrix cell is zero, set its entire row and column to zero in place.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[1,1,1],[1,0,1],[1,1,1]]</code></p><p><strong>Output:</strong> <code>[[1,0,1],[0,0,0],[1,0,1]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[0,1,2,0],[3,4,5,2],[1,3,1,5]]</code></p><p><strong>Output:</strong> <code>[[0,0,0,0],[0,4,5,0],[0,3,1,0]]</code></p></div></div>
+                <div class="source-visual-gallery"><figure class="source-visual"><img src="images/image4.jpg" alt="Three by three matrix with its zero row and column set to zero"><figcaption>Source visual: one zero marks its row and column.</figcaption></figure><figure class="source-visual"><img src="images/image6.jpg" alt="Three by four matrix with two zeroes marking rows and columns"><figcaption>Source visual: the first row and column may also need zeroing.</figcaption></figure></div>
+                <p><strong>Approach:</strong> The source uses the first row and first column as marker storage. Two booleans separately remember whether those marker lines themselves originally contained zero.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">SetMatrixZeroes</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[][] matrix = {
+            {<span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">1</span>},
+            {<span class="token-number">1</span>, <span class="token-number">0</span>, <span class="token-number">1</span>},
+            {<span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">1</span>}
+        };
+        <span class="token-keyword">new</span> <span class="token-type">SetMatrixZeroes</span>().<span class="token-method">setZeroes</span>(matrix);
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">deepToString</span>(matrix));
+    }
+
+    <span class="token-keyword">public void</span> <span class="token-method">setZeroes</span>(<span class="token-type">int</span>[][] matrix) {
+        <span class="token-type">int</span> rows = matrix.length;
+        <span class="token-type">int</span> columns = matrix[<span class="token-number">0</span>].length;
+        <span class="token-keyword">boolean</span> firstRowHasZero = <span class="token-keyword">false</span>;
+        <span class="token-keyword">boolean</span> firstColumnHasZero = <span class="token-keyword">false</span>;
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">0</span>; column &lt; columns; column++) {
+            <span class="token-keyword">if</span> (matrix[<span class="token-number">0</span>][column] == <span class="token-number">0</span>) firstRowHasZero = <span class="token-keyword">true</span>;
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">0</span>; row &lt; rows; row++) {
+            <span class="token-keyword">if</span> (matrix[row][<span class="token-number">0</span>] == <span class="token-number">0</span>) firstColumnHasZero = <span class="token-keyword">true</span>;
+        }
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">1</span>; row &lt; rows; row++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">1</span>; column &lt; columns; column++) {
+                <span class="token-keyword">if</span> (matrix[row][column] == <span class="token-number">0</span>) {
+                    matrix[row][<span class="token-number">0</span>] = <span class="token-number">0</span>;
+                    matrix[<span class="token-number">0</span>][column] = <span class="token-number">0</span>;
+                }
+            }
+        }
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">1</span>; row &lt; rows; row++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">1</span>; column &lt; columns; column++) {
+                <span class="token-keyword">if</span> (matrix[<span class="token-number">0</span>][column] == <span class="token-number">0</span> || matrix[row][<span class="token-number">0</span>] == <span class="token-number">0</span>) {
+                    matrix[row][column] = <span class="token-number">0</span>;
+                }
+            }
+        }
+
+        <span class="token-keyword">if</span> (firstRowHasZero) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">0</span>; column &lt; columns; column++) matrix[<span class="token-number">0</span>][column] = <span class="token-number">0</span>;
+        }
+        <span class="token-keyword">if</span> (firstColumnHasZero) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">0</span>; row &lt; rows; row++) matrix[row][<span class="token-number">0</span>] = <span class="token-number">0</span>;
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(mn)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source makes constant-number passes over the m × n matrix, so the total remains O(mn).</p><p><strong>Space:</strong> The matrix’s first row and column serve as markers, and only two boolean flags are added.</p></div>
+            </article>

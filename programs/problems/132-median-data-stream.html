@@ -1,0 +1,42 @@
+<article class="problem" id="median-data-stream" data-source-order="132">
+                <h3>132. Find Median from Data Stream</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Add stream values and return the median after any number of insertions.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>addNum(1), addNum(2), findMedian()</code></p><p><strong>Output:</strong> <code>1.5</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>addNum(3), findMedian()</code></p><p><strong>Output:</strong> <code>2.0</code></p></div></div>
+                <p><strong>Approach:</strong> The source keeps the lower half in a max heap and the upper half in a min heap. Its boolean ensures the lower heap receives the extra element when the count is odd.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Collections</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">PriorityQueue</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">MedianDataStream</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">MedianFinder</span> finder = <span class="token-keyword">new</span> <span class="token-type">MedianFinder</span>();
+        finder.<span class="token-method">addNum</span>(<span class="token-number">1</span>);
+        finder.<span class="token-method">addNum</span>(<span class="token-number">2</span>);
+        System.out.<span class="token-method">println</span>(finder.<span class="token-method">findMedian</span>());
+        finder.<span class="token-method">addNum</span>(<span class="token-number">3</span>);
+        System.out.<span class="token-method">println</span>(finder.<span class="token-method">findMedian</span>());
+    }
+
+    <span class="token-keyword">static class</span> <span class="token-type">MedianFinder</span> {
+        <span class="token-keyword">private</span> <span class="token-type">PriorityQueue</span>&lt;<span class="token-type">Integer</span>&gt; small = <span class="token-keyword">new</span> <span class="token-type">PriorityQueue</span>&lt;&gt;(<span class="token-type">Collections</span>.<span class="token-method">reverseOrder</span>());
+        <span class="token-keyword">private</span> <span class="token-type">PriorityQueue</span>&lt;<span class="token-type">Integer</span>&gt; large = <span class="token-keyword">new</span> <span class="token-type">PriorityQueue</span>&lt;&gt;();
+        <span class="token-keyword">private boolean</span> even = <span class="token-keyword">true</span>;
+
+        <span class="token-keyword">public double</span> <span class="token-method">findMedian</span>() {
+            <span class="token-keyword">if</span> (even) <span class="token-keyword">return</span> (small.<span class="token-method">peek</span>() + large.<span class="token-method">peek</span>()) / <span class="token-number">2.0</span>;
+            <span class="token-keyword">else</span> <span class="token-keyword">return</span> small.<span class="token-method">peek</span>();
+        }
+
+        <span class="token-keyword">public void</span> <span class="token-method">addNum</span>(<span class="token-type">int</span> number) {
+            <span class="token-keyword">if</span> (even) {
+                large.<span class="token-method">offer</span>(number);
+                small.<span class="token-method">offer</span>(large.<span class="token-method">poll</span>());
+            } <span class="token-keyword">else</span> {
+                small.<span class="token-method">offer</span>(number);
+                large.<span class="token-method">offer</span>(small.<span class="token-method">poll</span>());
+            }
+            even = !even;
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(log n) add, O(1) median</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Adding a value performs heap insertions and removals, each O(log n); reading the one or two heap tops is O(1).</p><p><strong>Space:</strong> The two heaps retain every streamed value.</p></div>
+            </article>

@@ -1,0 +1,19 @@
+<article class="problem" id="remove-duplicates-from-sorted-list-ii" data-source-order="248" data-topics="linked-lists">
+    <h3>248. Remove Duplicates from Sorted List II (LeetCode 82)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Remove every value that occurs more than once in a sorted linked list, leaving only distinct values.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [1,2,3,3,4,4,5]</code></p><p><strong>Output:</strong> <code>[1,2,5]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [1,1,1,2,3]</code></p><p><strong>Output:</strong> <code>[2,3]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> A dummy node lets the prior distinct node bypass an entire equal-valued run.</p>
+    <pre><code class="language-java">public class RemoveDuplicatesFromSortedListII {
+    static class ListNode { int val; ListNode next; ListNode(int val) { this.val = val; } }
+    public ListNode deleteDuplicates(ListNode head) {
+        ListNode dummy = new ListNode(0); dummy.next = head; ListNode previous = dummy;
+        while (head != null) { if (head.next != null &amp;&amp; head.val == head.next.val) { int duplicate = head.val; while (head != null &amp;&amp; head.val == duplicate) head = head.next; previous.next = head; } else { previous = head; head = head.next; } }
+        return dummy.next;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each node belongs to one scan or duplicate run.</p><p><strong>Space:</strong> The list is relinked using fixed pointers.</p></div>
+</article>

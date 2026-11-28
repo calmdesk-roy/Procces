@@ -1,0 +1,47 @@
+<article class="problem" id="longest-increasing-path-matrix" data-source-order="145">
+                <h3>145. Longest Increasing Path in a Matrix</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; DFS memoization evaluates each cell’s best increasing path once.</div>
+                <div class="source-visual-gallery"><figure class="source-visual"><img src="images/image11.jpg" alt="Increasing path one to two to six to nine in a matrix"><figcaption>Source visual: an increasing path of length four.</figcaption></figure><figure class="source-visual"><img src="images/image18.jpg" alt="Increasing path three to four to five to six in a matrix"><figcaption>Source visual: adjacent increasing cells form the path.</figcaption></figure></div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[9,9,4],[6,6,8],[2,1,1]]</code></p><p><strong>Output:</strong> <code>4</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[3,4,5],[3,2,6],[2,2,1]]</code></p><p><strong>Output:</strong> <code>4</code></p></div></div>
+                <p><strong>Approach:</strong> Cache the best path beginning at each cell. From a cell, only move to a strictly larger neighbour.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">LongestIncreasingPathMatrix</span> {
+    <span class="token-keyword">private static final int</span>[][] DIRECTIONS = {{<span class="token-number">1</span>, <span class="token-number">0</span>}, {-<span class="token-number">1</span>, <span class="token-number">0</span>}, {<span class="token-number">0</span>, <span class="token-number">1</span>}, {<span class="token-number">0</span>, -<span class="token-number">1</span>}};
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[][] matrix = {{<span class="token-number">9</span>, <span class="token-number">9</span>, <span class="token-number">4</span>}, {<span class="token-number">6</span>, <span class="token-number">6</span>, <span class="token-number">8</span>}, {<span class="token-number">2</span>, <span class="token-number">1</span>, <span class="token-number">1</span>}};
+        System.out.<span class="token-method">println</span>(<span class="token-method">longestIncreasingPath</span>(matrix));
+    }
+
+    <span class="token-keyword">public static int</span> <span class="token-method">longestIncreasingPath</span>(<span class="token-type">int</span>[][] matrix) {
+        <span class="token-type">int</span>[][] memo = <span class="token-keyword">new int</span>[matrix.length][matrix[<span class="token-number">0</span>].length];
+        <span class="token-type">int</span> longest = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">0</span>; row &lt; matrix.length; row++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">0</span>; column &lt; matrix[<span class="token-number">0</span>].length; column++) {
+                longest = <span class="token-type">Math</span>.<span class="token-method">max</span>(longest, <span class="token-method">dfs</span>(matrix, memo, row, column));
+            }
+        }
+        <span class="token-keyword">return</span> longest;
+    }
+
+    <span class="token-keyword">private static int</span> <span class="token-method">dfs</span>(<span class="token-type">int</span>[][] matrix, <span class="token-type">int</span>[][] memo, <span class="token-type">int</span> row, <span class="token-type">int</span> column) {
+        <span class="token-keyword">if</span> (memo[row][column] != <span class="token-number">0</span>) {
+            <span class="token-keyword">return</span> memo[row][column];
+        }
+        <span class="token-type">int</span> longest = <span class="token-number">1</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span>[] direction : DIRECTIONS) {
+            <span class="token-type">int</span> nextRow = row + direction[<span class="token-number">0</span>];
+            <span class="token-type">int</span> nextColumn = column + direction[<span class="token-number">1</span>];
+            <span class="token-keyword">if</span> (
+                nextRow &gt;= <span class="token-number">0</span> &amp;&amp; nextRow &lt; matrix.length &amp;&amp;
+                nextColumn &gt;= <span class="token-number">0</span> &amp;&amp; nextColumn &lt; matrix[<span class="token-number">0</span>].length &amp;&amp;
+                matrix[nextRow][nextColumn] &gt; matrix[row][column]
+            ) {
+                longest = <span class="token-type">Math</span>.<span class="token-method">max</span>(longest, <span class="token-number">1</span> + <span class="token-method">dfs</span>(matrix, memo, nextRow, nextColumn));
+            }
+        }
+        memo[row][column] = longest;
+        <span class="token-keyword">return</span> longest;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(mn)</span><span><strong>Space</strong>O(mn)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Memoization means each cell computes its outgoing four-neighbour choices only once.</p><p><strong>Space:</strong> The memo table has one value per cell; recursion can also reach a path of that size.</p></div>
+            </article>

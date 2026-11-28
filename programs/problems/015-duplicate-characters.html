@@ -1,0 +1,30 @@
+<article class="problem" id="duplicate-characters" data-source-order="15">
+                <h3>15. Print duplicateCharsInString</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Print every character that occurs more than once, together with its frequency.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"Java2Noviiice ,g,lgjouo"</code></p><p><strong>Output:</strong> <code>a---&gt;2, g---&gt;2, i---&gt;3, ,---&gt;2, o---&gt;3, v---&gt;2</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"programming"</code></p><p><strong>Output:</strong> repeated characters are <code>r</code>, <code>g</code>, and <code>m</code>.</p></div>
+                </div>
+                <p><strong>Approach:</strong> The document counts characters in a <code>HashMap</code>, then prints entries whose value is greater than one.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">HashMap</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Map</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">DuplicateCharsInString</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">DuplicateCharsInString</span> <span class="token-variable">dcs</span> = <span class="token-keyword">new</span> <span class="token-type">DuplicateCharsInString</span>();
+        <span class="token-variable">dcs</span>.<span class="token-method">findDuplicateChars</span>(<span class="token-string">"Java2Noviiice ,g,lgjouo"</span>);
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">void</span> <span class="token-method">findDuplicateChars</span>(<span class="token-type">String</span> text) {
+        <span class="token-type">Map</span>&lt;<span class="token-type">Character</span>, <span class="token-type">Integer</span>&gt; frequency = <span class="token-keyword">new</span> <span class="token-type">HashMap</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">char</span> ch : text.<span class="token-method">toCharArray</span>()) {
+            frequency.<span class="token-method">put</span>(ch, frequency.<span class="token-method">getOrDefault</span>(ch, <span class="token-number">0</span>) + <span class="token-number">1</span>);
+        }
+        frequency.<span class="token-method">forEach</span>((ch, count) -&gt; {
+            <span class="token-keyword">if</span> (count &gt; <span class="token-number">1</span>) System.out.<span class="token-method">println</span>(ch + <span class="token-string">"---&gt;"</span> + count);
+        });
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(k)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> One pass builds the frequency map and another visits at most k distinct entries, which is O(n) overall.</p><p><strong>Space:</strong> The map holds one counter per distinct character, k; k is at most n.</p></div>
+            </article>

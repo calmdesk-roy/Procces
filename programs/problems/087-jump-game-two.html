@@ -1,0 +1,29 @@
+<article class="problem" id="jump-game-two" data-source-order="87">
+                <h3>87. Jump Game II</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the minimum number of jumps needed to reach the final index.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,3,1,1,4]</code></p><p><strong>Output:</strong> <code>2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[2,3,0,1,4]</code></p><p><strong>Output:</strong> <code>2</code></p></div></div>
+                <p><strong>Approach:</strong> The source treats each jump as a range: it finds the farthest index available from the current range, then starts the next range there.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">JumpGameTwo</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] jumps = {<span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">4</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">JumpGameTwo</span>().<span class="token-method">jump</span>(jumps));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">jump</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">int</span> currentReach = <span class="token-number">0</span>;
+        <span class="token-type">int</span> currentMaximum = <span class="token-number">0</span>;
+        <span class="token-type">int</span> jumpCount = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; numbers.length - <span class="token-number">1</span>; i++) {
+            <span class="token-keyword">if</span> (i + numbers[i] &gt; currentMaximum) {
+                currentMaximum = i + numbers[i];
+            }
+            <span class="token-keyword">if</span> (i == currentReach) {
+                jumpCount++;
+                currentReach = currentMaximum;
+            }
+        }
+        <span class="token-keyword">return</span> jumpCount;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source examines each index before the last once.</p><p><strong>Space:</strong> It uses three integer range counters.</p></div>
+            </article>

@@ -1,0 +1,89 @@
+<article class="problem" id="balanced-binary-tree" data-source-order="31">
+                <h3>31. 110. Balanced Binary Tree</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return whether the height of every node’s left and right subtrees differs by no more than one.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,2,3,3,null,null,4,4]</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+                </div>
+                <div class="source-visual-gallery">
+                    <figure class="source-visual">
+                        <img src="images/image31.png" alt="Balanced binary tree with root 3 and subtrees of similar height">
+                        <figcaption>Source visual: balanced tree.</figcaption>
+                    </figure>
+                    <figure class="source-visual">
+                        <img src="images/image48.png" alt="Unbalanced binary tree with a deeper left subtree">
+                        <figcaption>Source visual: unbalanced tree.</figcaption>
+                    </figure>
+                </div>
+                <p><strong>Approach 1:</strong> The source height-first DFS returns <code>-1</code> immediately for an unbalanced subtree; otherwise it returns its height.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">BalancedBinaryTree</span> {
+    <span class="token-keyword">static</span> <span class="token-keyword">class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> <span class="token-variable">val</span>;
+        <span class="token-type">TreeNode</span> <span class="token-variable">left</span>, <span class="token-variable">right</span>;
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> <span class="token-variable">val</span>) {
+            <span class="token-keyword">this</span>.<span class="token-variable">val</span> = <span class="token-variable">val</span>;
+        }
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">TreeNode</span> <span class="token-variable">root</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">3</span>);
+        <span class="token-variable">root</span>.<span class="token-variable">left</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">9</span>);
+        <span class="token-variable">root</span>.<span class="token-variable">right</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">20</span>);
+        <span class="token-variable">root</span>.<span class="token-variable">right</span>.<span class="token-variable">left</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">15</span>);
+        <span class="token-variable">root</span>.<span class="token-variable">right</span>.<span class="token-variable">right</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">7</span>);
+        <span class="token-type">BalancedBinaryTree</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">BalancedBinaryTree</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-variable">solution</span>.<span class="token-method">isBalanced</span>(<span class="token-variable">root</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">boolean</span> <span class="token-method">isBalanced</span>(<span class="token-type">TreeNode</span> <span class="token-variable">root</span>) {
+        <span class="token-keyword">return</span> <span class="token-method">dfsHeight</span>(<span class="token-variable">root</span>) != -<span class="token-number">1</span>;
+    }
+
+    <span class="token-type">int</span> <span class="token-method">dfsHeight</span>(<span class="token-type">TreeNode</span> <span class="token-variable">root</span>) {
+        <span class="token-keyword">if</span> (<span class="token-variable">root</span> == <span class="token-keyword">null</span>) <span class="token-keyword">return</span> <span class="token-number">0</span>;
+        <span class="token-type">int</span> <span class="token-variable">leftHeight</span> = <span class="token-method">dfsHeight</span>(<span class="token-variable">root</span>.<span class="token-variable">left</span>);
+        <span class="token-keyword">if</span> (<span class="token-variable">leftHeight</span> == -<span class="token-number">1</span>) <span class="token-keyword">return</span> -<span class="token-number">1</span>;
+        <span class="token-type">int</span> <span class="token-variable">rightHeight</span> = <span class="token-method">dfsHeight</span>(<span class="token-variable">root</span>.<span class="token-variable">right</span>);
+        <span class="token-keyword">if</span> (<span class="token-variable">rightHeight</span> == -<span class="token-number">1</span>) <span class="token-keyword">return</span> -<span class="token-number">1</span>;
+        <span class="token-keyword">if</span> (<span class="token-type">Math</span>.<span class="token-method">abs</span>(<span class="token-variable">leftHeight</span> - <span class="token-variable">rightHeight</span>) &gt; <span class="token-number">1</span>) <span class="token-keyword">return</span> -<span class="token-number">1</span>;
+        <span class="token-keyword">return</span> <span class="token-type">Math</span>.<span class="token-method">max</span>(<span class="token-variable">leftHeight</span>, <span class="token-variable">rightHeight</span>) + <span class="token-number">1</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Each tree node’s height is computed once; an unbalanced branch can return early.</p><p><strong>Space:</strong> DFS recursion keeps at most one root-to-leaf path, whose length is h.</p></div>
+                <p><strong>Approach 2:</strong> The document also gives the same sentinel-height idea as a separate <code>Height</code> helper.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">BalancedBinaryTreeMethodTwo</span> {
+    <span class="token-keyword">static</span> <span class="token-keyword">class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> <span class="token-variable">val</span>;
+        <span class="token-type">TreeNode</span> <span class="token-variable">left</span>, <span class="token-variable">right</span>;
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> <span class="token-variable">val</span>) {
+            <span class="token-keyword">this</span>.<span class="token-variable">val</span> = <span class="token-variable">val</span>;
+        }
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">TreeNode</span> <span class="token-variable">root</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">1</span>);
+        <span class="token-variable">root</span>.<span class="token-variable">left</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">2</span>);
+        <span class="token-variable">root</span>.<span class="token-variable">left</span>.<span class="token-variable">left</span> = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">3</span>);
+        <span class="token-type">BalancedBinaryTreeMethodTwo</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">BalancedBinaryTreeMethodTwo</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-variable">solution</span>.<span class="token-method">isBalanced</span>(<span class="token-variable">root</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">boolean</span> <span class="token-method">isBalanced</span>(<span class="token-type">TreeNode</span> <span class="token-variable">root</span>) {
+        <span class="token-keyword">if</span> (<span class="token-variable">root</span> == <span class="token-keyword">null</span>) <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+        <span class="token-keyword">if</span> (<span class="token-method">Height</span>(<span class="token-variable">root</span>) == -<span class="token-number">1</span>) <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+        <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">int</span> <span class="token-method">Height</span>(<span class="token-type">TreeNode</span> <span class="token-variable">root</span>) {
+        <span class="token-keyword">if</span> (<span class="token-variable">root</span> == <span class="token-keyword">null</span>) <span class="token-keyword">return</span> <span class="token-number">0</span>;
+        <span class="token-type">int</span> <span class="token-variable">leftHeight</span> = <span class="token-method">Height</span>(<span class="token-variable">root</span>.<span class="token-variable">left</span>);
+        <span class="token-type">int</span> <span class="token-variable">rightHeight</span> = <span class="token-method">Height</span>(<span class="token-variable">root</span>.<span class="token-variable">right</span>);
+        <span class="token-keyword">if</span> (<span class="token-variable">leftHeight</span> == -<span class="token-number">1</span> || <span class="token-variable">rightHeight</span> == -<span class="token-number">1</span>) <span class="token-keyword">return</span> -<span class="token-number">1</span>;
+        <span class="token-keyword">if</span> (<span class="token-type">Math</span>.<span class="token-method">abs</span>(<span class="token-variable">leftHeight</span> - <span class="token-variable">rightHeight</span>) &gt; <span class="token-number">1</span>) <span class="token-keyword">return</span> -<span class="token-number">1</span>;
+        <span class="token-keyword">return</span> <span class="token-type">Math</span>.<span class="token-method">max</span>(<span class="token-variable">leftHeight</span>, <span class="token-variable">rightHeight</span>) + <span class="token-number">1</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> It makes one height computation per node rather than repeatedly recomputing subtree heights.</p><p><strong>Space:</strong> Its only input-dependent auxiliary memory is the recursion path of height h.</p></div>
+            </article>

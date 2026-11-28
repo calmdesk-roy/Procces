@@ -1,0 +1,293 @@
+{
+  "highest-second-highest": {
+    "description": "Given an integer array with at least two values, identify the largest value and the second-largest value so both can be printed.",
+    "sourceNote": "The original document records only the title, so this guide supplies the runnable implementation."
+  },
+  "unique-paths": {
+    "description": "Given an m by n grid, count the distinct paths from the top-left cell to the bottom-right cell when each move is either one cell right or one cell down.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "implement-trie": {
+    "description": "Implement a prefix tree that can insert words, test whether a complete word exists, and test whether any stored word starts with a supplied prefix.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "minimum-window-substring": {
+    "description": "Given strings s and t, return the shortest contiguous substring of s that contains every character required by t, including repeated characters. Return an empty string when no such window exists.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "spiral-matrix": {
+    "description": "Given a rectangular matrix, return its values in clockwise spiral order, beginning at the top-left corner and visiting each cell exactly once.",
+    "sourceNote": "The source provides a statement and visuals but no runnable solution; the guide supplies the displayed implementation."
+  },
+  "copy-list-random-pointer": {
+    "description": "Create a deep copy of a linked list in which every node has both a next pointer and a random pointer that may point to any node or to null.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "reverse-nodes-k-group": {
+    "description": "Reverse a singly linked list in consecutive groups of k nodes. Leave the final group unchanged when it contains fewer than k nodes.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "construct-tree-preorder-inorder": {
+    "description": "Reconstruct a binary tree from its preorder and inorder traversals. The traversal values are unique, so they identify one tree.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "flatten-binary-tree": {
+    "description": "Flatten a binary tree in place into a right-only linked list that follows preorder traversal order; every left pointer must become null.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "binary-tree-maximum-path-sum": {
+    "description": "Find the greatest sum obtainable from any non-empty path in a binary tree. A path may start and end at any nodes but cannot reuse a node.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "binary-tree-level-order": {
+    "description": "Return the values of a binary tree level by level, listing all nodes at the same depth together from left to right.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "course-schedule": {
+    "description": "Given course prerequisite pairs, determine whether every course can be completed. A pair [a, b] means course b must be completed before course a.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "permutations": {
+    "description": "Given an array of distinct integers, return every possible ordering of its values exactly once.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "generate-parentheses": {
+    "description": "Given n pairs of parentheses, generate every distinct string that is well formed, with each opening parenthesis correctly closed.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "sort-list": {
+    "description": "Given the head of a singly linked list, reorder its existing nodes so their values are in ascending order and return the new head of the sorted list.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "search-rotated-sorted-array": {
+    "description": "Given a strictly increasing array rotated at an unknown position and a target value, return the target index or -1 when it is absent.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "coin-change-two": {
+    "description": "Given coin denominations and an amount, return the number of distinct combinations that total that amount. Each denomination may be used any number of times, and order does not create a new combination.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "longest-increasing-subsequence": {
+    "description": "Return the length of the longest strictly increasing subsequence of an integer array. The selected values must keep their original order but need not be adjacent.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "minimum-path-sum": {
+    "description": "Given a grid of non-negative values, return the minimum sum of a path from the top-left cell to the bottom-right cell when moves may go only right or down.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "remove-nth-node-end": {
+    "description": "Given the head of a singly linked list and n, remove the nth node counted from the end of the list and return the resulting head.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "insert-interval": {
+    "description": "Insert a new interval into a list of non-overlapping intervals sorted by start value, merging every interval that overlaps the new interval.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "longest-increasing-path-matrix": {
+    "description": "Return the length of the longest strictly increasing path in a matrix. Moves may go up, down, left, or right, but not diagonally.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "word-search-repeat": {
+    "description": "Determine whether a target word can be formed from horizontally or vertically adjacent board cells without using any cell more than once in the same path.",
+    "sourceNote": "This second source entry has no runnable solution; the guide supplies the displayed implementation."
+  },
+  "game-of-life": {
+    "description": "Update a board of live and dead cells to its next Game of Life state. Each cell uses the eight surrounding cells as neighbours, and all updates must be based on the original state.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "sort-colors-source": {
+    "description": "Sort an array containing only 0, 1, and 2 in place so equal values are grouped in ascending order without using a library sort.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "majority-element-final": {
+    "description": "Given an array in which one value appears more than half the time, return that majority value.",
+    "sourceNote": "The original document has no runnable solution for this item; the guide supplies the displayed implementation."
+  },
+  "linked-list-palindrome": {
+    "description": "Return whether the values of a singly linked list read the same from the head and from the tail.",
+    "sourceNote": "The original document gives only a title, so this guide supplies the runnable implementation."
+  },
+  "mirror-tree": {
+    "description": "Convert a binary tree into its mirror image by swapping the left and right child of every node.",
+    "sourceNote": "The original document gives only a title, so this guide supplies the runnable implementation."
+  },
+  "rotate-2d-array": {
+    "description": "Rotate an n by n matrix 90 degrees clockwise in place, changing the supplied matrix rather than creating a rotated copy.",
+    "sourceNote": "The original document has no solution for this item; the guide supplies the displayed implementation."
+  },
+  "n-repeated-element-source": {
+    "description": "In an array of size 2N, one value occurs N times while every other value occurs once. Return the value that is repeated N times.",
+    "sourceNote": "The source implementation is retained exactly: it returns whether any duplicate exists, rather than returning the repeated value requested by the problem."
+  },
+  "reverse-string": {
+    "description": "Given a string, return a new string whose characters appear in the opposite order. Every character, including spaces and punctuation, keeps its value but moves to its mirrored position."
+  },
+  "factorial": {
+    "description": "Given a non-negative integer n, calculate n factorial: the product of every integer from 1 through n. By definition, 0 factorial is 1."
+  },
+  "three-sum": {
+    "description": "Given an integer array, return every unique triplet of values whose sum is zero. A triplet may use three different positions, and the result must not contain duplicate value combinations."
+  },
+  "max-number-rearranged": {
+    "description": "Given non-negative integer values, arrange their decimal representations so the concatenated result is as large as possible. Return the resulting number as text when it may exceed an integer range."
+  },
+  "array-rotation": {
+    "description": "Given an array and a shift count d, rotate its elements left or right by d positions. Elements that move past one end reappear at the opposite end."
+  },
+  "staircase": {
+    "description": "Given a positive height n, print a right-aligned staircase made of # characters. Row r contains r hashes and the spaces needed to align its right edge."
+  },
+  "binary-search-source": {
+    "description": "Given an ascending sorted integer array and a target value, return the target index when present; otherwise return -1. The search must use the sorted order to repeatedly discard half of the range."
+  },
+  "pangram": {
+    "description": "Given a sentence, determine whether it is a pangram: it contains every English alphabet letter at least once, regardless of uppercase or lowercase form."
+  },
+  "array-minimum-maximum": {
+    "description": "Given an integer array with at least one value, find both its minimum and maximum values while examining the array as efficiently as possible."
+  },
+  "valid-anagram": {
+    "description": "Given two strings, return true only when they contain exactly the same characters with the same frequencies, possibly in a different order. Character matching is case-sensitive."
+  },
+  "first-bad-version": {
+    "description": "Versions 1 through n are released in order, and once a version is bad every later version is also bad. Use the supplied bad-version check to return the first bad version."
+  },
+  "four-sum-ii": {
+    "description": "Given four integer arrays of equal length, count the index tuples (i, j, k, l) for which nums1[i] + nums2[j] + nums3[k] + nums4[l] equals zero."
+  },
+  "subtract-without-operators": {
+    "description": "Given two integers a and b, compute a minus b without using the addition or subtraction operators. Use bit operations to combine the difference bits and required borrows."
+  },
+  "stack-using-queues": {
+    "description": "Implement a last-in, first-out stack using queue operations only. The stack must support push, pop, top, and empty with the expected stack behaviour."
+  },
+  "queue-using-stacks": {
+    "description": "Implement a first-in, first-out queue using stack operations only. The queue must support push, pop, peek, and empty while returning elements in insertion order."
+  },
+  "top-k-frequent": {
+    "description": "Given an integer array and k, return the k values that occur most frequently. When multiple valid answers exist because of equal frequencies, any valid ordering is acceptable."
+  },
+  "sorted-squares": {
+    "description": "Given an integer array sorted in non-decreasing order, square every value and return the squared values in non-decreasing order without relying on a separate sort."
+  },
+  "increasing-triplet": {
+    "description": "Return whether an integer array contains three positions i, j, and k with i less than j less than k and values that increase strictly from nums[i] to nums[j] to nums[k]."
+  },
+  "largest-perimeter": {
+    "description": "Given positive side lengths, choose three values that can form a non-degenerate triangle and return the greatest possible perimeter. Return zero when no valid triangle can be formed."
+  },
+  "destination-city": {
+    "description": "Given directed travel paths where each pair is [fromCity, toCity], return the destination city: the one city that never appears as a starting city."
+  },
+  "maximum-average-subarray": {
+    "description": "Given an integer array and k, find the contiguous subarray of exactly k values with the greatest average and return that average."
+  },
+  "pattern-123": {
+    "description": "Given a number of rows, print a numeric pattern in which row r contains the integers from 1 through r in ascending order."
+  },
+  "pattern-123-fibo": {
+    "description": "Given a number of rows, print the Fibonacci sequence afresh on every row, extending that row to its required length according to the pattern shown in the source."
+  },
+  "recursive-numbers": {
+    "description": "Print the integers from 1 through 12 in ascending order using recursion rather than any loop construct. Each recursive call should advance the next value to print."
+  },
+  "swap-without-third-variable": {
+    "description": "Given two integer variables, exchange their values without declaring a third temporary variable. The selected arithmetic or bitwise approach must preserve both original values."
+  },
+  "string-permutations": {
+    "description": "Given a string, print every ordering of its characters. Each permutation uses every character position exactly once; repeated input characters may produce repeated printed arrangements."
+  },
+  "move-zeroes-source": {
+    "description": "Given an integer array, move every zero to the end in place while keeping the relative order of all non-zero values unchanged."
+  },
+  "container-most-water": {
+    "description": "Given vertical line heights at consecutive x-coordinates, choose two lines that with the x-axis hold the largest possible amount of water. Lines cannot be slanted."
+  },
+  "decode-string": {
+    "description": "Decode a string containing nested repetition expressions such as 3[a2[c]]. A number before brackets repeats the fully decoded bracketed text that many times."
+  },
+  "reverse-linked-list": {
+    "description": "Given the head of a singly linked list, reverse every next pointer and return the new head, which was the original tail."
+  },
+  "maximum-depth-tree": {
+    "description": "Given the root of a binary tree, return its maximum depth: the number of nodes on the longest path from the root to any leaf."
+  },
+  "lca-binary-tree": {
+    "description": "Given a binary tree and two existing nodes p and q, return their lowest common ancestor: the deepest node that has both p and q in its subtree."
+  },
+  "binary-tree-right-side-view": {
+    "description": "Given a binary tree, return the node value visible from the right at each depth, listed from the root level down to the deepest level."
+  },
+  "kth-largest-element": {
+    "description": "Given an integer array and k, return the kth largest value when duplicates are counted separately. This is not the kth distinct value."
+  },
+  "find-peak-element": {
+    "description": "Given an integer array, return the index of any peak value that is strictly greater than its adjacent values. Values beyond either array end are treated as negative infinity."
+  },
+  "phone-letter-combinations": {
+    "description": "Given a string of digits from 2 through 9, return every letter combination represented by the telephone keypad mapping. Digits 0 and 1 do not contribute letters."
+  },
+  "house-robber": {
+    "description": "Given non-negative values for houses in a row, return the greatest amount that can be collected without taking values from two adjacent houses."
+  },
+  "daily-temperatures": {
+    "description": "Given daily temperatures, return for each day how many days must pass before a warmer temperature occurs. Return zero for a day with no later warmer temperature."
+  },
+  "majority-element-source": {
+    "description": "Given an integer array in which one value appears more than floor(n divided by 2) times, return that majority value."
+  },
+  "rotate-array-source": {
+    "description": "Given an integer array and a non-negative k, rotate the array to the right by k steps. Values that leave the end reappear at the beginning."
+  },
+  "best-time-stock-one": {
+    "description": "Given daily stock prices, choose at most one buy day followed by one later sell day to maximize profit. Return zero when no profitable transaction is possible."
+  },
+  "jump-game-two": {
+    "description": "Given non-negative jump lengths where nums[i] is the farthest reachable distance from i, return the minimum number of jumps needed to reach the final position."
+  },
+  "trapping-rain-water": {
+    "description": "Given non-negative bar heights, calculate how many total units of rain water are trapped between the bars after rainfall."
+  },
+  "roman-to-integer": {
+    "description": "Given a valid Roman numeral, convert it to its integer value while handling subtractive pairs such as IV, IX, XL, XC, CD, and CM."
+  },
+  "longest-common-prefix": {
+    "description": "Given an array of strings, return the longest prefix shared by every string. Return an empty string when the strings have no common starting characters."
+  },
+  "three-sum-source": {
+    "description": "Given an integer array, return every unique triplet whose values total zero. A triplet uses three separate positions, and duplicate value combinations must appear only once."
+  },
+  "rotate-image": {
+    "description": "Given an n by n matrix representing an image, rotate it 90 degrees clockwise in place without allocating a second matrix for the rotated result."
+  },
+  "group-anagrams": {
+    "description": "Given an array of strings, group together strings made from the same letters with the same frequencies. The order of groups and the order inside each group may vary."
+  },
+  "linked-list-cycle": {
+    "description": "Given the head of a singly linked list, determine whether following next pointers eventually revisits a node and therefore forms a cycle."
+  },
+  "merge-two-sorted-lists": {
+    "description": "Given the heads of two singly linked lists already sorted in ascending order, merge their existing nodes into one ascending linked list and return its head."
+  },
+  "kth-smallest-bst": {
+    "description": "Given the root of a binary search tree and a valid k, return the kth smallest stored value according to the tree's sorted in-order traversal."
+  },
+  "merge-k-sorted-lists": {
+    "description": "Given an array of heads for sorted linked lists, merge all nodes into one sorted linked list and return the head of the merged result."
+  },
+  "maximum-subarray": {
+    "description": "Given an integer array, return the largest sum obtainable from a non-empty contiguous subarray. The selected subarray must contain adjacent original elements."
+  },
+  "median-two-sorted-arrays": {
+    "description": "Given two individually sorted integer arrays, return the median of all values after conceptually combining them into one sorted sequence."
+  },
+  "climbing-stairs": {
+    "description": "Given n steps, count the distinct ways to reach exactly step n when every move climbs either one step or two steps."
+  },
+  "longest-palindromic-substring": {
+    "description": "Given a string, return the longest contiguous substring that reads the same from left to right and from right to left."
+  },
+  "contains-duplicate-two": {
+    "description": "Given an integer array and k, return whether equal values occur at two different positions whose index difference is at most k."
+  }
+}

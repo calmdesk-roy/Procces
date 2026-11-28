@@ -1,0 +1,14 @@
+<article class="problem" id="best-time-to-buy-and-sell-stock-iv" data-source-order="285" data-topics="dynamic-programming arrays">
+    <h3>285. Best Time to Buy and Sell Stock IV (LeetCode 188)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return maximum stock profit using at most k transactions.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>k = 2, prices = [2,4,1]</code></p><p><strong>Output:</strong> <code>2</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>k = 2, prices = [3,2,6,5,0,3]</code></p><p><strong>Output:</strong> <code>7</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Use buy and sell DP states for every transaction count; if k is large, reduce to unlimited transactions.</p>
+    <pre><code class="language-java">public class BestTimeToBuyAndSellStockIV {
+    public int maxProfit(int k,int[] prices){int n=prices.length;if(k&gt;=n/2){int profit=0;for(int i=1;i&lt;n;i++)if(prices[i]&gt;prices[i-1])profit+=prices[i]-prices[i-1];return profit;}int[] buy=new int[k+1],sell=new int[k+1];java.util.Arrays.fill(buy,Integer.MIN_VALUE);for(int price:prices)for(int t=1;t&lt;=k;t++){buy[t]=Math.max(buy[t],sell[t-1]-price);sell[t]=Math.max(sell[t],buy[t]+price);}return sell[k];}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(nk)</span><span><strong>Space</strong>O(k)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> For every price, each allowable transaction count is updated.</p><p><strong>Space:</strong> Buy and sell arrays have k + 1 entries.</p></div>
+</article>

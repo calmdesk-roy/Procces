@@ -1,0 +1,14 @@
+<article class="problem" id="plus-one" data-source-order="276" data-topics="arrays">
+    <h3>276. Plus One (LeetCode 66)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Add one to a non-negative integer represented by an array of decimal digits.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>digits = [1,2,3]</code></p><p><strong>Output:</strong> <code>[1,2,4]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>digits = [9,9]</code></p><p><strong>Output:</strong> <code>[1,0,0]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Add from the final digit; zero out nines until a non-nine digit absorbs the carry, or allocate one new leading digit.</p>
+    <pre><code class="language-java">public class PlusOne {
+    public int[] plusOne(int[] digits){for(int i=digits.length-1;i&gt;=0;i--){if(digits[i]&lt;9){digits[i]++;return digits;}digits[i]=0;}int[] answer=new int[digits.length+1];answer[0]=1;return answer;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n) worst case</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> A carry may pass through all digits.</p><p><strong>Space:</strong> Only an all-nine input needs a new result array.</p></div>
+</article>

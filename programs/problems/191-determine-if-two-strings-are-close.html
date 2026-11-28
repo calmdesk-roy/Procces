@@ -1,0 +1,23 @@
+<article class="problem" id="determine-if-two-strings-are-close" data-source-order="191" data-topics="strings hash-table sorting">
+    <h3>191. Determine if Two Strings Are Close (LeetCode 1657)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Two strings are close when swaps and exchanges of all occurrences of two existing letters can transform one into the other. Decide whether this is possible.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>word1 = &quot;abc&quot;, word2 = &quot;bca&quot;</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>word1 = &quot;a&quot;, word2 = &quot;aa&quot;</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> The strings must use exactly the same letters, and the multiset of letter frequencies must match because whole-letter exchanges only permute frequencies.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class DetermineIfStringsAreClose {
+    public boolean closeStrings(String word1, String word2) {
+        if (word1.length() != word2.length()) return false;
+        int[] first = new int[26], second = new int[26];
+        for (int i = 0; i &lt; word1.length(); i++) { first[word1.charAt(i) - 'a']++; second[word2.charAt(i) - 'a']++; }
+        for (int i = 0; i &lt; 26; i++) if ((first[i] == 0) != (second[i] == 0)) return false;
+        Arrays.sort(first); Arrays.sort(second);
+        return Arrays.equals(first, second);
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Counting reads each word once; sorting two fixed-size arrays is constant work.</p><p><strong>Space:</strong> The two arrays always contain 26 counts.</p></div>
+</article>

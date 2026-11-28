@@ -1,0 +1,22 @@
+<article class="problem" id="longest-subarray-of-1s-after-deleting-one-element" data-source-order="187" data-topics="arrays sliding-window">
+    <h3>187. Longest Subarray of 1's After Deleting One Element (LeetCode 1493)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Delete exactly one element from a binary array and return the longest remaining non-empty run of ones.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [1,1,0,1]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums = [0,0,0]</code></p><p><strong>Output:</strong> <code>0</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Keep a window containing at most one zero. Its length minus one is the number of ones after deleting one element.</p>
+    <pre><code class="language-java">public class LongestSubarrayAfterDeletingOne {
+    public int longestSubarray(int[] nums) {
+        int left = 0, zeroes = 0, best = 0;
+        for (int right = 0; right &lt; nums.length; right++) {
+            if (nums[right] == 0) zeroes++;
+            while (zeroes &gt; 1) if (nums[left++] == 0) zeroes--;
+            best = Math.max(best, right - left);
+        }
+        return best;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each position is added to and removed from the window once.</p><p><strong>Space:</strong> Only window positions and the zero count are retained.</p></div>
+</article>

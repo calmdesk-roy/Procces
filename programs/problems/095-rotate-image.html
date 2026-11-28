@@ -1,0 +1,43 @@
+<article class="problem" id="rotate-image" data-source-order="95">
+                <h3>95. Rotate Image</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Rotate an <code>n × n</code> matrix clockwise by 90 degrees in place.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[1,2,3],[4,5,6],[7,8,9]]</code></p><p><strong>Output:</strong> <code>[[7,4,1],[8,5,2],[9,6,3]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]</code></p><p><strong>Output:</strong> <code>[[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]</code></p></div></div>
+                <div class="source-visual-gallery"><figure class="source-visual"><img src="images/image5.jpg" alt="Three by three matrix rotated clockwise"><figcaption>Source visual: clockwise rotation of a 3 × 3 matrix.</figcaption></figure><figure class="source-visual"><img src="images/image43.jpg" alt="Four by four matrix rotated clockwise"><figcaption>Source visual: clockwise rotation of a 4 × 4 matrix.</figcaption></figure></div>
+                <p><strong>Approach:</strong> The source first transposes the matrix across its main diagonal, then reverses each row. Together, these in-place operations create a clockwise rotation.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">RotateImage</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[][] matrix = {
+            {<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>},
+            {<span class="token-number">4</span>, <span class="token-number">5</span>, <span class="token-number">6</span>},
+            {<span class="token-number">7</span>, <span class="token-number">8</span>, <span class="token-number">9</span>}
+        };
+        <span class="token-keyword">new</span> <span class="token-type">RotateImage</span>().<span class="token-method">rotate</span>(matrix);
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">deepToString</span>(matrix));
+    }
+
+    <span class="token-keyword">public void</span> <span class="token-method">rotate</span>(<span class="token-type">int</span>[][] matrix) {
+        <span class="token-type">int</span> size = matrix.length;
+
+        <span class="token-comment">// Transpose the square matrix.</span>
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">0</span>; row &lt; size; row++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = row; column &lt; size; column++) {
+                <span class="token-type">int</span> temporary = matrix[row][column];
+                matrix[row][column] = matrix[column][row];
+                matrix[column][row] = temporary;
+            }
+        }
+
+        <span class="token-comment">// Reverse every row.</span>
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">0</span>; row &lt; size; row++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">0</span>; column &lt; size / <span class="token-number">2</span>; column++) {
+                <span class="token-type">int</span> temporary = matrix[row][column];
+                matrix[row][column] = matrix[row][size - column - <span class="token-number">1</span>];
+                matrix[row][size - column - <span class="token-number">1</span>] = temporary;
+            }
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The transpose and row-reversal loops each touch a quadratic number of matrix positions.</p><p><strong>Space:</strong> The source rotates within the supplied matrix, using only one temporary integer for each swap.</p></div>
+            </article>

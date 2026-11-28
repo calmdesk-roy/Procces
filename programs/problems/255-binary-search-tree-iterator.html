@@ -1,0 +1,20 @@
+<article class="problem" id="binary-search-tree-iterator" data-source-order="255" data-topics="trees stack design">
+    <h3>255. Binary Search Tree Iterator (LeetCode 173)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Iterate a BST in ascending order with next() and hasNext().</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>operations = [&quot;BSTIterator&quot;,&quot;next&quot;,&quot;next&quot;,&quot;hasNext&quot;,&quot;next&quot;,&quot;hasNext&quot;]</code></p><p><strong>Output:</strong> <code>[null,3,7,true,9,true]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>tree = [1]</code></p><p><strong>Output:</strong> <code>next() returns 1</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Push the left spine. After removing a node, push the left spine of its right subtree.</p>
+    <pre><code class="language-java">import java.util.*;
+public class BSTIterator {
+    static class TreeNode { int val; TreeNode left,right; TreeNode(int val){this.val=val;} }
+    private final Deque&lt;TreeNode&gt; stack = new ArrayDeque&lt;&gt;();
+    public BSTIterator(TreeNode root) { pushLeft(root); }
+    public int next() { TreeNode node=stack.pop(); pushLeft(node.right); return node.val; }
+    public boolean hasNext() { return !stack.isEmpty(); }
+    private void pushLeft(TreeNode node) { while(node!=null) { stack.push(node); node=node.left; } }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(1) amortized</span><span><strong>Space</strong>O(h)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each node is pushed and popped once across all next calls.</p><p><strong>Space:</strong> The stack stores at most a root-to-leaf path.</p></div>
+</article>

@@ -1,0 +1,54 @@
+<article class="problem" id="implement-trie" data-source-order="79">
+                <h3>79. Implement Trie (Prefix Tree)</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The document has no code; this fixed-alphabet trie gives constant child lookup per character.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>insert("apple"), search("apple"), search("app")</code></p><p><strong>Output:</strong> <code>true, false</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>startsWith("app")</code></p><p><strong>Output:</strong> <code>true</code></p></div></div>
+                <p><strong>Approach:</strong> Each node stores up to 26 lowercase-English child references and a flag for a complete word.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">Trie</span> {
+    <span class="token-keyword">private static class</span> <span class="token-type">TrieNode</span> {
+        <span class="token-type">TrieNode</span>[] children = <span class="token-keyword">new</span> <span class="token-type">TrieNode</span>[<span class="token-number">26</span>];
+        <span class="token-type">boolean</span> isWord;
+    }
+
+    <span class="token-keyword">private final</span> <span class="token-type">TrieNode</span> root = <span class="token-keyword">new</span> <span class="token-type">TrieNode</span>();
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">Trie</span> trie = <span class="token-keyword">new</span> <span class="token-type">Trie</span>();
+        trie.<span class="token-method">insert</span>(<span class="token-string">"apple"</span>);
+        System.out.<span class="token-method">println</span>(trie.<span class="token-method">search</span>(<span class="token-string">"apple"</span>));
+        System.out.<span class="token-method">println</span>(trie.<span class="token-method">startsWith</span>(<span class="token-string">"app"</span>));
+    }
+
+    <span class="token-keyword">public void</span> <span class="token-method">insert</span>(<span class="token-type">String</span> word) {
+        <span class="token-type">TrieNode</span> node = root;
+        <span class="token-keyword">for</span> (<span class="token-type">char</span> letter : word.<span class="token-method">toCharArray</span>()) {
+            <span class="token-type">int</span> i = letter - <span class="token-string">'a'</span>;
+            <span class="token-keyword">if</span> (node.children[i] == <span class="token-keyword">null</span>) {
+                node.children[i] = <span class="token-keyword">new</span> <span class="token-type">TrieNode</span>();
+            }
+            node = node.children[i];
+        }
+        node.isWord = <span class="token-keyword">true</span>;
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">search</span>(<span class="token-type">String</span> word) {
+        <span class="token-type">TrieNode</span> node = <span class="token-method">findNode</span>(word);
+        <span class="token-keyword">return</span> node != <span class="token-keyword">null</span> &amp;&amp; node.isWord;
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">startsWith</span>(<span class="token-type">String</span> prefix) {
+        <span class="token-keyword">return</span> <span class="token-method">findNode</span>(prefix) != <span class="token-keyword">null</span>;
+    }
+
+    <span class="token-keyword">private</span> <span class="token-type">TrieNode</span> <span class="token-method">findNode</span>(<span class="token-type">String</span> text) {
+        <span class="token-type">TrieNode</span> node = root;
+        <span class="token-keyword">for</span> (<span class="token-type">char</span> letter : text.<span class="token-method">toCharArray</span>()) {
+            node = node.children[letter - <span class="token-string">'a'</span>];
+            <span class="token-keyword">if</span> (node == <span class="token-keyword">null</span>) {
+                <span class="token-keyword">return</span> <span class="token-keyword">null</span>;
+            }
+        }
+        <span class="token-keyword">return</span> node;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(L) per operation</span><span><strong>Space</strong>O(total characters stored)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Insert, exact search, and prefix search each visit one trie node per input character.</p><p><strong>Space:</strong> New nodes are created only for character prefixes not already represented in the trie.</p></div>
+            </article>

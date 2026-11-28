@@ -1,0 +1,35 @@
+<article class="problem" id="sort-colors-source" data-source-order="148">
+                <h3>148. Sort Colors</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; Dutch National Flag partitioning finishes in one pass.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,0,2,1,1,0]</code></p><p><strong>Output:</strong> <code>[0,0,1,1,2,2]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[2,0,1]</code></p><p><strong>Output:</strong> <code>[0,1,2]</code></p></div></div>
+                <p><strong>Approach:</strong> Maintain regions for 0s, unclassified values, and 2s. A 1 needs no swap.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">SortColors</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] colors = {<span class="token-number">2</span>, <span class="token-number">0</span>, <span class="token-number">2</span>, <span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">0</span>};
+        <span class="token-method">sortColors</span>(colors);
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">toString</span>(colors));
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">sortColors</span>(<span class="token-type">int</span>[] colors) {
+        <span class="token-type">int</span> low = <span class="token-number">0</span>, current = <span class="token-number">0</span>, high = colors.length - <span class="token-number">1</span>;
+        <span class="token-keyword">while</span> (current &lt;= high) {
+            <span class="token-keyword">if</span> (colors[current] == <span class="token-number">0</span>) {
+                <span class="token-method">swap</span>(colors, low++, current++);
+            } <span class="token-keyword">else if</span> (colors[current] == <span class="token-number">2</span>) {
+                <span class="token-method">swap</span>(colors, current, high--);
+            } <span class="token-keyword">else</span> {
+                current++;
+            }
+        }
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">swap</span>(<span class="token-type">int</span>[] values, <span class="token-type">int</span> first, <span class="token-type">int</span> second) {
+        <span class="token-type">int</span> temporary = values[first];
+        values[first] = values[second];
+        values[second] = temporary;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each value is classified with at most one swap and the pointers only move inward.</p><p><strong>Space:</strong> The algorithm sorts directly in the supplied array using one temporary integer.</p></div>
+            </article>

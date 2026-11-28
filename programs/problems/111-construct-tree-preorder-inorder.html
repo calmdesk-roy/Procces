@@ -1,0 +1,50 @@
+<article class="problem" id="construct-tree-preorder-inorder" data-source-order="111">
+                <h3>111. Construct Binary Tree from Preorder and Inorder Traversal</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; an index map makes construction linear instead of repeatedly searching inorder.</div>
+                <figure class="source-visual"><img src="images/image46.jpg" alt="Preorder and inorder sequences describing a binary tree"><figcaption>Source visual: preorder and inorder traversals describe the same tree from two perspectives.</figcaption></figure>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]</code></p><p><strong>Output:</strong> <code>[3,9,20,null,null,15,7]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>preorder = [-1], inorder = [-1]</code></p><p><strong>Output:</strong> <code>[-1]</code></p></div></div>
+                <p><strong>Approach:</strong> Preorder supplies the next root. Its inorder index splits the remaining values into left and right subtrees.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">HashMap</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Map</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">ConstructTreeFromTraversals</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">TreeNode</span> left, right;
+
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">private final</span> <span class="token-type">Map</span>&lt;<span class="token-type">Integer</span>, <span class="token-type">Integer</span>&gt; inorderIndex = <span class="token-keyword">new</span> <span class="token-type">HashMap</span>&lt;&gt;();
+    <span class="token-keyword">private int</span> preorderPosition;
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] preorder = {<span class="token-number">3</span>, <span class="token-number">9</span>, <span class="token-number">20</span>, <span class="token-number">15</span>, <span class="token-number">7</span>};
+        <span class="token-type">int</span>[] inorder = {<span class="token-number">9</span>, <span class="token-number">3</span>, <span class="token-number">15</span>, <span class="token-number">20</span>, <span class="token-number">7</span>};
+        <span class="token-type">TreeNode</span> root = <span class="token-keyword">new</span> <span class="token-type">ConstructTreeFromTraversals</span>().<span class="token-method">buildTree</span>(preorder, inorder);
+        System.out.<span class="token-method">println</span>(root.value + <span class="token-string">", "</span> + root.right.value);
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">TreeNode</span> <span class="token-method">buildTree</span>(<span class="token-type">int</span>[] preorder, <span class="token-type">int</span>[] inorder) {
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; inorder.length; i++) {
+            inorderIndex.<span class="token-method">put</span>(inorder[i], i);
+        }
+        <span class="token-keyword">return</span> <span class="token-method">build</span>(preorder, <span class="token-number">0</span>, inorder.length - <span class="token-number">1</span>);
+    }
+
+    <span class="token-keyword">private</span> <span class="token-type">TreeNode</span> <span class="token-method">build</span>(<span class="token-type">int</span>[] preorder, <span class="token-type">int</span> left, <span class="token-type">int</span> right) {
+        <span class="token-keyword">if</span> (left &gt; right) {
+            <span class="token-keyword">return</span> <span class="token-keyword">null</span>;
+        }
+        <span class="token-type">int</span> rootValue = preorder[preorderPosition++];
+        <span class="token-type">TreeNode</span> root = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(rootValue);
+        <span class="token-type">int</span> split = inorderIndex.<span class="token-method">get</span>(rootValue);
+        root.left = <span class="token-method">build</span>(preorder, left, split - <span class="token-number">1</span>);
+        root.right = <span class="token-method">build</span>(preorder, split + <span class="token-number">1</span>, right);
+        <span class="token-keyword">return</span> root;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The map is built once and each preorder value creates exactly one node.</p><p><strong>Space:</strong> The inorder index map and worst-case recursion stack can each contain O(n) entries.</p></div>
+            </article>

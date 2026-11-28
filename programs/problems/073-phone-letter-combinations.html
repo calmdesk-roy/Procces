@@ -1,0 +1,46 @@
+<article class="problem" id="phone-letter-combinations" data-source-order="73">
+                <h3>73. Letter Combinations of a Phone Number</h3><div class="problem-summary"><strong>Problem:</strong> Return every letter combination represented by digits 2–9.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"23"</code></p><p><strong>Output:</strong> <code>[ad, ae, af, bd, be, bf, cd, ce, cf]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>""</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
+                <p><strong>Approach:</strong> The source maps digits to their letters and uses recursive backtracking to append, recurse, then remove each candidate letter.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.*;
+<span class="token-keyword">public class</span> <span class="token-type">PhoneLetterCombinations</span> {
+    <span class="token-keyword">private</span> <span class="token-type">Map</span>&lt;<span class="token-type">Character</span>, <span class="token-type">String</span>&gt; digitToLetters = <span class="token-keyword">new</span> <span class="token-type">HashMap</span>&lt;&gt;();
+    <span class="token-keyword">private</span> <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; resultList = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">PhoneLetterCombinations</span>().<span class="token-method">letterCombinations</span>(<span class="token-string">"23"</span>));
+    }
+    <span class="token-keyword">public</span> <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; <span class="token-method">letterCombinations</span>(<span class="token-type">String</span> digits) {
+        <span class="token-keyword">if</span> (digits == <span class="token-keyword">null</span> || digits.length() == <span class="token-number">0</span>) {
+            <span class="token-keyword">return</span> resultList;
+        }
+        <span class="token-method">initializeMapping</span>();
+        <span class="token-method">generateCombinations</span>(digits, <span class="token-number">0</span>, <span class="token-keyword">new</span> <span class="token-type">StringBuilder</span>());
+        <span class="token-keyword">return</span> resultList;
+    }
+    <span class="token-keyword">private void</span> <span class="token-method">initializeMapping</span>() {
+        digitToLetters.<span class="token-method">put</span>(<span class="token-string">'2'</span>, <span class="token-string">"abc"</span>);
+        digitToLetters.<span class="token-method">put</span>(<span class="token-string">'3'</span>, <span class="token-string">"def"</span>);
+        digitToLetters.<span class="token-method">put</span>(<span class="token-string">'4'</span>, <span class="token-string">"ghi"</span>);
+        digitToLetters.<span class="token-method">put</span>(<span class="token-string">'5'</span>, <span class="token-string">"jkl"</span>);
+        digitToLetters.<span class="token-method">put</span>(<span class="token-string">'6'</span>, <span class="token-string">"mno"</span>);
+        digitToLetters.<span class="token-method">put</span>(<span class="token-string">'7'</span>, <span class="token-string">"pqrs"</span>);
+        digitToLetters.<span class="token-method">put</span>(<span class="token-string">'8'</span>, <span class="token-string">"tuv"</span>);
+        digitToLetters.<span class="token-method">put</span>(<span class="token-string">'9'</span>, <span class="token-string">"wxyz"</span>);
+    }
+    <span class="token-keyword">private void</span> <span class="token-method">generateCombinations</span>(<span class="token-type">String</span> digits, <span class="token-type">int</span> i, <span class="token-type">StringBuilder</span> current) {
+        <span class="token-keyword">if</span> (i == digits.length()) {
+            resultList.<span class="token-method">add</span>(current.<span class="token-method">toString</span>());
+            <span class="token-keyword">return</span>;
+        }
+        <span class="token-type">String</span> letters = digitToLetters.<span class="token-method">get</span>(digits.<span class="token-method">charAt</span>(i));
+        <span class="token-keyword">if</span> (letters != <span class="token-keyword">null</span>) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> position = <span class="token-number">0</span>; position &lt; letters.length(); position++) {
+                current.<span class="token-method">append</span>(letters.<span class="token-method">charAt</span>(position));
+                <span class="token-method">generateCombinations</span>(digits, i + <span class="token-number">1</span>, current);
+                current.<span class="token-method">deleteCharAt</span>(current.length() - <span class="token-number">1</span>);
+            }
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(4ⁿ × n)</span><span><strong>Space</strong>O(4ⁿ × n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Up to four letters branch for each of n digits, and each completed string has length n.</p><p><strong>Space:</strong> The result list stores all generated strings; recursion itself uses O(n) depth.</p></div>
+            </article>

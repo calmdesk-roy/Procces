@@ -1,0 +1,15 @@
+<article class="problem" id="same-tree" data-source-order="176" data-topics="trees">
+    <h3>176. Same Tree (LeetCode 100)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given roots of two binary trees, return whether they have identical structure and equal values at every corresponding node.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>p = [1,2,3], q = [1,2,3]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>p = [1,2], q = [1,null,2]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+    <p><strong>Approach:</strong> Compare the current pair of nodes, then recursively compare their left children and right children in the same positions.</p>
+    <pre><code class="language-java">public class SameTree {
+    static class TreeNode { int value; TreeNode left, right; TreeNode(int value) { this.value = value; } }
+    public static boolean isSameTree(TreeNode first, TreeNode second) {
+        if (first == null || second == null) return first == second;
+        return first.value == second.value &amp;&amp; isSameTree(first.left, second.left) &amp;&amp; isSameTree(first.right, second.right);
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Corresponding nodes are compared once.</p><p><strong>Space:</strong> The recursion stack reaches at most the tree height h.</p></div>
+</article>

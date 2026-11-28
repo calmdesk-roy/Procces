@@ -1,0 +1,45 @@
+<article class="problem" id="print-prime-numbers" data-source-order="7">
+                <h3>7. Print Prime Numbers</h3>
+                <div class="problem-summary">
+                    <strong>Problem:</strong> Print the prime numbers from <code>2</code> through <code>99</code>, as in the document. A prime number has exactly two positive factors: <code>1</code> and itself.
+                </div>
+                <div class="examples">
+                    <div class="example">
+                        <strong>Example 1</strong>
+                        <p><strong>Input:</strong> <code>100</code></p>
+                        <p><strong>Output:</strong> <code>[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]</code></p>
+                    </div>
+                    <div class="example">
+                        <strong>Example 2</strong>
+                        <p><strong>Input:</strong> <code>2 through 99</code></p>
+                        <p><strong>Output:</strong> <code>2, 3, 5, 7, ..., 97</code></p>
+                    </div>
+                </div>
+                <p><strong>Approach:</strong> This keeps the original document’s trial-division approach: for every candidate, test divisors only up to its square root. If no divisor divides it evenly, add it to the result.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">PrimeNumbers</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt; <span class="token-variable">primeList</span> = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;();
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">candidate</span> = <span class="token-number">2</span>; <span class="token-variable">candidate</span> &lt; <span class="token-number">100</span>; <span class="token-variable">candidate</span>++) {
+            <span class="token-type">boolean</span> <span class="token-variable">isPrime</span> = <span class="token-keyword">true</span>;
+
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">divisor</span> = <span class="token-number">2</span>; <span class="token-variable">divisor</span> &lt;= <span class="token-type">Math</span>.<span class="token-method">sqrt</span>(<span class="token-variable">candidate</span>); <span class="token-variable">divisor</span>++) {
+                <span class="token-keyword">if</span> (<span class="token-variable">candidate</span> % <span class="token-variable">divisor</span> == <span class="token-number">0</span>) {
+                    <span class="token-variable">isPrime</span> = <span class="token-keyword">false</span>;
+                    <span class="token-keyword">break</span>;
+                }
+            }
+            <span class="token-keyword">if</span> (<span class="token-variable">isPrime</span>) <span class="token-variable">primeList</span>.<span class="token-method">add</span>(<span class="token-variable">candidate</span>);
+        }
+        System.out.<span class="token-method">println</span>(<span class="token-string">"Prime Numbers between 2 and 100: "</span> + <span class="token-variable">primeList</span>);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n√n)</span><span><strong>Space</strong>O(p)</span></div>
+                <div class="complexity-reason">
+                    <p><strong>Time:</strong> The source tests every candidate below 100. For each candidate, it can test divisors through its square root; for the document’s fixed range this is bounded, and in the general form it is O(n√n).</p>
+                    <p><strong>Space:</strong> The list stores every prime printed. For the fixed source range this is bounded; in the general form it holds p primes up to n.</p>
+                </div>
+            </article>

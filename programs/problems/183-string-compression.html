@@ -1,0 +1,25 @@
+<article class="problem" id="string-compression" data-source-order="183" data-topics="strings two-pointers">
+    <h3>183. String Compression (LeetCode 443)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Compress consecutive equal characters in-place. A run of one stays as one letter; a longer run becomes the letter followed by its count digits.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>chars = [&quot;a&quot;,&quot;a&quot;,&quot;b&quot;,&quot;b&quot;,&quot;c&quot;,&quot;c&quot;,&quot;c&quot;]</code></p><p><strong>Output:</strong> <code>return 6; prefix is [&quot;a&quot;,&quot;2&quot;,&quot;b&quot;,&quot;2&quot;,&quot;c&quot;,&quot;3&quot;]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>chars = [&quot;a&quot;]</code></p><p><strong>Output:</strong> <code>return 1; prefix is [&quot;a&quot;]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Read one run at a time and write its compressed form at the front of the same array.</p>
+    <pre><code class="language-java">public class StringCompression {
+    public int compress(char[] chars) {
+        int read = 0, write = 0;
+        while (read &lt; chars.length) {
+            char ch = chars[read];
+            int start = read;
+            while (read &lt; chars.length &amp;&amp; chars[read] == ch) read++;
+            chars[write++] = ch;
+            int count = read - start;
+            if (count &gt; 1) for (char digit : String.valueOf(count).toCharArray()) chars[write++] = digit;
+        }
+        return write;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The read pointer visits every array position once.</p><p><strong>Space:</strong> Compression is written back into the supplied character array.</p></div>
+</article>

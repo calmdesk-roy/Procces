@@ -1,0 +1,42 @@
+<article class="problem" id="kth-smallest-bst" data-source-order="115">
+                <h3>115. Kth Smallest Element in a BST</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the <code>k</code>th smallest value in a binary search tree.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [3,1,4,null,2], k = 1</code></p><p><strong>Output:</strong> <code>1</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [5,3,6,2,4,null,null,1], k = 3</code></p><p><strong>Output:</strong> <code>3</code></p></div></div>
+                <figure class="source-visual"><img src="images/image49.jpg" alt="Binary search tree rooted at three with nodes one, two, and four"><figcaption>Source visual: an in-order traversal of a BST visits values in ascending order.</figcaption></figure>
+                <p><strong>Approach:</strong> The source performs iterative in-order traversal with a stack. Each popped node is the next smallest value, so it stops after decrementing <code>k</code> to zero.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Stack</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">KthSmallestBST</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">TreeNode</span> left;
+        <span class="token-type">TreeNode</span> right;
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">TreeNode</span> root = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">3</span>);
+        root.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">1</span>);
+        root.left.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">2</span>);
+        root.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">4</span>);
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">KthSmallestBST</span>().<span class="token-method">kthSmallest</span>(root, <span class="token-number">1</span>));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">kthSmallest</span>(<span class="token-type">TreeNode</span> root, <span class="token-type">int</span> k) {
+        <span class="token-type">Stack</span>&lt;<span class="token-type">TreeNode</span>&gt; stack = <span class="token-keyword">new</span> <span class="token-type">Stack</span>&lt;&gt;();
+        <span class="token-keyword">while</span> (root != <span class="token-keyword">null</span> || !stack.<span class="token-method">isEmpty</span>()) {
+            <span class="token-keyword">while</span> (root != <span class="token-keyword">null</span>) {
+                stack.<span class="token-method">push</span>(root);
+                root = root.left;
+            }
+            root = stack.<span class="token-method">pop</span>();
+            <span class="token-keyword">if</span> (--k == <span class="token-number">0</span>) <span class="token-keyword">break</span>;
+            root = root.right;
+        }
+        <span class="token-keyword">return</span> root.value;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(h + k)</span><span><strong>Space</strong>O(h)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source descends a left spine and pops nodes in sorted order only until it reaches the kth one; h is tree height.</p><p><strong>Space:</strong> The stack holds at most one root-to-leaf path.</p></div>
+            </article>

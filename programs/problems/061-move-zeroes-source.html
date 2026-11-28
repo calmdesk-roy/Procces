@@ -1,0 +1,37 @@
+<article class="problem" id="move-zeroes-source" data-source-order="61">
+                <h3>61. Move Zeroes</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Move zeroes to the end in place while preserving non-zero order.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[0,1,0,3,12]</code></p><p><strong>Output:</strong> <code>[1,3,12,0,0]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[0]</code></p><p><strong>Output:</strong> <code>[0]</code></p></div></div>
+                <p><strong>Approach:</strong> The source scans with <code>i</code>; <code>j</code> marks the next non-zero position. Each non-zero is swapped into that position.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">MoveZeroesSource</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">0</span>, <span class="token-number">1</span>, <span class="token-number">0</span>, <span class="token-number">3</span>, <span class="token-number">12</span>};
+        <span class="token-keyword">new</span> <span class="token-type">MoveZeroesSource</span>().<span class="token-method">moveZeroes</span>(numbers);
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">toString</span>(numbers));
+    }
+
+    <span class="token-keyword">public void</span> <span class="token-method">moveZeroes</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">int</span> i = <span class="token-number">0</span>;
+        <span class="token-type">int</span> j = <span class="token-number">0</span>;
+        <span class="token-keyword">while</span> (i &lt; numbers.length) {
+            <span class="token-keyword">if</span> (numbers[i] == <span class="token-number">0</span>) {
+                i++;
+            } <span class="token-keyword">else</span> {
+                <span class="token-method">swap</span>(numbers, i, j);
+                i++;
+                j++;
+            }
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">swap</span>(<span class="token-type">int</span>[] numbers, <span class="token-type">int</span> i, <span class="token-type">int</span> j) {
+        <span class="token-comment">// This helper is outside the scan loop, as in the source.</span>
+        <span class="token-type">int</span> temporary = numbers[i];
+        numbers[i] = numbers[j];
+        numbers[j] = temporary;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Pointer <code>i</code> advances through the array once; each swap is constant time.</p><p><strong>Space:</strong> The method changes the given array and stores only indices and one temporary value.</p></div>
+            </article>

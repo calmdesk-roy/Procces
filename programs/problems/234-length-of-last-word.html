@@ -1,0 +1,19 @@
+<article class="problem" id="length-of-last-word" data-source-order="234" data-topics="strings">
+    <h3>234. Length of Last Word (LeetCode 58)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the length of the final word in a string containing words and spaces.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = &quot;Hello World&quot;</code></p><p><strong>Output:</strong> <code>5</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = &quot;   fly me   to   the moon  &quot;</code></p><p><strong>Output:</strong> <code>4</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Skip trailing spaces, then count letters backwards until the next space or the beginning.</p>
+    <pre><code class="language-java">public class LengthOfLastWord {
+    public int lengthOfLastWord(String s) {
+        int i = s.length() - 1, length = 0;
+        while (i &gt;= 0 &amp;&amp; s.charAt(i) == ' ') i--;
+        while (i &gt;= 0 &amp;&amp; s.charAt(i) != ' ') { length++; i--; }
+        return length;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> In the worst case the backwards scan reads all input letters.</p><p><strong>Space:</strong> Only a position and count are stored.</p></div>
+</article>

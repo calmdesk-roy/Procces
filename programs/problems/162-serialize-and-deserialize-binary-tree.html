@@ -1,0 +1,37 @@
+<article class="problem" id="serialize-and-deserialize-binary-tree" data-source-order="162" data-topics="trees">
+    <h3>162. Serialize and Deserialize Binary Tree (LeetCode 297)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Design serialization and deserialization methods that convert a binary tree to text and reconstruct the same tree, including missing children.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,null,null,4,5]</code></p><p><strong>Output after deserialize:</strong> the same tree structure.</p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[]</code></p><p><strong>Output:</strong> <code>null</code></p></div></div>
+    <p><strong>Approach:</strong> Preorder traversal writes each value and a marker for null children. Reading the tokens in the same order rebuilds the root, left subtree, and right subtree recursively.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class SerializeDeserializeBinaryTree {
+    static class TreeNode { int value; TreeNode left, right; TreeNode(int value) { this.value = value; } }
+
+    public static String serialize(TreeNode root) {
+        StringBuilder values = new StringBuilder();
+        write(root, values);
+        return values.toString();
+    }
+
+    private static void write(TreeNode node, StringBuilder values) {
+        if (node == null) { values.append("#,"); return; }
+        values.append(node.value).append(',');
+        write(node.left, values); write(node.right, values);
+    }
+
+    public static TreeNode deserialize(String data) {
+        return read(new ArrayDeque&lt;&gt;(Arrays.asList(data.split(","))));
+    }
+
+    private static TreeNode read(Queue&lt;String&gt; values) {
+        String value = values.remove();
+        if (value.equals("#")) return null;
+        TreeNode node = new TreeNode(Integer.parseInt(value));
+        node.left = read(values); node.right = read(values);
+        return node;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each node and null child marker is written and read once.</p><p><strong>Space:</strong> The serialized tokens and recursive call stack grow with the tree size.</p></div>
+</article>

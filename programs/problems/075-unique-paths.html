@@ -1,0 +1,23 @@
+<article class="problem" id="unique-paths" data-source-order="75">
+                <h3>75. Unique Paths</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The source contains no code; this uses the binomial-coefficient form instead of an O(mn) DP table.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>m = 3, n = 7</code></p><p><strong>Output:</strong> <code>28</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>m = 3, n = 2</code></p><p><strong>Output:</strong> <code>3</code></p></div></div>
+                <p><strong>Approach:</strong> Every path has <code>m - 1</code> down moves and <code>n - 1</code> right moves. Choose the positions of the smaller move group.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">UniquePaths</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        System.out.<span class="token-method">println</span>(<span class="token-method">uniquePaths</span>(<span class="token-number">3</span>, <span class="token-number">7</span>));
+    }
+
+    <span class="token-keyword">public static int</span> <span class="token-method">uniquePaths</span>(<span class="token-type">int</span> rows, <span class="token-type">int</span> columns) {
+        <span class="token-type">int</span> moves = rows + columns - <span class="token-number">2</span>;
+        <span class="token-type">int</span> chosenMoves = <span class="token-type">Math</span>.<span class="token-method">min</span>(rows - <span class="token-number">1</span>, columns - <span class="token-number">1</span>);
+        <span class="token-type">long</span> paths = <span class="token-number">1</span>;
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> step = <span class="token-number">1</span>; step &lt;= chosenMoves; step++) {
+            paths = paths * (moves - chosenMoves + step) / step;
+        }
+        <span class="token-keyword">return</span> (<span class="token-type">int</span>) paths;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(min(m,n))</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The loop computes only the smaller side of the binomial coefficient.</p><p><strong>Space:</strong> It uses a constant number of numeric variables and does not allocate a DP grid.</p></div>
+            </article>

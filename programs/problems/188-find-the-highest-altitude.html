@@ -1,0 +1,21 @@
+<article class="problem" id="find-the-highest-altitude" data-source-order="188" data-topics="arrays prefix-sum">
+    <h3>188. Find the Highest Altitude (LeetCode 1732)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> A biker starts at altitude zero. Given the net altitude gain between consecutive points, return the highest altitude reached.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>gain = [-5,1,5,0,-7]</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>gain = [-4,-3,-2,-1,4,3,2]</code></p><p><strong>Output:</strong> <code>0</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Accumulate the running altitude and record its largest value, including the starting altitude.</p>
+    <pre><code class="language-java">public class FindHighestAltitude {
+    public int largestAltitude(int[] gain) {
+        int altitude = 0, highest = 0;
+        for (int change : gain) {
+            altitude += change;
+            highest = Math.max(highest, altitude);
+        }
+        return highest;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every gain value contributes once to the running total.</p><p><strong>Space:</strong> Only the current and highest altitudes are stored.</p></div>
+</article>

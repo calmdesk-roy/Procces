@@ -1,0 +1,56 @@
+<article class="problem" id="remove-nth-node-end" data-source-order="140">
+                <h3>140. Remove Nth Node From End of List</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; two pointers remove the requested node in one pass.</div>
+                <figure class="source-visual"><img src="images/image3.jpg" alt="Linked list with the second node from the end removed"><figcaption>Source visual: removing the second node from the end removes value 4.</figcaption></figure>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,4,5], n = 2</code></p><p><strong>Output:</strong> <code>[1,2,3,5]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1], n = 1</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
+                <p><strong>Approach:</strong> Advance the first pointer n nodes ahead, then move both pointers until the first reaches the end. The second then precedes the node to remove.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">RemoveNthNodeFromEnd</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">ListNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">ListNode</span> next;
+
+        <span class="token-type">ListNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">ListNode</span> head = <span class="token-method">fromValues</span>(<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">4</span>, <span class="token-number">5</span>);
+        <span class="token-method">printList</span>(<span class="token-method">removeNthFromEnd</span>(head, <span class="token-number">2</span>));
+    }
+
+    <span class="token-keyword">public static</span> <span class="token-type">ListNode</span> <span class="token-method">removeNthFromEnd</span>(<span class="token-type">ListNode</span> head, <span class="token-type">int</span> n) {
+        <span class="token-type">ListNode</span> dummy = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(<span class="token-number">0</span>);
+        dummy.next = head;
+        <span class="token-type">ListNode</span> first = dummy, second = dummy;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> count = <span class="token-number">0</span>; count &lt;= n; count++) {
+            first = first.next;
+        }
+        <span class="token-keyword">while</span> (first != <span class="token-keyword">null</span>) {
+            first = first.next;
+            second = second.next;
+        }
+        second.next = second.next.next;
+        <span class="token-keyword">return</span> dummy.next;
+    }
+
+    <span class="token-keyword">private static</span> <span class="token-type">ListNode</span> <span class="token-method">fromValues</span>(<span class="token-type">int</span>... values) {
+        <span class="token-type">ListNode</span> dummy = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(<span class="token-number">0</span>);
+        <span class="token-type">ListNode</span> tail = dummy;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> value : values) {
+            tail.next = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(value);
+            tail = tail.next;
+        }
+        <span class="token-keyword">return</span> dummy.next;
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">printList</span>(<span class="token-type">ListNode</span> node) {
+        <span class="token-keyword">while</span> (node != <span class="token-keyword">null</span>) {
+            System.out.<span class="token-method">print</span>(node.value + <span class="token-string">" "</span>);
+            node = node.next;
+        }
+        System.out.<span class="token-method">println</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The two pointers collectively traverse the list a constant number of times.</p><p><strong>Space:</strong> Only a dummy node and two list references are used.</p></div>
+            </article>

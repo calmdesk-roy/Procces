@@ -1,0 +1,36 @@
+<article class="problem" id="reverse-words-capitalize" data-source-order="41">
+                <h3>41. Reverse Each Word and Capitalize</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Reverse every word, capitalize its first character, and print the transformed words.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"how are you?"</code></p><p><strong>Output:</strong> <code>"Woh Era ?uoy"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"java code"</code></p><p><strong>Output:</strong> <code>"Avaj Edoc"</code></p></div></div>
+                <p><strong>Approach:</strong> The source splits on spaces, reverses each word in a character array, then uppercases the first reversed character.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">ReverseWithACondition</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-comment">// Source example input.</span>
+        <span class="token-type">String</span> text = <span class="token-string">"how are you?"</span>;
+        <span class="token-method">reverseCap</span>(text);
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">reverseCap</span>(<span class="token-type">String</span> text) {
+        <span class="token-type">String</span>[] words = text.<span class="token-method">split</span>(<span class="token-string">" "</span>);
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; words.length; i++) {
+            <span class="token-type">String</span> reversedWord = <span class="token-method">reverseStr</span>(words[i]);
+            <span class="token-type">char</span> capitalizedFirst = <span class="token-type">Character</span>.<span class="token-method">toUpperCase</span>(reversedWord.<span class="token-method">charAt</span>(<span class="token-number">0</span>));
+            <span class="token-type">String</span> restOfWord = reversedWord.<span class="token-method">substring</span>(<span class="token-number">1</span>).<span class="token-method">toLowerCase</span>();
+            System.out.<span class="token-method">print</span>(capitalizedFirst + restOfWord + <span class="token-string">" "</span>);
+        }
+    }
+
+    <span class="token-keyword">public static</span> <span class="token-type">String</span> <span class="token-method">reverseStr</span>(<span class="token-type">String</span> inputString) {
+        <span class="token-type">int</span> length = inputString.<span class="token-method">length</span>();
+        <span class="token-type">int</span> half = length / <span class="token-number">2</span>;
+        <span class="token-type">char</span>[] inputArray = inputString.<span class="token-method">toCharArray</span>();
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; half; i++) {
+            <span class="token-type">char</span> temporary = inputArray[i];
+            inputArray[i] = inputArray[length - i - <span class="token-number">1</span>];
+            inputArray[length - i - <span class="token-number">1</span>] = temporary;
+        }
+        <span class="token-keyword">return new</span> <span class="token-type">String</span>(inputArray);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Every input character is split, reversed, and printed once.</p><p><strong>Space:</strong> Splitting and each word’s character array use space proportional to the text.</p></div>
+            </article>

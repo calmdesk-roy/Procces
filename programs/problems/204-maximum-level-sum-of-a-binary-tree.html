@@ -1,0 +1,27 @@
+<article class="problem" id="maximum-level-sum-of-a-binary-tree" data-source-order="204" data-topics="trees bfs queue">
+    <h3>204. Maximum Level Sum of a Binary Tree (LeetCode 1161)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the smallest level number whose node values have the largest sum. The root is at level one.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [1,7,0,7,-8,null,null]</code></p><p><strong>Output:</strong> <code>2</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [989,null,10250,98693,-89388,null,null,null,-32127]</code></p><p><strong>Output:</strong> <code>2</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Breadth-first traversal naturally groups nodes by level, allowing each level’s sum to be compared immediately.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class MaximumLevelSumOfBinaryTree {
+    static class TreeNode { int val; TreeNode left, right; TreeNode(int val) { this.val = val; } }
+    public int maxLevelSum(TreeNode root) {
+        Queue&lt;TreeNode&gt; queue = new ArrayDeque&lt;&gt;(); queue.offer(root);
+        int level = 1, answer = 1, best = Integer.MIN_VALUE;
+        while (!queue.isEmpty()) {
+            int size = queue.size(), sum = 0;
+            for (int i = 0; i &lt; size; i++) { TreeNode node = queue.poll(); sum += node.val; if (node.left != null) queue.offer(node.left); if (node.right != null) queue.offer(node.right); }
+            if (sum &gt; best) { best = sum; answer = level; }
+            level++;
+        }
+        return answer;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(w)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each node is enqueued and dequeued once.</p><p><strong>Space:</strong> The queue can hold the widest level, of width w.</p></div>
+</article>

@@ -1,0 +1,15 @@
+<article class="problem" id="minimum-genetic-mutation" data-source-order="263" data-topics="graphs bfs hash-table">
+    <h3>263. Minimum Genetic Mutation (LeetCode 433)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the fewest one-letter gene mutations from startGene to endGene using only genes in bank, or -1 if impossible.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>startGene = &quot;AACCGGTT&quot;, endGene = &quot;AACCGGTA&quot;, bank = [&quot;AACCGGTA&quot;]</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>startGene = &quot;AACCGGTT&quot;, endGene = &quot;AAACGGTA&quot;, bank = [&quot;AACCGGTA&quot;,&quot;AACCGCTA&quot;,&quot;AAACGGTA&quot;]</code></p><p><strong>Output:</strong> <code>2</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> BFS changes one of eight positions to one of four genes; the first end-gene visit is minimal.</p>
+    <pre><code class="language-java">import java.util.*;
+public class MinimumGeneticMutation {
+    public int minMutation(String start,String end,String[] bank){Set&lt;String&gt; allowed=new HashSet&lt;&gt;(Arrays.asList(bank));if(!allowed.contains(end))return -1;Queue&lt;String&gt; queue=new ArrayDeque&lt;&gt;();queue.offer(start);Set&lt;String&gt; seen=new HashSet&lt;&gt;();seen.add(start);char[] choices={'A','C','G','T'};for(int steps=0;!queue.isEmpty();steps++)for(int size=queue.size();size&gt;0;size--){String gene=queue.poll();if(gene.equals(end))return steps;char[] letters=gene.toCharArray();for(int i=0;i&lt;8;i++){char old=letters[i];for(char ch:choices){letters[i]=ch;String next=new String(letters);if(allowed.contains(next)&amp;&amp;seen.add(next))queue.offer(next);}letters[i]=old;}}return -1;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(B · 32)</span><span><strong>Space</strong>O(B)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Every bank gene is enqueued at most once, trying 8 × 4 possible mutations.</p><p><strong>Space:</strong> The allowed and visited sets plus queue hold bank genes.</p></div>
+</article>

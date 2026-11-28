@@ -1,0 +1,20 @@
+<article class="problem" id="word-pattern" data-source-order="241" data-topics="strings hash-table">
+    <h3>241. Word Pattern (LeetCode 290)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Determine whether pattern letters and space-separated words follow a one-to-one correspondence.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>pattern = &quot;abba&quot;, s = &quot;dog cat cat dog&quot;</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>pattern = &quot;abba&quot;, s = &quot;dog cat cat fish&quot;</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Keep mappings in both directions so neither a letter nor a word can acquire two partners.</p>
+    <pre><code class="language-java">import java.util.*;
+public class WordPattern {
+    public boolean wordPattern(String pattern, String s) {
+        String[] words = s.split(&quot; &quot;); if (words.length != pattern.length()) return false;
+        Map&lt;Character,String&gt; forward = new HashMap&lt;&gt;(); Map&lt;String,Character&gt; back = new HashMap&lt;&gt;();
+        for (int i = 0; i &lt; words.length; i++) { char ch = pattern.charAt(i); if (forward.containsKey(ch) &amp;&amp; !forward.get(ch).equals(words[i])) return false; if (back.containsKey(words[i]) &amp;&amp; back.get(words[i]) != ch) return false; forward.put(ch,words[i]); back.put(words[i],ch); }
+        return true;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each letter and word pair is checked once.</p><p><strong>Space:</strong> The maps store the distinct pattern and word values.</p></div>
+</article>

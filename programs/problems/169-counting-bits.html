@@ -1,0 +1,15 @@
+<article class="problem" id="counting-bits" data-source-order="169" data-topics="arrays dynamic-programming">
+    <h3>169. Counting Bits (LeetCode 338)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given n, return an array where result[i] is the number of set bits in i for every integer from 0 through n.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>2</code></p><p><strong>Output:</strong> <code>[0,1,1]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>5</code></p><p><strong>Output:</strong> <code>[0,1,1,2,1,2]</code></p></div></div>
+    <p><strong>Approach:</strong> Removing the lowest set bit from i produces i &amp; (i - 1), whose bit count was already computed.</p>
+    <pre><code class="language-java">public class CountingBits {
+    public static int[] countBits(int n) {
+        int[] result = new int[n + 1];
+        for (int i = 1; i &lt;= n; i++) result[i] = result[i &amp; (i - 1)] + 1;
+        return result;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each result position is calculated once from a previous position.</p><p><strong>Space:</strong> The returned array contains n + 1 values.</p></div>
+</article>

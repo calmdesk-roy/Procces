@@ -1,0 +1,14 @@
+<article class="problem" id="maximum-sum-circular-subarray" data-source-order="269" data-topics="arrays dynamic-programming">
+    <h3>269. Maximum Sum Circular Subarray (LeetCode 918)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the largest sum of a non-empty circular subarray.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [1,-2,3,-2]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums = [5,-3,5]</code></p><p><strong>Output:</strong> <code>10</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> The best circular sum is either ordinary Kadane maximum or total sum minus the minimum subarray; all-negative arrays use the ordinary maximum.</p>
+    <pre><code class="language-java">public class MaximumSumCircularSubarray {
+    public int maxSubarraySumCircular(int[] nums){int total=0,max=nums[0],min=nums[0],bestMax=0,bestMin=0;for(int value:nums){bestMax=Math.max(value,bestMax+value);max=Math.max(max,bestMax);bestMin=Math.min(value,bestMin+value);min=Math.min(min,bestMin);total+=value;}return max&lt;0?max:Math.max(max,total-min);}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> One pass updates maximum and minimum Kadane states.</p><p><strong>Space:</strong> Only running totals and extrema are retained.</p></div>
+</article>

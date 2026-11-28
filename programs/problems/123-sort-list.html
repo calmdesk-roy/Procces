@@ -1,0 +1,73 @@
+<article class="problem" id="sort-list" data-source-order="123">
+                <h3>123. Sort List</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; merge sort is optimal for a singly linked list because it needs no random access.</div>
+                <figure class="source-visual"><img src="images/image35.jpg" alt="Linked list four to two to one to three sorted into one to two to three to four"><figcaption>Source visual: a linked list is sorted into ascending order.</figcaption></figure>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[4,2,1,3]</code></p><p><strong>Output:</strong> <code>[1,2,3,4]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[-1,5,3,4,0]</code></p><p><strong>Output:</strong> <code>[-1,0,3,4,5]</code></p></div></div>
+                <p><strong>Approach:</strong> Split the list with slow and fast pointers, recursively sort both halves, then merge their existing nodes.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">SortList</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">ListNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">ListNode</span> next;
+
+        <span class="token-type">ListNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">ListNode</span> head = <span class="token-method">fromValues</span>(<span class="token-number">4</span>, <span class="token-number">2</span>, <span class="token-number">1</span>, <span class="token-number">3</span>);
+        <span class="token-method">printList</span>(<span class="token-method">sortList</span>(head));
+    }
+
+    <span class="token-keyword">public static</span> <span class="token-type">ListNode</span> <span class="token-method">sortList</span>(<span class="token-type">ListNode</span> head) {
+        <span class="token-keyword">if</span> (head == <span class="token-keyword">null</span> || head.next == <span class="token-keyword">null</span>) {
+            <span class="token-keyword">return</span> head;
+        }
+        <span class="token-type">ListNode</span> slow = head;
+        <span class="token-type">ListNode</span> fast = head.next;
+        <span class="token-keyword">while</span> (fast != <span class="token-keyword">null</span> &amp;&amp; fast.next != <span class="token-keyword">null</span>) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        <span class="token-type">ListNode</span> rightHalf = slow.next;
+        slow.next = <span class="token-keyword">null</span>;
+        <span class="token-keyword">return</span> <span class="token-method">merge</span>(<span class="token-method">sortList</span>(head), <span class="token-method">sortList</span>(rightHalf));
+    }
+
+    <span class="token-keyword">private static</span> <span class="token-type">ListNode</span> <span class="token-method">merge</span>(<span class="token-type">ListNode</span> first, <span class="token-type">ListNode</span> second) {
+        <span class="token-type">ListNode</span> dummy = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(<span class="token-number">0</span>);
+        <span class="token-type">ListNode</span> tail = dummy;
+        <span class="token-keyword">while</span> (first != <span class="token-keyword">null</span> &amp;&amp; second != <span class="token-keyword">null</span>) {
+            <span class="token-keyword">if</span> (first.value &lt;= second.value) {
+                tail.next = first;
+                first = first.next;
+            } <span class="token-keyword">else</span> {
+                tail.next = second;
+                second = second.next;
+            }
+            tail = tail.next;
+        }
+        tail.next = first != <span class="token-keyword">null</span> ? first : second;
+        <span class="token-keyword">return</span> dummy.next;
+    }
+
+    <span class="token-keyword">private static</span> <span class="token-type">ListNode</span> <span class="token-method">fromValues</span>(<span class="token-type">int</span>... values) {
+        <span class="token-type">ListNode</span> dummy = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(<span class="token-number">0</span>);
+        <span class="token-type">ListNode</span> tail = dummy;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> value : values) {
+            tail.next = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(value);
+            tail = tail.next;
+        }
+        <span class="token-keyword">return</span> dummy.next;
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">printList</span>(<span class="token-type">ListNode</span> node) {
+        <span class="token-keyword">while</span> (node != <span class="token-keyword">null</span>) {
+            System.out.<span class="token-method">print</span>(node.value + <span class="token-string">" "</span>);
+            node = node.next;
+        }
+        System.out.<span class="token-method">println</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n log n)</span><span><strong>Space</strong>O(log n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Every merge-sort level visits all n nodes, and there are log n levels.</p><p><strong>Space:</strong> Nodes are reused; only the divide-and-conquer call stack requires O(log n) space.</p></div>
+            </article>

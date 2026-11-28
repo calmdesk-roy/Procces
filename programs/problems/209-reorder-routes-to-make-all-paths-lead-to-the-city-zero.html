@@ -1,0 +1,26 @@
+<article class="problem" id="reorder-routes-to-make-all-paths-lead-to-the-city-zero" data-source-order="209" data-topics="graphs dfs">
+    <h3>209. Reorder Routes to Make All Paths Lead to the City Zero (LeetCode 1466)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Roads form a tree and are directed. Return the minimum number of roads to reverse so every city can reach city zero.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 6, connections = [[0,1],[1,3],[2,3],[4,0],[4,5]]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 5, connections = [[1,0],[1,2],[3,2],[3,4]]</code></p><p><strong>Output:</strong> <code>2</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Build an undirected traversal graph while marking original outgoing roads with cost one. DFS from zero and add the cost of each first visit.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class ReorderRoutesToCityZero {
+    public int minReorder(int n, int[][] connections) {
+        List&lt;int[]&gt;[] graph = new ArrayList[n];
+        for (int i = 0; i &lt; n; i++) graph[i] = new ArrayList&lt;&gt;();
+        for (int[] road : connections) { graph[road[0]].add(new int[]{road[1], 1}); graph[road[1]].add(new int[]{road[0], 0}); }
+        return dfs(0, -1, graph);
+    }
+    private int dfs(int city, int parent, List&lt;int[]&gt;[] graph) {
+        int changes = 0;
+        for (int[] edge : graph[city]) if (edge[0] != parent) changes += edge[1] + dfs(edge[0], city, graph);
+        return changes;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The tree has n - 1 roads, all traversed once.</p><p><strong>Space:</strong> The adjacency list and recursion stack are linear in the city count.</p></div>
+</article>

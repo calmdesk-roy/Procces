@@ -1,0 +1,41 @@
+<article class="problem" id="three-sum" data-source-order="13">
+                <h3>13. 3Sum</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return all unique triplets in an integer array whose values sum to <code>0</code>.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[-1, 0, 1, 2, -1, -4]</code></p><p><strong>Output:</strong> <code>[[-1, -1, 2], [-1, 0, 1]]</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[0, 1, 1]</code></p><p><strong>Output:</strong> <code>[]</code></p></div>
+                </div>
+                <p><strong>Approach:</strong> This keeps the source method: sort the array, fix one position, then use two pointers for the remaining range. A set prevents duplicate triplets in the result.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Set</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">ThreeSum</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">int</span>[] <span class="token-variable">numbers</span> = {-<span class="token-number">1</span>, <span class="token-number">0</span>, <span class="token-number">1</span>, <span class="token-number">2</span>, -<span class="token-number">1</span>, -<span class="token-number">4</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-method">threeSum</span>(<span class="token-variable">numbers</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; <span class="token-method">threeSum</span>(<span class="token-type">int</span>[] <span class="token-variable">numbers</span>) {
+        <span class="token-type">Set</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt;&gt; <span class="token-variable">triplets</span> = <span class="token-keyword">new</span> <span class="token-type">HashSet</span>&lt;&gt;();
+        <span class="token-keyword">if</span> (<span class="token-variable">numbers</span>.length == <span class="token-number">0</span>) <span class="token-keyword">return</span> <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;(<span class="token-variable">triplets</span>);
+
+        <span class="token-type">Arrays</span>.<span class="token-method">sort</span>(<span class="token-variable">numbers</span>);
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">first</span> = <span class="token-number">0</span>; <span class="token-variable">first</span> &lt; <span class="token-variable">numbers</span>.length - <span class="token-number">2</span>; <span class="token-variable">first</span>++) {
+            <span class="token-type">int</span> <span class="token-variable">left</span> = <span class="token-variable">first</span> + <span class="token-number">1</span>;
+            <span class="token-type">int</span> <span class="token-variable">right</span> = <span class="token-variable">numbers</span>.length - <span class="token-number">1</span>;
+            <span class="token-keyword">while</span> (<span class="token-variable">left</span> &lt; <span class="token-variable">right</span>) {
+                <span class="token-type">int</span> <span class="token-variable">sum</span> = <span class="token-variable">numbers</span>[<span class="token-variable">first</span>] + <span class="token-variable">numbers</span>[<span class="token-variable">left</span>] + <span class="token-variable">numbers</span>[<span class="token-variable">right</span>];
+                <span class="token-keyword">if</span> (<span class="token-variable">sum</span> == <span class="token-number">0</span>) <span class="token-variable">triplets</span>.<span class="token-method">add</span>(<span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-variable">numbers</span>[<span class="token-variable">first</span>], <span class="token-variable">numbers</span>[<span class="token-variable">left</span>++], <span class="token-variable">numbers</span>[<span class="token-variable">right</span>--]));
+                <span class="token-keyword">else</span> <span class="token-keyword">if</span> (<span class="token-variable">sum</span> &gt; <span class="token-number">0</span>) <span class="token-variable">right</span>--;
+                <span class="token-keyword">else</span> <span class="token-variable">left</span>++;
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;(<span class="token-variable">triplets</span>);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(m)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Sorting costs O(n log n); the outer loop and two-pointer scan together cost O(n²), which dominates.</p><p><strong>Space:</strong> The set stores m unique output triplets. Apart from the result set and the sorting implementation, the pointer variables use constant space.</p></div>
+            </article>

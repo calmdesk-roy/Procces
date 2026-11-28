@@ -1,0 +1,29 @@
+<article class="problem" id="destination-city" data-source-order="49"><h3>49. Destination City</h3><div class="problem-summary"><strong>Problem:</strong> Find the city with no outgoing path.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[["London","New York"],["New York","Lima"],["Lima","Sao Paulo"]]</code></p><p><strong>Output:</strong> <code>"Sao Paulo"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[["A","Z"]]</code></p><p><strong>Output:</strong> <code>"Z"</code></p></div></div><p><strong>Approach:</strong> The source records every departure city, then returns the first arrival city absent from that set.</p><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Set</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">DestinationCity</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt;&gt; paths = <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(
+            <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-string">"London"</span>, <span class="token-string">"New York"</span>),
+            <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-string">"New York"</span>, <span class="token-string">"Lima"</span>),
+            <span class="token-type">Arrays</span>.<span class="token-method">asList</span>(<span class="token-string">"Lima"</span>, <span class="token-string">"Sao Paulo"</span>)
+        );
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">DestinationCity</span>().<span class="token-method">destCity</span>(paths));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">String</span> <span class="token-method">destCity</span>(<span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt;&gt; paths) {
+        <span class="token-type">Set</span>&lt;<span class="token-type">String</span>&gt; cities = <span class="token-keyword">new</span> <span class="token-type">HashSet</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; path : paths) {
+            cities.<span class="token-method">add</span>(path.<span class="token-method">get</span>(<span class="token-number">0</span>));
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; path : paths) {
+            <span class="token-type">String</span> destination = path.<span class="token-method">get</span>(<span class="token-number">1</span>);
+            <span class="token-keyword">if</span> (!cities.<span class="token-method">contains</span>(destination)) {
+                <span class="token-keyword">return</span> destination;
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-string">""</span>;
+    }
+}</code></pre><div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The two passes each visit every path once.</p><p><strong>Space:</strong> The departure set may hold every city.</p></div></article>

@@ -1,0 +1,21 @@
+<article class="problem" id="contains-duplicate-two" data-source-order="144"><h3>144. Contains Duplicate II</h3><div class="problem-summary"><strong>Problem:</strong> Determine whether an equal pair appears within at most <code>k</code> indices.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,1], k = 3</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,0,1,1], k = 1</code></p><p><strong>Output:</strong> <code>true</code></p></div></div><p><strong>Approach:</strong> The source keeps a set containing only the most recent k values, removing the value that falls outside that window before testing the current value.</p><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Set</span>;
+<span class="token-keyword">public class</span> <span class="token-type">ContainsDuplicateTwo</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">1</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">ContainsDuplicateTwo</span>().<span class="token-method">containsNearbyDuplicate</span>(numbers, <span class="token-number">3</span>));
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">containsNearbyDuplicate</span>(<span class="token-type">int</span>[] numbers, <span class="token-type">int</span> k) {
+        <span class="token-type">Set</span>&lt;<span class="token-type">Integer</span>&gt; window = <span class="token-keyword">new</span> <span class="token-type">HashSet</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; numbers.length; i++) {
+            <span class="token-keyword">if</span> (i &gt; k) {
+                window.<span class="token-method">remove</span>(numbers[i - k - <span class="token-number">1</span>]);
+            }
+            <span class="token-keyword">if</span> (!window.<span class="token-method">add</span>(numbers[i])) {
+                <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+    }
+}</code></pre><div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(k)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each index performs constant-time expected set operations.</p><p><strong>Space:</strong> The sliding set has at most k recent values.</p></div></article>

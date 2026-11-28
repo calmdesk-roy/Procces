@@ -1,0 +1,43 @@
+<article class="problem" id="rest-assured-deserialization" data-source-order="28">
+                <h3>28. Deserialization in Rest Assured</h3>
+                <div class="problem-summary"><strong>Concept:</strong> Convert a JSON or XML API response into a matching Java object. Serialization is the reverse: Java object to JSON/XML.</div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> an <code>application/json</code> response from <code>"/api/endpoint"</code>.</p><p><strong>Output:</strong> a <code>MyResponseObject</code> instance.</p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Request setup:</strong> send a JSON request object with content type <code>application/json</code>.</p><p><strong>Validation:</strong> the source screenshot checks status <code>200</code>.</p></div>
+                </div>
+                <p><strong>Source workflow:</strong> Add a supported mapper such as Jackson, GSON, or JAXB; set the JSON content type; then map the received response into a Java class whose fields match the payload. These examples require Rest Assured and a real endpoint in the project classpath.</p>
+                <pre><code class="language-java"><span class="token-keyword">import static</span> io.restassured.<span class="token-type">RestAssured</span>.<span class="token-method">given</span>;
+<span class="token-keyword">import</span> io.restassured.response.<span class="token-type">Response</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">RestAssuredDeserialization</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">Response</span> <span class="token-variable">response</span> = <span class="token-method">given</span>()
+                .<span class="token-method">contentType</span>(<span class="token-string">"application/json"</span>)
+                .<span class="token-method">when</span>()
+                .<span class="token-method">get</span>(<span class="token-string">"/api/endpoint"</span>);
+
+        <span class="token-type">MyResponseObject</span> <span class="token-variable">responseObject</span> = <span class="token-variable">response</span>.<span class="token-method">as</span>(<span class="token-type">MyResponseObject</span>.<span class="token-keyword">class</span>);
+        System.out.<span class="token-method">println</span>(<span class="token-variable">responseObject</span>);
+    }
+
+    <span class="token-keyword">static</span> <span class="token-keyword">class</span> <span class="token-type">MyResponseObject</span> { }
+}</code></pre>
+                <pre><code class="language-java"><span class="token-keyword">import static</span> io.restassured.<span class="token-type">RestAssured</span>.<span class="token-method">given</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">RestAssuredPost</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">RequestObject</span> <span class="token-variable">requestObject</span> = <span class="token-keyword">new</span> <span class="token-type">RequestObject</span>();
+        <span class="token-method">given</span>()
+                .<span class="token-method">contentType</span>(<span class="token-string">"application/json"</span>)
+                .<span class="token-method">body</span>(<span class="token-variable">requestObject</span>)
+                .<span class="token-method">when</span>()
+                .<span class="token-method">post</span>(<span class="token-string">"/api/endpoint"</span>)
+                .<span class="token-method">then</span>()
+                .<span class="token-method">statusCode</span>(<span class="token-number">200</span>);
+    }
+
+    <span class="token-keyword">static</span> <span class="token-keyword">class</span> <span class="token-type">RequestObject</span> { }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(p)</span><span><strong>Space</strong>O(p)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Mapping a response requires the JSON/XML parser to read p payload fields/bytes.</p><p><strong>Space:</strong> The resulting Java object graph represents the parsed payload, so its size grows with p. Network time is separate from this local mapping cost.</p></div>
+            </article>

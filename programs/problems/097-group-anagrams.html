@@ -1,0 +1,35 @@
+<article class="problem" id="group-anagrams" data-source-order="97">
+                <h3>97. Group Anagrams</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Group strings which contain the same characters in a different order.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>["eat","tea","tan","ate","nat","bat"]</code></p><p><strong>Output:</strong> <code>[["eat","tea","ate"],["tan","nat"],["bat"]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[""]</code></p><p><strong>Output:</strong> <code>[[""]]</code></p></div></div>
+                <p><strong>Approach:</strong> The source sorts the characters of every word to form a common key. Words with the same sorted key are placed in the same map value list.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">HashMap</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Map</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">GroupAnagrams</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">String</span>[] words = {<span class="token-string">"eat"</span>, <span class="token-string">"tea"</span>, <span class="token-string">"tan"</span>, <span class="token-string">"ate"</span>, <span class="token-string">"nat"</span>, <span class="token-string">"bat"</span>};
+        <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt;&gt; groups = <span class="token-keyword">new</span> <span class="token-type">GroupAnagrams</span>().<span class="token-method">groupAnagrams</span>(words);
+        <span class="token-keyword">for</span> (<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; group : groups) {
+            System.out.<span class="token-method">println</span>(group);
+        }
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">List</span>&lt;<span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt;&gt; <span class="token-method">groupAnagrams</span>(<span class="token-type">String</span>[] words) {
+        <span class="token-type">Map</span>&lt;<span class="token-type">String</span>, <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt;&gt; groupsByKey = <span class="token-keyword">new</span> <span class="token-type">HashMap</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">String</span> word : words) {
+            <span class="token-type">char</span>[] characters = word.<span class="token-method">toCharArray</span>();
+            <span class="token-type">Arrays</span>.<span class="token-method">sort</span>(characters);
+            <span class="token-type">String</span> sortedWord = <span class="token-keyword">new</span> <span class="token-type">String</span>(characters);
+            <span class="token-type">List</span>&lt;<span class="token-type">String</span>&gt; anagrams = groupsByKey.<span class="token-method">getOrDefault</span>(sortedWord, <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;());
+            anagrams.<span class="token-method">add</span>(word);
+            groupsByKey.<span class="token-method">put</span>(sortedWord, anagrams);
+        }
+        <span class="token-keyword">return</span> <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;(groupsByKey.<span class="token-method">values</span>());
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n × k log k)</span><span><strong>Space</strong>O(nk)</span></div><div class="complexity-reason"><p><strong>Time:</strong> For each of n words, the source sorts up to k characters to build its map key.</p><p><strong>Space:</strong> The map stores every input word in its groups and keeps a sorted key for each distinct anagram group.</p></div>
+            </article>

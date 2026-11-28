@@ -1,0 +1,15 @@
+<article class="problem" id="word-ladder" data-source-order="264" data-topics="graphs bfs hash-table">
+    <h3>264. Word Ladder (LeetCode 127)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return the number of words in the shortest sequence from beginWord to endWord changing one letter at a time, with every intermediate word in wordList.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>beginWord = &quot;hit&quot;, endWord = &quot;cog&quot;, wordList = [&quot;hot&quot;,&quot;dot&quot;,&quot;dog&quot;,&quot;lot&quot;,&quot;log&quot;,&quot;cog&quot;]</code></p><p><strong>Output:</strong> <code>5</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>beginWord = &quot;hit&quot;, endWord = &quot;cog&quot;, wordList = [&quot;hot&quot;,&quot;dot&quot;,&quot;dog&quot;,&quot;lot&quot;,&quot;log&quot;]</code></p><p><strong>Output:</strong> <code>0</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> BFS explores word transformations by increasing sequence length, so the first end word is optimal.</p>
+    <pre><code class="language-java">import java.util.*;
+public class WordLadder {
+    public int ladderLength(String begin,String end,List&lt;String&gt; words){Set&lt;String&gt; dict=new HashSet&lt;&gt;(words);if(!dict.contains(end))return 0;Queue&lt;String&gt; queue=new ArrayDeque&lt;&gt;();queue.offer(begin);for(int steps=1;!queue.isEmpty();steps++)for(int size=queue.size();size&gt;0;size--){char[] letters=queue.poll().toCharArray();for(int i=0;i&lt;letters.length;i++){char old=letters[i];for(char ch='a';ch&lt;='z';ch++){letters[i]=ch;String next=new String(letters);if(next.equals(end))return steps+1;if(dict.remove(next))queue.offer(next);}letters[i]=old;}}return 0;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(N · L² · 26)</span><span><strong>Space</strong>O(N)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each word is removed once and each transformation constructs a length-L string.</p><p><strong>Space:</strong> The dictionary and BFS queue can hold all N words.</p></div>
+</article>

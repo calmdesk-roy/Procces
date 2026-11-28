@@ -1,0 +1,25 @@
+<article class="problem" id="search-insert-position" data-source-order="126">
+                <h3>126. Search Insert Position</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return a target’s index in a sorted array, or the index where it belongs if absent.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [1,3,5,6], target = 5</code></p><p><strong>Output:</strong> <code>2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums = [1,3,5,6], target = 2</code></p><p><strong>Output:</strong> <code>1</code></p></div></div>
+                <p><strong>Approach:</strong> The source uses ordinary binary search. If it does not find the target, the final left boundary is exactly the correct insertion position.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">SearchInsertPosition</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">1</span>, <span class="token-number">3</span>, <span class="token-number">5</span>, <span class="token-number">6</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">SearchInsertPosition</span>().<span class="token-method">searchInsert</span>(numbers, <span class="token-number">2</span>));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">searchInsert</span>(<span class="token-type">int</span>[] numbers, <span class="token-type">int</span> target) {
+        <span class="token-type">int</span> left = <span class="token-number">0</span>;
+        <span class="token-type">int</span> right = numbers.length - <span class="token-number">1</span>;
+        <span class="token-keyword">while</span> (left &lt;= right) {
+            <span class="token-type">int</span> middle = left + (right - left) / <span class="token-number">2</span>;
+            <span class="token-keyword">if</span> (numbers[middle] == target) <span class="token-keyword">return</span> middle;
+            <span class="token-keyword">else if</span> (target &lt; numbers[middle]) right = middle - <span class="token-number">1</span>;
+            <span class="token-keyword">else</span> left = middle + <span class="token-number">1</span>;
+        }
+        <span class="token-keyword">return</span> left;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(log n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Every binary-search iteration discards half of the remaining interval.</p><p><strong>Space:</strong> The source keeps only left, right, and middle indices.</p></div>
+            </article>

@@ -1,0 +1,26 @@
+<article class="problem" id="guess-number-higher-or-lower" data-source-order="214" data-topics="binary-search">
+    <h3>214. Guess Number Higher or Lower (LeetCode 374)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> A hidden number lies between 1 and n. An API reports whether a guess is too high, too low, or correct. Find the hidden number.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 10, pick = 6</code></p><p><strong>Output:</strong> <code>6</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 1, pick = 1</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Binary search discards half of the remaining range after each API result.</p>
+    <pre><code class="language-java">public class GuessNumberHigherOrLower {
+    // The platform supplies guess(num): -1 when num is high, 1 when num is low, 0 when correct.
+    public int guessNumber(int n) {
+        int left = 1, right = n;
+        while (left &lt;= right) {
+            int middle = left + (right - left) / 2;
+            int result = guess(middle);
+            if (result == 0) return middle;
+            if (result &lt; 0) right = middle - 1;
+            else left = middle + 1;
+        }
+        return -1;
+    }
+    private int guess(int num) { throw new UnsupportedOperationException(&quot;Platform API&quot;); }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(log n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each guess halves the possible number range.</p><p><strong>Space:</strong> Only the current search bounds are stored.</p></div>
+</article>

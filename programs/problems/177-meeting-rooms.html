@@ -1,0 +1,16 @@
+<article class="problem" id="meeting-rooms" data-source-order="177" data-topics="arrays">
+    <h3>177. Meeting Rooms (LeetCode 252)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given meeting intervals, return whether one person can attend every meeting without any time overlap.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[0,30],[5,10],[15,20]]</code></p><p><strong>Output:</strong> <code>false</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[7,10],[2,4]]</code></p><p><strong>Output:</strong> <code>true</code></p></div></div>
+    <p><strong>Approach:</strong> Sort intervals by start time. If any meeting begins before the preceding meeting ends, attendance is impossible.</p>
+    <pre><code class="language-java">import java.util.*;
+public class MeetingRooms {
+    public static boolean canAttendMeetings(int[][] intervals) {
+        Arrays.sort(intervals, Comparator.comparingInt(interval -&gt; interval[0]));
+        for (int i = 1; i &lt; intervals.length; i++) if (intervals[i][0] &lt; intervals[i - 1][1]) return false;
+        return true;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n log n)</span><span><strong>Space</strong>O(log n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Sorting by start time dominates the following linear overlap check.</p><p><strong>Space:</strong> Sorting an object array may use logarithmic stack space; no other structure is required.</p></div>
+</article>

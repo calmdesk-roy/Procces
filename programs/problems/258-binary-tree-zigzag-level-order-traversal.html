@@ -1,0 +1,16 @@
+<article class="problem" id="binary-tree-zigzag-level-order-traversal" data-source-order="258" data-topics="trees bfs queue">
+    <h3>258. Binary Tree Zigzag Level Order Traversal (LeetCode 103)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return tree levels from left to right, then right to left, alternating for every level.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [3,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>[[3],[20,9],[15,7]]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [1]</code></p><p><strong>Output:</strong> <code>[[1]]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> BFS produces one level at a time; reverse every alternate level before returning it.</p>
+    <pre><code class="language-java">import java.util.*;
+public class BinaryTreeZigzagLevelOrder {
+    static class TreeNode { int val; TreeNode left,right; TreeNode(int val){this.val=val;} }
+    public List&lt;List&lt;Integer&gt;&gt; zigzagLevelOrder(TreeNode root) { List&lt;List&lt;Integer&gt;&gt; answer=new ArrayList&lt;&gt;(); if(root==null)return answer; Queue&lt;TreeNode&gt; queue=new ArrayDeque&lt;&gt;(); queue.offer(root); boolean forward=true; while(!queue.isEmpty()){List&lt;Integer&gt; level=new ArrayList&lt;&gt;(); for(int size=queue.size();size&gt;0;size--){TreeNode node=queue.poll(); level.add(node.val); if(node.left!=null)queue.offer(node.left); if(node.right!=null)queue.offer(node.right);} if(!forward)Collections.reverse(level); answer.add(level); forward=!forward;} return answer; }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(w)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> BFS visits every node once; reversing all levels together also touches n values.</p><p><strong>Space:</strong> The queue has at most w nodes, plus one returned level.</p></div>
+</article>

@@ -1,0 +1,28 @@
+<article class="problem" id="delete-node-in-a-bst" data-source-order="206" data-topics="trees binary-search">
+    <h3>206. Delete Node in a BST (LeetCode 450)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Delete the node with a given key from a binary search tree and return the resulting root while preserving BST ordering.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [5,3,6,2,4,null,7], key = 3</code></p><p><strong>Output:</strong> <code>[5,4,6,2,null,null,7]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [5,3,6,2,4,null,7], key = 0</code></p><p><strong>Output:</strong> <code>[5,3,6,2,4,null,7]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Search recursively. For a matched node with two children, replace it with its inorder successor, then delete that successor from the right subtree.</p>
+    <pre><code class="language-java">public class DeleteNodeInABST {
+    static class TreeNode { int val; TreeNode left, right; TreeNode(int val) { this.val = val; } }
+    public TreeNode deleteNode(TreeNode root, int key) {
+        if (root == null) return null;
+        if (key &lt; root.val) root.left = deleteNode(root.left, key);
+        else if (key &gt; root.val) root.right = deleteNode(root.right, key);
+        else {
+            if (root.left == null) return root.right;
+            if (root.right == null) return root.left;
+            TreeNode successor = root.right;
+            while (successor.left != null) successor = successor.left;
+            root.val = successor.val;
+            root.right = deleteNode(root.right, successor.val);
+        }
+        return root;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(h)</span><span><strong>Space</strong>O(h)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Search, successor lookup, and the recursive delete follow paths bounded by height h.</p><p><strong>Space:</strong> Recursive calls keep at most one root-to-leaf path.</p></div>
+</article>

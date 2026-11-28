@@ -1,0 +1,48 @@
+<article class="problem" id="count-distinct-characters" data-source-order="1">
+                <h3>1. Find Number of Characters in String, Only Characters</h3>
+                <div class="problem-summary">
+                    <strong>Problem:</strong> Return the number of distinct characters in a string. Characters are compared exactly as written, so uppercase and lowercase letters are different.
+                </div>
+                <div class="examples">
+                    <div class="example">
+                        <strong>Example 1</strong>
+                        <p><strong>Input:</strong> <code>"programming"</code></p>
+                        <p><strong>Output:</strong> <code>8</code></p>
+                    </div>
+                    <div class="example">
+                        <strong>Example 2</strong>
+                        <p><strong>Input:</strong> <code>"aabbcc"</code></p>
+                        <p><strong>Output:</strong> <code>3</code></p>
+                    </div>
+                </div>
+                <p><strong>Approach:</strong> Insert every character into a set. A set retains one copy of each value, so its size is the answer after the scan.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Set</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Scanner</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">DistinctCharacters</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">Scanner</span> <span class="token-variable">scanner</span> = <span class="token-keyword">new</span> <span class="token-type">Scanner</span>(<span class="token-type">System</span>.<span class="token-variable">in</span>);
+        System.out.<span class="token-method">print</span>(<span class="token-string">"Enter a string: "</span>);
+        <span class="token-type">String</span> <span class="token-variable">text</span> = <span class="token-variable">scanner</span>.<span class="token-method">nextLine</span>();
+
+        <span class="token-comment">// Call the source solution and display its result.</span>
+        System.out.<span class="token-method">println</span>(<span class="token-string">"Distinct characters: "</span> + <span class="token-method">countDistinct</span>(<span class="token-variable">text</span>));
+        <span class="token-variable">scanner</span>.<span class="token-method">close</span>();
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-type">int</span> <span class="token-method">countDistinct</span>(<span class="token-type">String</span> <span class="token-variable">text</span>) {
+        <span class="token-type">Set</span>&lt;<span class="token-type">Character</span>&gt; <span class="token-variable">seen</span> = <span class="token-keyword">new</span> <span class="token-type">HashSet</span>&lt;&gt;();
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">0</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">text</span>.<span class="token-method">length</span>(); <span class="token-variable">i</span>++) {
+            <span class="token-variable">seen</span>.<span class="token-method">add</span>(<span class="token-variable">text</span>.<span class="token-method">charAt</span>(<span class="token-variable">i</span>));
+        }
+        <span class="token-keyword">return</span> <span class="token-variable">seen</span>.<span class="token-method">size</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(k)</span></div>
+                <div class="complexity-reason">
+                    <p><strong>Time:</strong> The loop reads each of the n characters once, and each set insertion takes expected O(1) time.</p>
+                    <p><strong>Space:</strong> The set stores one entry for each distinct character. If there are k distinct characters, the additional memory is O(k), which is at most O(n).</p>
+                </div>
+            </article>

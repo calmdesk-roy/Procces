@@ -1,0 +1,56 @@
+<article class="problem" id="first-unique-character" data-source-order="12">
+                <h3>12. First Unique Character in a String</h3>
+                <div class="problem-summary">
+                    <strong>Problem:</strong> Return the index of the first non-repeating character in a string. Return <code>-1</code> if every character repeats.
+                </div>
+                <div class="examples">
+                    <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"leetcode"</code></p><p><strong>Output:</strong> <code>0</code></p></div>
+                    <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"loveleetcode"</code></p><p><strong>Output:</strong> <code>2</code></p></div>
+                </div>
+                <p><strong>Approach 1:</strong> The original solution first counts each character in a hash map, then scans the string again to find the first character with count <code>1</code>.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">HashMap</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Map</span>;
+
+<span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">FirstUniqueCharacter</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">String</span> <span class="token-variable">input</span> = <span class="token-string">"leetcode"</span>;
+        System.out.<span class="token-method">println</span>(<span class="token-method">firstUniqChar</span>(<span class="token-variable">input</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-type">int</span> <span class="token-method">firstUniqChar</span>(<span class="token-type">String</span> <span class="token-variable">text</span>) {
+        <span class="token-type">Map</span>&lt;<span class="token-type">Character</span>, <span class="token-type">Integer</span>&gt; <span class="token-variable">frequency</span> = <span class="token-keyword">new</span> <span class="token-type">HashMap</span>&lt;&gt;();
+
+        <span class="token-keyword">for</span> (<span class="token-type">char</span> <span class="token-variable">ch</span> : <span class="token-variable">text</span>.<span class="token-method">toCharArray</span>()) {
+            <span class="token-variable">frequency</span>.<span class="token-method">put</span>(<span class="token-variable">ch</span>, <span class="token-variable">frequency</span>.<span class="token-method">getOrDefault</span>(<span class="token-variable">ch</span>, <span class="token-number">0</span>) + <span class="token-number">1</span>);
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">0</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">text</span>.<span class="token-method">length</span>(); <span class="token-variable">i</span>++) {
+            <span class="token-keyword">if</span> (<span class="token-variable">frequency</span>.<span class="token-method">get</span>(<span class="token-variable">text</span>.<span class="token-method">charAt</span>(<span class="token-variable">i</span>)) == <span class="token-number">1</span>) {
+                <span class="token-keyword">return</span> <span class="token-variable">i</span>;
+            }
+        }
+        <span class="token-keyword">return</span> -<span class="token-number">1</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> The source approach makes two linear scans of the string; 2n remains O(n).</p><p><strong>Space:</strong> The hash map can contain one entry for every distinct character, up to O(n) entries.</p></div>
+                <p><strong>Approach 2:</strong> The document also includes an optimized lowercase-English-letter solution that checks each letter’s first and last index.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">FirstUniqueCharacterOptimized</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">String</span> <span class="token-variable">input</span> = <span class="token-string">"loveleetcode"</span>;
+        System.out.<span class="token-method">println</span>(<span class="token-method">firstUniqChar</span>(<span class="token-variable">input</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-type">int</span> <span class="token-method">firstUniqChar</span>(<span class="token-type">String</span> <span class="token-variable">text</span>) {
+        <span class="token-type">int</span> <span class="token-variable">answer</span> = <span class="token-type">Integer</span>.MAX_VALUE;
+        <span class="token-keyword">for</span> (<span class="token-type">char</span> <span class="token-variable">ch</span> = <span class="token-string">'a'</span>; <span class="token-variable">ch</span> &lt;= <span class="token-string">'z'</span>; <span class="token-variable">ch</span>++) {
+            <span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-variable">text</span>.<span class="token-method">indexOf</span>(<span class="token-variable">ch</span>);
+            <span class="token-keyword">if</span> (<span class="token-variable">i</span> != -<span class="token-number">1</span> &amp;&amp; <span class="token-variable">i</span> == <span class="token-variable">text</span>.<span class="token-method">lastIndexOf</span>(<span class="token-variable">ch</span>)) {
+                <span class="token-variable">answer</span> = <span class="token-type">Math</span>.<span class="token-method">min</span>(<span class="token-variable">answer</span>, <span class="token-variable">i</span>);
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-variable">answer</span> == <span class="token-type">Integer</span>.MAX_VALUE ? -<span class="token-number">1</span> : <span class="token-variable">answer</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> It performs a constant 26 iterations, and each <code>indexOf</code>/<code>lastIndexOf</code> call can scan the string, giving O(26n), simplified to O(n).</p><p><strong>Space:</strong> It stores only two integer variables and one loop character; the alphabet is fixed rather than input-sized.</p></div>
+            </article>

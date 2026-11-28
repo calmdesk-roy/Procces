@@ -1,0 +1,35 @@
+<article class="problem" id="search-rotated-sorted-array" data-source-order="128">
+                <h3>128. Search in Rotated Sorted Array</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; modified binary search identifies which half remains sorted at each step.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[4,5,6,7,0,1,2], target = 0</code></p><p><strong>Output:</strong> <code>4</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[4,5,6,7,0,1,2], target = 3</code></p><p><strong>Output:</strong> <code>-1</code></p></div></div>
+                <p><strong>Approach:</strong> One side of the current interval is always sorted. Test whether the target belongs in that side before discarding the other.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">SearchRotatedSortedArray</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">4</span>, <span class="token-number">5</span>, <span class="token-number">6</span>, <span class="token-number">7</span>, <span class="token-number">0</span>, <span class="token-number">1</span>, <span class="token-number">2</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-method">search</span>(numbers, <span class="token-number">0</span>));
+    }
+
+    <span class="token-keyword">public static int</span> <span class="token-method">search</span>(<span class="token-type">int</span>[] numbers, <span class="token-type">int</span> target) {
+        <span class="token-type">int</span> left = <span class="token-number">0</span>, right = numbers.length - <span class="token-number">1</span>;
+        <span class="token-keyword">while</span> (left &lt;= right) {
+            <span class="token-type">int</span> middle = left + (right - left) / <span class="token-number">2</span>;
+            <span class="token-keyword">if</span> (numbers[middle] == target) {
+                <span class="token-keyword">return</span> middle;
+            }
+            <span class="token-keyword">if</span> (numbers[left] &lt;= numbers[middle]) {
+                <span class="token-keyword">if</span> (numbers[left] &lt;= target &amp;&amp; target &lt; numbers[middle]) {
+                    right = middle - <span class="token-number">1</span>;
+                } <span class="token-keyword">else</span> {
+                    left = middle + <span class="token-number">1</span>;
+                }
+            } <span class="token-keyword">else if</span> (numbers[middle] &lt; target &amp;&amp; target &lt;= numbers[right]) {
+                left = middle + <span class="token-number">1</span>;
+            } <span class="token-keyword">else</span> {
+                right = middle - <span class="token-number">1</span>;
+            }
+        }
+        <span class="token-keyword">return</span> -<span class="token-number">1</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(log n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each iteration discards half of the remaining search interval.</p><p><strong>Space:</strong> The iterative search uses only left, right, and middle indices.</p></div>
+            </article>

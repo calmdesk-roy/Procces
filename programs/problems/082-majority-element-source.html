@@ -1,0 +1,25 @@
+<article class="problem" id="majority-element-source" data-source-order="82">
+                <h3>82. Majority Element</h3><div class="problem-summary"><strong>Problem:</strong> Return the value that occurs more than half the time.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3,2,3]</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[2,2,1,1,1,2,2]</code></p><p><strong>Output:</strong> <code>2</code></p></div></div><p><strong>Approach:</strong> The source uses Boyer–Moore voting: a different value cancels one vote; the guaranteed majority remains the candidate.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">MajorityElement</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">2</span>,<span class="token-number">2</span>,<span class="token-number">1</span>,<span class="token-number">1</span>,<span class="token-number">1</span>,<span class="token-number">2</span>,<span class="token-number">2</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">MajorityElement</span>().<span class="token-method">majorityElement</span>(numbers));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">majorityElement</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-type">int</span> count = <span class="token-number">0</span>, result = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> number : numbers) {
+            <span class="token-keyword">if</span> (count == <span class="token-number">0</span>) {
+                result = number;
+            }
+            <span class="token-keyword">if</span> (number != result) {
+                count--;
+            } <span class="token-keyword">else</span> {
+                count++;
+            }
+        }
+        <span class="token-keyword">return</span> result;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source makes one pass through the values.</p><p><strong>Space:</strong> It keeps only candidate and count.</p></div>
+            </article>

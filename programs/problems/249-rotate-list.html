@@ -1,0 +1,20 @@
+<article class="problem" id="rotate-list" data-source-order="249" data-topics="linked-lists">
+    <h3>249. Rotate List (LeetCode 61)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Rotate a linked list right by k positions.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [1,2,3,4,5], k = 2</code></p><p><strong>Output:</strong> <code>[4,5,1,2,3]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [0,1,2], k = 4</code></p><p><strong>Output:</strong> <code>[2,0,1]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Make a circle, reduce k modulo the length, then break just before the new head.</p>
+    <pre><code class="language-java">public class RotateList {
+    static class ListNode { int val; ListNode next; ListNode(int val) { this.val = val; } }
+    public ListNode rotateRight(ListNode head, int k) {
+        if (head == null || head.next == null || k == 0) return head;
+        int length = 1; ListNode tail = head; while (tail.next != null) { tail = tail.next; length++; }
+        tail.next = head; for (int i = 0; i &lt; length - k % length - 1; i++) head = head.next;
+        ListNode newHead = head.next; head.next = null; return newHead;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> One traversal finds the tail and another reaches the break point.</p><p><strong>Space:</strong> The list is rearranged in place.</p></div>
+</article>

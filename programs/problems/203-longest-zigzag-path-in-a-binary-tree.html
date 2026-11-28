@@ -1,0 +1,22 @@
+<article class="problem" id="longest-zigzag-path-in-a-binary-tree" data-source-order="203" data-topics="trees dfs">
+    <h3>203. Longest ZigZag Path in a Binary Tree (LeetCode 1372)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> A ZigZag path alternates between left and right child edges. Return the greatest possible number of edges in such a path.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [1,null,1,1,1,null,null,1,1,null,1,null,null,null,1]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [1,1,1,null,1,null,null,1,1,null,1]</code></p><p><strong>Output:</strong> <code>4</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> At every node, track the length of a path whose most recent edge went left and one whose most recent edge went right.</p>
+    <pre><code class="language-java">public class LongestZigZagPath {
+    static class TreeNode { int val; TreeNode left, right; TreeNode(int val) { this.val = val; } }
+    private int best;
+    public int longestZigZag(TreeNode root) { walk(root, 0, 0); return best; }
+    private void walk(TreeNode node, int cameFromLeft, int cameFromRight) {
+        if (node == null) return;
+        best = Math.max(best, Math.max(cameFromLeft, cameFromRight));
+        walk(node.left, cameFromRight + 1, 0);
+        walk(node.right, 0, cameFromLeft + 1);
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The DFS reaches every tree node once.</p><p><strong>Space:</strong> The recursive call stack has at most one entry per tree level.</p></div>
+</article>

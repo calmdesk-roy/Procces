@@ -1,0 +1,39 @@
+<article class="problem" id="rotate-2d-array" data-source-order="152">
+                <h3>152. Rotate a 2D Array by 90 Degrees</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no solution; transpose a square matrix, then reverse each row in place.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[1,2,3],[4,5,6],[7,8,9]]</code></p><p><strong>Output:</strong> <code>[[7,4,1],[8,5,2],[9,6,3]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[1,2],[3,4]]</code></p><p><strong>Output:</strong> <code>[[3,1],[4,2]]</code></p></div></div>
+                <p><strong>Approach:</strong> Transposition swaps across the main diagonal; reversing every row converts that transpose into a clockwise 90-degree rotation.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">Rotate2DArray</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[][] matrix = {{<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>}, {<span class="token-number">4</span>, <span class="token-number">5</span>, <span class="token-number">6</span>}, {<span class="token-number">7</span>, <span class="token-number">8</span>, <span class="token-number">9</span>}};
+        <span class="token-method">rotateClockwise</span>(matrix);
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">deepToString</span>(matrix));
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">rotateClockwise</span>(<span class="token-type">int</span>[][] matrix) {
+        <span class="token-type">int</span> size = matrix.length;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">0</span>; row &lt; size; row++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = row + <span class="token-number">1</span>; column &lt; size; column++) {
+                <span class="token-type">int</span> temporary = matrix[row][column];
+                matrix[row][column] = matrix[column][row];
+                matrix[column][row] = temporary;
+            }
+        }
+        <span class="token-keyword">for</span> (<span class="token-type">int</span>[] row : matrix) {
+            <span class="token-method">reverse</span>(row);
+        }
+    }
+
+    <span class="token-keyword">private static void</span> <span class="token-method">reverse</span>(<span class="token-type">int</span>[] values) {
+        <span class="token-type">int</span> left = <span class="token-number">0</span>, right = values.length - <span class="token-number">1</span>;
+        <span class="token-keyword">while</span> (left &lt; right) {
+            <span class="token-type">int</span> temporary = values[left];
+            values[left++] = values[right];
+            values[right--] = temporary;
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Transposing and reversing each touch O(n²) matrix entries.</p><p><strong>Space:</strong> Rotation is performed in the supplied square matrix with one temporary integer.</p></div>
+            </article>

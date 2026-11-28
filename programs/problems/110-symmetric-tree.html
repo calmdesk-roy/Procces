@@ -1,0 +1,39 @@
+<article class="problem" id="symmetric-tree" data-source-order="110">
+                <h3>110. Symmetric Tree</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Determine whether a binary tree is a mirror of itself around its center.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,2,3,4,4,3]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,2,null,3,null,3]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+                <figure class="source-visual"><img src="images/image47.jpg" alt="A symmetric binary tree with mirrored left and right branches"><figcaption>Source visual: matching values appear in opposite mirror positions.</figcaption></figure>
+                <p><strong>Approach:</strong> The source recursively compares the left subtree’s outer and inner children against the corresponding mirrored children of the right subtree.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">SymmetricTree</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">TreeNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">TreeNode</span> left;
+        <span class="token-type">TreeNode</span> right;
+        <span class="token-type">TreeNode</span>(<span class="token-type">int</span> value) {
+            <span class="token-keyword">this</span>.value = value;
+        }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">TreeNode</span> root = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">1</span>);
+        root.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">2</span>);
+        root.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">2</span>);
+        root.left.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">3</span>);
+        root.left.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">4</span>);
+        root.right.left = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">4</span>);
+        root.right.right = <span class="token-keyword">new</span> <span class="token-type">TreeNode</span>(<span class="token-number">3</span>);
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">SymmetricTree</span>().<span class="token-method">isSymmetric</span>(root));
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">isSymmetric</span>(<span class="token-type">TreeNode</span> root) {
+        <span class="token-keyword">return</span> root == <span class="token-keyword">null</span> || <span class="token-method">isMirror</span>(root.left, root.right);
+    }
+
+    <span class="token-keyword">private boolean</span> <span class="token-method">isMirror</span>(<span class="token-type">TreeNode</span> left, <span class="token-type">TreeNode</span> right) {
+        <span class="token-keyword">if</span> (left == <span class="token-keyword">null</span> || right == <span class="token-keyword">null</span>) <span class="token-keyword">return</span> left == right;
+        <span class="token-keyword">if</span> (left.value != right.value) <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+        <span class="token-keyword">return</span> <span class="token-method">isMirror</span>(left.left, right.right) &amp;&amp; <span class="token-method">isMirror</span>(left.right, right.left);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(h)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each node pair is compared once by the mirror recursion.</p><p><strong>Space:</strong> Recursive calls retain at most one mirrored root-to-leaf path of height h.</p></div>
+            </article>

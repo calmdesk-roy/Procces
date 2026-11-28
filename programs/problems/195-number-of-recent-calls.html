@@ -1,0 +1,21 @@
+<article class="problem" id="number-of-recent-calls" data-source-order="195" data-topics="queue design">
+    <h3>195. Number of Recent Calls (LeetCode 933)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Implement a counter that receives increasing request times and returns how many pings occurred in the inclusive range [t - 3000, t].</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>ping(1), ping(100), ping(3001), ping(3002)</code></p><p><strong>Output:</strong> <code>[1,2,3,3]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>ping(10)</code></p><p><strong>Output:</strong> <code>[1]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Keep only timestamps still inside the 3000-millisecond window in a queue.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class RecentCounter {
+    private final Queue&lt;Integer&gt; calls = new ArrayDeque&lt;&gt;();
+    public int ping(int t) {
+        calls.offer(t);
+        while (calls.peek() &lt; t - 3000) calls.poll();
+        return calls.size();
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(1) amortized</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each timestamp is enqueued once and later removed once.</p><p><strong>Space:</strong> The queue retains every call that remains in the active window.</p></div>
+</article>

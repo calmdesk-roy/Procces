@@ -1,0 +1,40 @@
+<article class="problem" id="longest-consecutive-sequence" data-source-order="99">
+                <h3>99. Longest Consecutive Sequence</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the length of the longest run of consecutive integers in an unsorted array.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[100,4,200,1,3,2]</code></p><p><strong>Output:</strong> <code>4</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[0,3,7,2,5,8,4,6,0,1]</code></p><p><strong>Output:</strong> <code>9</code></p></div></div>
+                <p><strong>Approach:</strong> The source removes an unvisited number from a set, expands down and up through adjacent values while removing them, then records that run’s length.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Set</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">LongestConsecutiveSequence</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">100</span>, <span class="token-number">4</span>, <span class="token-number">200</span>, <span class="token-number">1</span>, <span class="token-number">3</span>, <span class="token-number">2</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">LongestConsecutiveSequence</span>().<span class="token-method">longestConsecutive</span>(numbers));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">longestConsecutive</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-keyword">if</span> (numbers == <span class="token-keyword">null</span> || numbers.length == <span class="token-number">0</span>) <span class="token-keyword">return</span> <span class="token-number">0</span>;
+
+        <span class="token-type">Set</span>&lt;<span class="token-type">Integer</span>&gt; remaining = <span class="token-keyword">new</span> <span class="token-type">HashSet</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> number : numbers) remaining.<span class="token-method">add</span>(number);
+
+        <span class="token-type">int</span> maximumLength = <span class="token-number">1</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> number : numbers) {
+            <span class="token-keyword">if</span> (remaining.<span class="token-method">remove</span>(number)) {
+                <span class="token-type">int</span> value = number;
+                <span class="token-type">int</span> length = <span class="token-number">1</span>;
+
+                <span class="token-keyword">while</span> (remaining.<span class="token-method">remove</span>(value - <span class="token-number">1</span>)) value--;
+                length += number - value;
+                value = number;
+                <span class="token-keyword">while</span> (remaining.<span class="token-method">remove</span>(value + <span class="token-number">1</span>)) value++;
+                length += value - number;
+
+                maximumLength = <span class="token-type">Math</span>.<span class="token-method">max</span>(maximumLength, length);
+            }
+        }
+        <span class="token-keyword">return</span> maximumLength;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Building the set is linear, and every distinct number is removed at most once while a sequence expands.</p><p><strong>Space:</strong> The set contains the distinct input numbers.</p></div>
+            </article>

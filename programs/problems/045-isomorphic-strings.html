@@ -1,0 +1,30 @@
+<article class="problem" id="isomorphic-strings" data-source-order="45">
+                <h3>45. Isomorphic Strings</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Check whether characters in one string can map one-to-one to characters in another string.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"egg", "add"</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"foo", "bar"</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+                <p><strong>Approach:</strong> The source stores the last-seen position for both characters. Matching positions ensure mapping consistency in both directions.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">IsomorphicStrings</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">IsomorphicStrings</span> solution = <span class="token-keyword">new</span> <span class="token-type">IsomorphicStrings</span>();
+        System.out.<span class="token-method">println</span>(solution.<span class="token-method">isIsomorphic</span>(<span class="token-string">"egg"</span>, <span class="token-string">"add"</span>));
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">isIsomorphic</span>(<span class="token-type">String</span> first, <span class="token-type">String</span> second) {
+        <span class="token-keyword">if</span> (first.<span class="token-method">length</span>() != second.<span class="token-method">length</span>()) {
+            <span class="token-keyword">return false</span>;
+        }
+
+        <span class="token-comment">// Track the last-seen position for each character in both strings.</span>
+        <span class="token-type">int</span>[] firstMap = <span class="token-keyword">new int</span>[<span class="token-number">256</span>], secondMap = <span class="token-keyword">new int</span>[<span class="token-number">256</span>];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; first.<span class="token-method">length</span>(); i++) {
+            <span class="token-type">char</span> from = first.<span class="token-method">charAt</span>(i), to = second.<span class="token-method">charAt</span>(i);
+            <span class="token-keyword">if</span> (firstMap[from] != secondMap[to]) {
+                <span class="token-keyword">return false</span>;
+            }
+            firstMap[from] = secondMap[to] = i + <span class="token-number">1</span>;
+        }
+        <span class="token-keyword">return true</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> It compares one pair of characters for each index.</p><p><strong>Space:</strong> The two 256-entry arrays are fixed-size for the source character-set assumption.</p></div>
+            </article>

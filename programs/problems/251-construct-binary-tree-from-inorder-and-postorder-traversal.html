@@ -1,0 +1,18 @@
+<article class="problem" id="construct-binary-tree-from-inorder-and-postorder-traversal" data-source-order="251" data-topics="trees recursion hash-table">
+    <h3>251. Construct Binary Tree from Inorder and Postorder Traversal (LeetCode 106)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Reconstruct a binary tree from its inorder and postorder traversals, whose values are unique.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>inorder = [9,3,15,20,7], postorder = [9,15,7,20,3]</code></p><p><strong>Output:</strong> <code>[3,9,20,null,null,15,7]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>inorder = [-1], postorder = [-1]</code></p><p><strong>Output:</strong> <code>[-1]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Postorder gives each subtree root from the end. An inorder map splits the remaining values into right then left subtrees.</p>
+    <pre><code class="language-java">import java.util.*;
+public class ConstructTreeFromInorderAndPostorder {
+    static class TreeNode { int val; TreeNode left,right; TreeNode(int val) { this.val=val; } }
+    private int post; private Map&lt;Integer,Integer&gt; positions;
+    public TreeNode buildTree(int[] inorder, int[] postorder) { positions = new HashMap&lt;&gt;(); for (int i=0;i&lt;inorder.length;i++) positions.put(inorder[i],i); post=postorder.length-1; return build(postorder,0,inorder.length-1); }
+    private TreeNode build(int[] values,int left,int right) { if(left&gt;right) return null; TreeNode root=new TreeNode(values[post--]); int middle=positions.get(root.val); root.right=build(values,middle+1,right); root.left=build(values,left,middle-1); return root; }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each value is created once and located in constant expected time.</p><p><strong>Space:</strong> The map and recursion stack can each grow with the tree size.</p></div>
+</article>

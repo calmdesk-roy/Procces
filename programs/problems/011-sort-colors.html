@@ -1,0 +1,56 @@
+<article class="problem" id="sort-colors" data-source-order="11">
+                <h3>11. Sort [0,1,2] Array Elements (Sort Colors)</h3>
+                <div class="problem-summary">
+                    <strong>Problem:</strong> Sort an array containing only <code>0</code>, <code>1</code>, and <code>2</code> in place without using a library sort.
+                </div>
+                <div class="examples">
+                    <div class="example">
+                        <strong>Example 1</strong>
+                        <p><strong>Input:</strong> <code>[0, 1, 2, 0, 1, 2]</code></p>
+                        <p><strong>Output:</strong> <code>[0, 0, 1, 1, 2, 2]</code></p>
+                    </div>
+                    <div class="example">
+                        <strong>Example 2</strong>
+                        <p><strong>Input:</strong> <code>[0, 1, 1, 0, 1, 2, 1, 2, 0, 0, 0, 1]</code></p>
+                        <p><strong>Output:</strong> <code>[0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2]</code></p>
+                    </div>
+                </div>
+                <p><strong>Approach:</strong> This retains the original three-pointer solution. The left boundary holds the next position for <code>0</code>, the current pointer scans values, and the right boundary holds the next position for <code>2</code>.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">SortColors</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">int</span>[] <span class="token-variable">numbers</span> = {<span class="token-number">0</span>, <span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">0</span>, <span class="token-number">1</span>, <span class="token-number">2</span>};
+        <span class="token-method">sortColors</span>(<span class="token-variable">numbers</span>);
+        System.out.<span class="token-method">println</span>(java.util.<span class="token-type">Arrays</span>.<span class="token-method">toString</span>(<span class="token-variable">numbers</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">sortColors</span>(<span class="token-type">int</span>[] <span class="token-variable">numbers</span>) {
+        <span class="token-type">int</span> <span class="token-variable">current</span> = <span class="token-number">0</span>;
+        <span class="token-type">int</span> <span class="token-variable">nextZero</span> = <span class="token-number">0</span>;
+        <span class="token-type">int</span> <span class="token-variable">nextTwo</span> = <span class="token-variable">numbers</span>.length - <span class="token-number">1</span>;
+
+        <span class="token-keyword">while</span> (<span class="token-variable">current</span> &lt;= <span class="token-variable">nextTwo</span>) {
+            <span class="token-keyword">if</span> (<span class="token-variable">numbers</span>[<span class="token-variable">current</span>] == <span class="token-number">1</span>) {
+                <span class="token-variable">current</span>++;
+            } <span class="token-keyword">else</span> <span class="token-keyword">if</span> (<span class="token-variable">numbers</span>[<span class="token-variable">current</span>] == <span class="token-number">0</span>) {
+                <span class="token-method">swap</span>(<span class="token-variable">numbers</span>, <span class="token-variable">current</span>, <span class="token-variable">nextZero</span>);
+                <span class="token-variable">current</span>++;
+                <span class="token-variable">nextZero</span>++;
+            } <span class="token-keyword">else</span> {
+                <span class="token-method">swap</span>(<span class="token-variable">numbers</span>, <span class="token-variable">current</span>, <span class="token-variable">nextTwo</span>);
+                <span class="token-variable">nextTwo</span>--;
+            }
+        }
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">swap</span>(<span class="token-type">int</span>[] <span class="token-variable">numbers</span>, <span class="token-type">int</span> <span class="token-variable">first</span>, <span class="token-type">int</span> <span class="token-variable">second</span>) {
+        <span class="token-type">int</span> <span class="token-variable">temporary</span> = <span class="token-variable">numbers</span>[<span class="token-variable">first</span>];
+        <span class="token-variable">numbers</span>[<span class="token-variable">first</span>] = <span class="token-variable">numbers</span>[<span class="token-variable">second</span>];
+        <span class="token-variable">numbers</span>[<span class="token-variable">second</span>] = <span class="token-variable">temporary</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason">
+                    <p><strong>Time:</strong> The current pointer advances for 0s and 1s, while the right boundary moves left for 2s. Each value is handled a constant number of times, so the total work is O(n).</p>
+                    <p><strong>Space:</strong> The algorithm rearranges the given array and uses only three indices and one temporary value for swapping.</p>
+                </div>
+            </article>

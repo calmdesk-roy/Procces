@@ -1,0 +1,24 @@
+<article class="problem" id="coin-change-two" data-source-order="136">
+                <h3>136. Coin Change II</h3>
+                <div class="problem-summary"><strong>Optimized implementation:</strong> The original has no code; one-dimensional DP counts combinations without duplicating coin orderings.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>amount = 5, coins = [1,2,5]</code></p><p><strong>Output:</strong> <code>4</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>amount = 3, coins = [2]</code></p><p><strong>Output:</strong> <code>0</code></p></div></div>
+                <p><strong>Approach:</strong> Process coin types one at a time; the DP value for each amount accumulates combinations whose last added type is the current coin.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">CoinChangeTwo</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] coins = {<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">5</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-method">change</span>(<span class="token-number">5</span>, coins));
+    }
+
+    <span class="token-keyword">public static int</span> <span class="token-method">change</span>(<span class="token-type">int</span> amount, <span class="token-type">int</span>[] coins) {
+        <span class="token-type">int</span>[] combinations = <span class="token-keyword">new int</span>[amount + <span class="token-number">1</span>];
+        combinations[<span class="token-number">0</span>] = <span class="token-number">1</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> coin : coins) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> value = coin; value &lt;= amount; value++) {
+                combinations[value] += combinations[value - coin];
+            }
+        }
+        <span class="token-keyword">return</span> combinations[amount];
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(coins × amount)</span><span><strong>Space</strong>O(amount)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The inner loop visits every reachable amount for each coin type once.</p><p><strong>Space:</strong> The single DP array stores one combination count for every amount through the target.</p></div>
+            </article>

@@ -1,0 +1,16 @@
+<article class="problem" id="count-complete-tree-nodes" data-source-order="256" data-topics="trees binary-search">
+    <h3>256. Count Complete Tree Nodes (LeetCode 222)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Count nodes in a complete binary tree faster than visiting every node.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [1,2,3,4,5,6]</code></p><p><strong>Output:</strong> <code>6</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = []</code></p><p><strong>Output:</strong> <code>0</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> If left and right edge heights match, the subtree is perfect and its count is 2^h - 1; otherwise recurse.</p>
+    <pre><code class="language-java">public class CountCompleteTreeNodes {
+    static class TreeNode { int val; TreeNode left,right; TreeNode(int val){this.val=val;} }
+    public int countNodes(TreeNode root) { if(root==null) return 0; int left=height(root.left), right=height(root.right); if(left==right) return (1 &lt;&lt; left) + countNodes(root.right); return (1 &lt;&lt; right) + countNodes(root.left); }
+    private int height(TreeNode node) { int h=0; while(node!=null) { h++; node=node.left; } return h; }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O((log n)²)</span><span><strong>Space</strong>O(log n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each recursive level computes a height in O(log n), and the recursion has O(log n) levels.</p><p><strong>Space:</strong> The call stack height is logarithmic.</p></div>
+</article>

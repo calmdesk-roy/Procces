@@ -1,0 +1,29 @@
+<article class="problem" id="encode-and-decode-strings" data-source-order="159" data-topics="strings">
+    <h3>159. Encode and Decode Strings (LeetCode 271)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Design an encoding that converts a list of arbitrary strings into one string and a decoding that restores exactly the original list, including empty strings and delimiter characters.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>["lint","code","love","you"]</code></p><p><strong>Output after decode:</strong> <code>["lint","code","love","you"]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>["", "a#b"]</code></p><p><strong>Output after decode:</strong> <code>["", "a#b"]</code></p></div></div>
+    <p><strong>Approach:</strong> Prefix every string with its length and a separator. The decoder reads the length first, so separator characters inside the original text are never ambiguous.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class EncodeAndDecodeStrings {
+    public static String encode(List&lt;String&gt; values) {
+        StringBuilder encoded = new StringBuilder();
+        for (String value : values) encoded.append(value.length()).append('#').append(value);
+        return encoded.toString();
+    }
+
+    public static List&lt;String&gt; decode(String encoded) {
+        List&lt;String&gt; values = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; encoded.length();) {
+            int separator = encoded.indexOf('#', i);
+            int length = Integer.parseInt(encoded.substring(i, separator));
+            int start = separator + 1;
+            values.add(encoded.substring(start, start + length));
+            i = start + length;
+        }
+        return values;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(total characters)</span><span><strong>Space</strong>O(total characters)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Encoding and decoding each read every original character once.</p><p><strong>Space:</strong> The encoded string and decoded output together scale with the total input text length.</p></div>
+</article>

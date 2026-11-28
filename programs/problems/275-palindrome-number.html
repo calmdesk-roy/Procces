@@ -1,0 +1,14 @@
+<article class="problem" id="palindrome-number" data-source-order="275" data-topics="math">
+    <h3>275. Palindrome Number (LeetCode 9)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Return whether an integer reads the same forward and backward without converting it to a string.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>x = 121</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>x = -121</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Reverse only half the digits. Negative values and nonzero values ending in zero cannot be palindromes.</p>
+    <pre><code class="language-java">public class PalindromeNumber {
+    public boolean isPalindrome(int x){if(x&lt;0||(x%10==0&amp;&amp;x!=0))return false;int reversed=0;while(x&gt;reversed){reversed=reversed*10+x%10;x/=10;}return x==reversed||x==reversed/10;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(log n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The loop processes about half the decimal digits.</p><p><strong>Space:</strong> Only integer accumulators are used.</p></div>
+</article>

@@ -1,0 +1,22 @@
+<article class="problem" id="subtree-of-another-tree" data-source-order="165" data-topics="trees">
+    <h3>165. Subtree of Another Tree (LeetCode 572)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given roots of two binary trees, return whether the second tree appears as a complete subtree of the first with the same values and structure.</div>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [3,4,5,1,2], subRoot = [4,1,2]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+    <p><strong>Approach:</strong> At every node in the main tree, test whether the two trees are identical. If not, recursively continue through the main tree's left and right children.</p>
+    <pre><code class="language-java">public class SubtreeOfAnotherTree {
+    static class TreeNode { int value; TreeNode left, right; TreeNode(int value) { this.value = value; } }
+
+    public static boolean isSubtree(TreeNode root, TreeNode subRoot) {
+        if (subRoot == null) return true;
+        if (root == null) return false;
+        return same(root, subRoot) || isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot);
+    }
+
+    private static boolean same(TreeNode first, TreeNode second) {
+        if (first == null || second == null) return first == second;
+        return first.value == second.value &amp;&amp; same(first.left, second.left) &amp;&amp; same(first.right, second.right);
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(mn)</span><span><strong>Space</strong>O(m + n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> In the worst case, an equality check of the subtree may run at many nodes of the main tree.</p><p><strong>Space:</strong> Recursive calls can hold paths from both trees.</p></div>
+</article>

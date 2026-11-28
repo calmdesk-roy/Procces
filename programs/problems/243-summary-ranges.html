@@ -1,0 +1,19 @@
+<article class="problem" id="summary-ranges" data-source-order="243" data-topics="arrays">
+    <h3>243. Summary Ranges (LeetCode 228)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Summarize every maximal consecutive run in a sorted unique array as a single value or start-&gt;end.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [0,1,2,4,5,7]</code></p><p><strong>Output:</strong> <code>[&quot;0-&gt;2&quot;,&quot;4-&gt;5&quot;,&quot;7&quot;]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums = [0,2,3,4,6,8,9]</code></p><p><strong>Output:</strong> <code>[&quot;0&quot;,&quot;2-&gt;4&quot;,&quot;6&quot;,&quot;8-&gt;9&quot;]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Start a range at each unread number and extend while the next number is consecutive.</p>
+    <pre><code class="language-java">import java.util.*;
+public class SummaryRanges {
+    public List&lt;String&gt; summaryRanges(int[] nums) {
+        List&lt;String&gt; result = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; nums.length;) { int start = nums[i]; while (i + 1 &lt; nums.length &amp;&amp; nums[i + 1] == nums[i] + 1) i++; result.add(start == nums[i] ? String.valueOf(start) : start + &quot;-&gt;&quot; + nums[i]); i++; }
+        return result;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1) excluding output</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The pointer advances through each number once.</p><p><strong>Space:</strong> Only the current range start is stored outside output.</p></div>
+</article>
