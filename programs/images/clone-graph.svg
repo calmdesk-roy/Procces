@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="title desc">
+  <title id="title">Clone Graph: original and deep-copied graph</title><desc id="desc">Two matching four-node graphs demonstrate that a deep copy preserves relationships while using new nodes.</desc>
+  <defs><style>text{font-family:system-ui,sans-serif;fill:#172033}.label{font-size:17px;font-weight:700}.small{font-size:13px;fill:#475569}.edge{stroke:#64748b;stroke-width:2.5}.node{fill:#eff6ff;stroke:#2563eb;stroke-width:2.5}.copy{fill:#ecfdf5;stroke:#059669;stroke-width:2.5}.number{font-size:18px;font-weight:800;text-anchor:middle;dominant-baseline:middle}</style><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#64748b"/></marker></defs>
+  <rect width="760" height="250" fill="#f8fafc" rx="14"/><text x="48" y="34" class="label">Original graph</text><text x="485" y="34" class="label">Deep copy</text><text x="380" y="119" class="small" text-anchor="middle">same connections</text><path d="M315 125H445" class="edge" marker-end="url(#arrow)"/>
+  <g class="edge"><path d="M105 94L218 78M105 94L145 184M218 78L252 171M145 184L252 171M105 94L252 171M218 78L145 184"/></g>
+  <g class="edge"><path d="M535 94L648 78M535 94L575 184M648 78L682 171M575 184L682 171M535 94L682 171M648 78L575 184"/></g>
+  <g class="node"><circle cx="105" cy="94" r="24"/><circle cx="218" cy="78" r="24"/><circle cx="145" cy="184" r="24"/><circle cx="252" cy="171" r="24"/></g>
+  <g class="copy"><circle cx="535" cy="94" r="24"/><circle cx="648" cy="78" r="24"/><circle cx="575" cy="184" r="24"/><circle cx="682" cy="171" r="24"/></g>
+  <g class="number"><text x="105" y="94">1</text><text x="218" y="78">2</text><text x="145" y="184">3</text><text x="252" y="171">4</text><text x="535" y="94">1</text><text x="648" y="78">2</text><text x="575" y="184">3</text><text x="682" y="171">4</text></g>
+</svg>

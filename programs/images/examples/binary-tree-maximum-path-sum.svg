@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" role="img" aria-labelledby="title description">
+  <title id="title">113. Binary Tree Maximum Path Sum examples</title>
+  <desc id="description">Two panels showing the supplied problem examples as input and expected output.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; fill: #18263d; }
+      .title { font-size: 22px; font-weight: 760; }
+      .panel-title { font-size: 17px; font-weight: 760; fill: #1d4ed8; }
+      .label { font-size: 14px; font-weight: 720; }
+      .detail { font-size: 13px; fill: #334155; }
+      .small { font-size: 12px; fill: #475569; }
+      .node { fill: #e8f1ff; stroke: #2563eb; stroke-width: 1.8; }
+      .input-alt { fill: #f5e9ff; stroke: #7e22ce; stroke-width: 1.8; }
+      .result { fill: #e8f8ef; stroke: #16835b; stroke-width: 1.8; }
+      .empty { fill: #f4f6f9; stroke: #94a3b8; stroke-width: 1.5; }
+      .panel { fill: #fbfdff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .edge { stroke: #2563eb; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #d97706; stroke-width: 1.8; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+      .tree-edge { stroke: #64748b; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+  <rect width="760" height="560" rx="16" fill="#f7fbff"/>
+  <text x="28" y="36" class="title">113. Binary Tree Maximum Path Sum</text>
+  <rect x="18" y="58" width="724" height="226" rx="13" class="panel"/><text x="38" y="88" class="panel-title">Example 1</text><g transform="translate(0 40)"><text x="42" y="72" class="label">Input tree</text><text x="430" y="72" class="label">Expected output</text><path d="M170,115 L107.5,133" class="tree-edge"/><path d="M170,115 L232.5,133" class="tree-edge"/><circle cx="170" cy="100" r="15" class="node"/><text x="170" y="105" text-anchor="middle" class="label">1</text><circle cx="107.5" cy="148" r="15" class="node"/><text x="107.5" y="153" text-anchor="middle" class="label">2</text><circle cx="232.5" cy="148" r="15" class="node"/><text x="232.5" y="153" text-anchor="middle" class="label">3</text><path d="M320,135 L404,135" class="edge"/><rect x="410" y="98" width="260" height="71" rx="10" class="result"/><text x="424" y="121" class="label">Expected output</text><text x="424" y="142" text-anchor="start" class="detail">6</text><text x="42" y="190" text-anchor="start" class="small">Input: [1, 2, 3]</text><text x="410" y="190" text-anchor="start" class="small">Output: 6</text></g><rect x="18" y="302" width="724" height="226" rx="13" class="panel"/><text x="38" y="332" class="panel-title">Example 2</text><g transform="translate(0 284)"><text x="42" y="72" class="label">Input tree</text><text x="430" y="72" class="label">Expected output</text><path d="M170,115 L107.5,133" class="tree-edge"/><path d="M170,115 L232.5,133" class="tree-edge"/><path d="M232.5,163 L201.25,181" class="tree-edge"/><path d="M232.5,163 L263.75,181" class="tree-edge"/><circle cx="170" cy="100" r="15" class="node"/><text x="170" y="105" text-anchor="middle" class="label">-10</text><circle cx="107.5" cy="148" r="15" class="node"/><text x="107.5" y="153" text-anchor="middle" class="label">9</text><circle cx="232.5" cy="148" r="15" class="node"/><text x="232.5" y="153" text-anchor="middle" class="label">20</text><circle cx="201.25" cy="196" r="15" class="node"/><text x="201.25" y="201" text-anchor="middle" class="label">15</text><circle cx="263.75" cy="196" r="15" class="node"/><text x="263.75" y="201" text-anchor="middle" class="label">7</text><path d="M320,135 L404,135" class="edge"/><rect x="410" y="98" width="260" height="71" rx="10" class="result"/><text x="424" y="121" class="label">Expected output</text><text x="424" y="142" text-anchor="start" class="detail">42</text><text x="42" y="190" text-anchor="start" class="small">Input: [-10, 9, 20, null, null, 15, 7]</text><text x="410" y="190" text-anchor="start" class="small">Output: 42</text></g>
+</svg>

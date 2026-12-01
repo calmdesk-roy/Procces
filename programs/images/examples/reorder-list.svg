@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" role="img" aria-labelledby="title description">
+  <title id="title">157. Reorder List (LeetCode 143) examples</title>
+  <desc id="description">Two panels showing the supplied problem examples as input and expected output.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; fill: #18263d; }
+      .title { font-size: 22px; font-weight: 760; }
+      .panel-title { font-size: 17px; font-weight: 760; fill: #1d4ed8; }
+      .label { font-size: 14px; font-weight: 720; }
+      .detail { font-size: 13px; fill: #334155; }
+      .small { font-size: 12px; fill: #475569; }
+      .node { fill: #e8f1ff; stroke: #2563eb; stroke-width: 1.8; }
+      .input-alt { fill: #f5e9ff; stroke: #7e22ce; stroke-width: 1.8; }
+      .result { fill: #e8f8ef; stroke: #16835b; stroke-width: 1.8; }
+      .empty { fill: #f4f6f9; stroke: #94a3b8; stroke-width: 1.5; }
+      .panel { fill: #fbfdff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .edge { stroke: #2563eb; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #d97706; stroke-width: 1.8; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+      .tree-edge { stroke: #64748b; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+  <rect width="760" height="560" rx="16" fill="#f7fbff"/>
+  <text x="28" y="36" class="title">157. Reorder List (LeetCode 143)</text>
+  <rect x="18" y="58" width="724" height="226" rx="13" class="panel"/><text x="38" y="88" class="panel-title">Example 1</text><g transform="translate(0 40)"><text x="42" y="72" class="label">Input</text><text x="430" y="72" class="label">Expected output</text><rect x="42" y="117" width="40" height="29" rx="7" class="node"/><text x="62" y="137" text-anchor="middle" class="label">1</text><rect x="97" y="117" width="40" height="29" rx="7" class="node"/><text x="117" y="137" text-anchor="middle" class="label">2</text><rect x="152" y="117" width="40" height="29" rx="7" class="node"/><text x="172" y="137" text-anchor="middle" class="label">3</text><rect x="207" y="117" width="40" height="29" rx="7" class="node"/><text x="227" y="137" text-anchor="middle" class="label">4</text><path d="M82,131 L93,131" class="edge"/><path d="M137,131 L148,131" class="edge"/><path d="M192,131 L203,131" class="edge"/><path d="M318,132 L404,132" class="edge"/><rect x="430" y="117" width="40" height="29" rx="7" class="result"/><text x="450" y="137" text-anchor="middle" class="label">1</text><rect x="485" y="117" width="40" height="29" rx="7" class="result"/><text x="505" y="137" text-anchor="middle" class="label">4</text><rect x="540" y="117" width="40" height="29" rx="7" class="result"/><text x="560" y="137" text-anchor="middle" class="label">2</text><rect x="595" y="117" width="40" height="29" rx="7" class="result"/><text x="615" y="137" text-anchor="middle" class="label">3</text><path d="M470,131 L481,131" class="edge"/><path d="M525,131 L536,131" class="edge"/><path d="M580,131 L591,131" class="edge"/><text x="42" y="183" text-anchor="start" class="small">Input: [1, 2, 3, 4]</text><text x="430" y="183" text-anchor="start" class="small">Output: [1, 4, 2, 3]</text></g><rect x="18" y="302" width="724" height="226" rx="13" class="panel"/><text x="38" y="332" class="panel-title">Example 2</text><g transform="translate(0 284)"><text x="42" y="72" class="label">Input</text><text x="430" y="72" class="label">Expected output</text><rect x="42" y="117" width="40" height="29" rx="7" class="node"/><text x="62" y="137" text-anchor="middle" class="label">1</text><rect x="90" y="117" width="40" height="29" rx="7" class="node"/><text x="110" y="137" text-anchor="middle" class="label">2</text><rect x="138" y="117" width="40" height="29" rx="7" class="node"/><text x="158" y="137" text-anchor="middle" class="label">3</text><rect x="186" y="117" width="40" height="29" rx="7" class="node"/><text x="206" y="137" text-anchor="middle" class="label">4</text><rect x="234" y="117" width="40" height="29" rx="7" class="node"/><text x="254" y="137" text-anchor="middle" class="label">5</text><path d="M82,131 L86,131" class="edge"/><path d="M130,131 L134,131" class="edge"/><path d="M178,131 L182,131" class="edge"/><path d="M226,131 L230,131" class="edge"/><path d="M318,132 L404,132" class="edge"/><rect x="430" y="117" width="40" height="29" rx="7" class="result"/><text x="450" y="137" text-anchor="middle" class="label">1</text><rect x="478" y="117" width="40" height="29" rx="7" class="result"/><text x="498" y="137" text-anchor="middle" class="label">5</text><rect x="526" y="117" width="40" height="29" rx="7" class="result"/><text x="546" y="137" text-anchor="middle" class="label">2</text><rect x="574" y="117" width="40" height="29" rx="7" class="result"/><text x="594" y="137" text-anchor="middle" class="label">4</text><rect x="622" y="117" width="40" height="29" rx="7" class="result"/><text x="642" y="137" text-anchor="middle" class="label">3</text><path d="M470,131 L474,131" class="edge"/><path d="M518,131 L522,131" class="edge"/><path d="M566,131 L570,131" class="edge"/><path d="M614,131 L618,131" class="edge"/><text x="42" y="183" text-anchor="start" class="small">Input: [1, 2, 3, 4, 5]</text><text x="430" y="183" text-anchor="start" class="small">Output: [1, 5, 2, 4, 3]</text></g>
+</svg>

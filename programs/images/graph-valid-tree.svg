@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="title desc">
+  <title id="title">Graph Valid Tree rules</title><desc id="desc">A connected acyclic graph with n minus one edges is contrasted with a graph containing a cycle.</desc>
+  <defs><style>text{font-family:system-ui,sans-serif;fill:#172033}.label{font-size:17px;font-weight:800}.small{font-size:13px;fill:#475569}.edge{stroke:#64748b;stroke-width:2.5}.good{fill:#ecfdf5;stroke:#059669;stroke-width:2.5}.bad{fill:#fff7ed;stroke:#ea580c;stroke-width:2.5}.num{font-size:15px;font-weight:800;text-anchor:middle;dominant-baseline:middle}</style></defs>
+  <rect width="760" height="250" fill="#f8fafc" rx="14"/><text x="70" y="34" class="label">Valid tree</text><text x="70" y="55" class="small">connected · no cycle · n − 1 edges</text><text x="475" y="34" class="label">Not a tree</text><text x="475" y="55" class="small">cycle detected</text>
+  <g class="edge"><path d="M104 138L183 95M104 138L181 183M183 95L265 130M181 183L265 130"/><path d="M502 120L584 83M502 120L584 170M584 83L665 128M584 170L665 128M502 120L665 128"/></g>
+  <g class="good"><circle cx="104" cy="138" r="21"/><circle cx="183" cy="95" r="21"/><circle cx="181" cy="183" r="21"/><circle cx="265" cy="130" r="21"/></g>
+  <g class="bad"><circle cx="502" cy="120" r="21"/><circle cx="584" cy="83" r="21"/><circle cx="584" cy="170" r="21"/><circle cx="665" cy="128" r="21"/></g>
+  <g class="num"><text x="104" y="138">0</text><text x="183" y="95">1</text><text x="181" y="183">2</text><text x="265" y="130">3</text><text x="502" y="120">0</text><text x="584" y="83">1</text><text x="584" y="170">2</text><text x="665" y="128">3</text></g>
+  <text x="594" y="222" class="small" text-anchor="middle">Union-Find rejects the closing edge.</text>
+</svg>
