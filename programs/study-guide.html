@@ -414,6 +414,14 @@
 
         .source-visual-gallery .source-visual img { width: 100%; }
 
+        .generated-visual {
+            width: min(100%, 680px);
+            padding: 10px;
+            background: linear-gradient(135deg, #f8fbff, #f5faff);
+        }
+
+        .example-visual img { width: min(100%, 720px); }
+
         .complexity {
             margin: 14px 0;
             color: var(--success);
@@ -584,18 +592,21 @@
 
         @media (max-width: 640px) {
             body { font-size: 1.0625rem; line-height: 1.65; }
-            .page { width: 100%; margin: 0; padding: 16px; border: 0; border-radius: 0; }
+            .page { width: 100%; margin: 0; padding: 10px 8px; border: 0; border-radius: 0; }
             .examples, .backlog, .question-index, .source-visual-gallery { grid-template-columns: 1fr; }
             .guide-filters { grid-template-columns: 1fr; }
             .filter-summary { grid-column: auto; }
             .filter-tag-button { flex: 1 1 calc(50% - 5px); }
             section { margin-top: 26px; }
-            .problem { padding: 14px; margin: 14px 0; }
+            .problem { padding: 12px 0; margin: 14px 0; border-right: 0; border-left: 0; border-radius: 0; }
             .problem > h3 { margin: 20px 0 8px; font-size: 1.16rem; }
-            .notice, .problem-summary, .complexity { padding: 12px 14px; }
+            .notice, .problem-summary, .complexity { padding: 10px 11px; }
+            .example { padding: 10px; }
+            .source-visual { margin: 10px auto; padding: 6px; }
+            .generated-visual { padding: 6px; }
             p, li, h1, h2, h3, h4, .problem-summary { overflow-wrap: anywhere; }
             pre {
-                padding: 12px;
+                padding: 9px 10px;
                 overflow-x: hidden;
                 font-size: 0.94rem;
                 line-height: 1.6;
@@ -1041,7 +1052,7 @@
                         <p><strong>Output:</strong> <code>2</code></p>
                     </div>
                 </div>
-                <p><strong>Approach:</strong> The document stores visited values in an <code>ArrayList</code>. The first value already present in that list is the required repeated element.</p>
+                <p><strong>Approach 1:</strong> The document stores visited values in an <code>ArrayList</code>. The first value already present in that list is the required repeated element.</p>
                 <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
 <span class="token-keyword">import</span> java.util.<span class="token-type">Scanner</span>;
 
@@ -1399,7 +1410,7 @@
                         <p><strong>Output:</strong> <code>0 1 1 2 3 5 8</code></p>
                     </div>
                 </div>
-                <p><strong>Approach:</strong> The source stores terms in an array, prints the first two, then fills and prints every remaining value as the sum of the preceding two.</p>
+                <p><strong>Approach 1:</strong> The source stores terms in an array, prints the first two, then fills and prints every remaining value as the sum of the preceding two.</p>
                 <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">FibonaaciSeries</span> {
     <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
         <span class="token-type">int</span> <span class="token-variable">totalNumber</span> = <span class="token-number">10</span>;
@@ -2301,6 +2312,10 @@
 <article class="problem" id="lowest-common-ancestor-bst" data-source-order="30" data-topics="binary-search trees" data-study-sets="blind-75" data-study-frequency="1" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 30. 235. Lowest Common Ancestor of a Binary Search Tree on LeetCode">30. 235. Lowest Common Ancestor of a Binary Search Tree</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Blind 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Find the lowest node in a BST that has both specified nodes in its subtree.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/lowest-common-ancestor-bst.svg" alt="30. 235. Lowest Common Ancestor of a Binary Search Tree: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> BST <code>[6,2,8,0,4,7,9,null,null,3,5]</code>, <code>p = 2</code>, <code>q = 8</code>.</p><p><strong>Output:</strong> <code>6</code></p></div>
                     <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> same BST, <code>p = 2</code>, <code>q = 4</code>.</p><p><strong>Output:</strong> <code>2</code></p></div>
@@ -2315,7 +2330,7 @@
                         <figcaption>Source visual: a node may be its own ancestor.</figcaption>
                     </figure>
                 </div>
-                <p><strong>Approach:</strong> The document follows BST ordering: recurse left if both values are smaller, right if both are larger, otherwise the current root separates them and is the answer.</p>
+                <p><strong>Approach 1:</strong> The document follows BST ordering: recurse left if both values are smaller, right if both are larger, otherwise the current root separates them and is the answer.</p>
                 <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">LowestCommonAncestorBst</span> {
     <span class="token-keyword">static</span> <span class="token-keyword">class</span> <span class="token-type">TreeNode</span> {
         <span class="token-type">int</span> <span class="token-variable">val</span>;
@@ -2386,6 +2401,10 @@
 <article class="problem" id="balanced-binary-tree" data-source-order="31" data-topics="trees" data-study-sets="" data-study-frequency="0" data-difficulty="">
                 <h3 class="problem-title">31. 110. Balanced Binary Tree</h3>
                 <div class="problem-summary"><strong>Problem:</strong> Return whether the height of every node’s left and right subtrees differs by no more than one.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/balanced-binary-tree.svg" alt="31. 110. Balanced Binary Tree: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>true</code></p></div>
                     <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,2,3,3,null,null,4,4]</code></p><p><strong>Output:</strong> <code>false</code></p></div>
@@ -2605,7 +2624,7 @@
                 <h3 class="problem-title">36. Longest Substring with At Least K Repeating Characters</h3>
                 <div class="problem-summary"><strong>Problem:</strong> Find the longest substring in which every character occurs at least <code>k</code> times.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = "aaabb", k = 3</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = "ababbc", k = 2</code></p><p><strong>Output:</strong> <code>5</code></p></div></div>
-                <p><strong>Approach:</strong> The source counts the current string. Any character occurring fewer than k times cannot belong to a valid answer, so the solution splits around it and solves the pieces recursively.</p>
+                <p><strong>Approach 1:</strong> The source counts the current string. Any character occurring fewer than k times cannot belong to a valid answer, so the solution splits around it and solves the pieces recursively.</p>
                 <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">LongestSubstringKRepeats</span> {
     <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
         <span class="token-type">LongestSubstringKRepeats</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">LongestSubstringKRepeats</span>();
@@ -2938,7 +2957,7 @@
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/top-k-frequent-elements/" target="_blank" rel="noopener noreferrer" aria-label="Open 44. Top K Frequent Elements on LeetCode">44. Top K Frequent Elements</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Blind 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given an integer array and k, return the k values that occur most frequently. When multiple valid answers exist because of equal frequencies, any valid ordering is acceptable.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,1,1,2,2,3], k = 2</code></p><p><strong>Output:</strong> <code>[1,2]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1], k = 1</code></p><p><strong>Output:</strong> <code>[1]</code></p></div></div>
-                <p><strong>Approach:</strong> The source counts values in a map, sorts the distinct values by descending map count, and copies the first k values.</p>
+                <p><strong>Approach 1:</strong> The source counts values in a map, sorts the distinct values by descending map count, and copies the first k values.</p>
                 <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
 <span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
 <span class="token-keyword">import</span> java.util.<span class="token-type">Collections</span>;
@@ -3699,6 +3718,10 @@
 <article class="problem" id="reverse-linked-list" data-source-order="65" data-topics="linked-lists" data-study-sets="blind-75 leetcode-75" data-study-frequency="2" data-difficulty="easy">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/reverse-linked-list/" target="_blank" rel="noopener noreferrer" aria-label="Open 65. Reverse Linked List on LeetCode">65. Reverse Linked List</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, LeetCode 75" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given the head of a singly linked list, reverse every next pointer and return the new head, which was the original tail.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/reverse-linked-list.svg" alt="65. Reverse Linked List: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,4,5]</code></p><p><strong>Output:</strong> <code>[5,4,3,2,1]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2]</code></p><p><strong>Output:</strong> <code>[2,1]</code></p></div></div>
                 <p><strong>Approach:</strong> The source remembers the next node, reverses the current link to the previous node, then advances both references.</p>
                 <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">ReverseLinkedList</span> {
@@ -3743,6 +3766,10 @@
 <article class="problem" id="maximum-depth-tree" data-source-order="66" data-topics="trees" data-study-sets="blind-75 leetcode-75 top-interview-150" data-study-frequency="3" data-difficulty="easy">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 66. Maximum Depth of Binary Tree on LeetCode">66. Maximum Depth of Binary Tree</a> <span class="study-frequency study-frequency--3" title="Appears in 3 curated study sets: Blind 75, LeetCode 75, Top Interview 150" aria-label="Appears in 3 curated study sets">3</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given the root of a binary tree, return its maximum depth: the number of nodes on the longest path from the root to any leaf.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/maximum-depth-tree.svg" alt="66. Maximum Depth of Binary Tree: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,null,2]</code></p><p><strong>Output:</strong> <code>2</code></p></div></div>
                 <p><strong>Approach:</strong> The source recursively obtains both subtree depths and adds one to their maximum.</p>
                 <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">MaximumDepthBinaryTree</span> {
@@ -3776,6 +3803,10 @@
 <article class="problem" id="lca-binary-tree" data-source-order="67" data-topics="trees" data-study-sets="leetcode-75 top-interview-150" data-study-frequency="2" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 67. Lowest Common Ancestor of a Binary Tree on LeetCode">67. Lowest Common Ancestor of a Binary Tree</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: LeetCode 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given a binary tree and two existing nodes p and q, return their lowest common ancestor: the deepest node that has both p and q in its subtree.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/lca-binary-tree.svg" alt="67. Lowest Common Ancestor of a Binary Tree: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> tree <code>[3,5,1,6,2,0,8,null,null,7,4]</code>, <code>p = 5</code>, <code>q = 1</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> same tree, <code>p = 5</code>, <code>q = 4</code></p><p><strong>Output:</strong> <code>5</code></p></div></div>
                 <p><strong>Approach:</strong> The source recursively searches both sides. If each side finds one target, the current root is their lowest common ancestor.</p>
                 <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">LowestCommonAncestorBinaryTree</span> {
@@ -3811,6 +3842,10 @@
 <article class="problem" id="binary-tree-right-side-view" data-source-order="68" data-topics="trees" data-study-sets="leetcode-75 top-interview-150" data-study-frequency="2" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/binary-tree-right-side-view/" target="_blank" rel="noopener noreferrer" aria-label="Open 68. Binary Tree Right Side View on LeetCode">68. Binary Tree Right Side View</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: LeetCode 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given a binary tree, return the node value visible from the right at each depth, listed from the root level down to the deepest level.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/binary-tree-right-side-view.svg" alt="68. Binary Tree Right Side View: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,null,5,null,4]</code></p><p><strong>Output:</strong> <code>[1,3,4]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,null,3]</code></p><p><strong>Output:</strong> <code>[1,3]</code></p></div></div>
                 <p><strong>Approach:</strong> The source performs depth-first traversal right before left. The first node reached at each new depth is therefore visible from the right.</p>
                 <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
@@ -3919,7 +3954,7 @@
 <article class="problem" id="rotting-oranges" data-source-order="70" data-topics="graphs" data-study-sets="leetcode-75" data-study-frequency="1" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/rotting-oranges/" target="_blank" rel="noopener noreferrer" aria-label="Open 70. Rotting Oranges on LeetCode">70. Rotting Oranges</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: LeetCode 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3><div class="problem-summary"><strong>Problem:</strong> Return the minutes required to rot all fresh oranges, or <code>-1</code> if some remain fresh.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[2,1,1],[1,1,0],[0,1,1]]</code></p><p><strong>Output:</strong> <code>4</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[2,1,1],[0,1,1],[1,0,1]]</code></p><p><strong>Output:</strong> <code>-1</code></p></div></div>
-                <p><strong>Approach:</strong> The source labels each newly rotten orange with the minute it rotted by recursively visiting its four adjacent cells.</p>
+                <p><strong>Approach 1:</strong> The source labels each newly rotten orange with the minute it rotted by recursively visiting its four adjacent cells.</p>
                 <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">RottingOranges</span> {
     <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
         <span class="token-type">int</span>[][] grid = {{<span class="token-number">2</span>, <span class="token-number">1</span>, <span class="token-number">1</span>}, {<span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">0</span>}, {<span class="token-number">0</span>, <span class="token-number">1</span>, <span class="token-number">1</span>}};
@@ -4012,7 +4047,7 @@
 <article class="problem" id="kth-largest-element" data-source-order="71" data-topics="arrays" data-study-sets="leetcode-75 top-interview-150" data-study-frequency="2" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank" rel="noopener noreferrer" aria-label="Open 71. Kth Largest Element in an Array on LeetCode">71. Kth Largest Element in an Array</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: LeetCode 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3><div class="problem-summary"><strong>Problem:</strong> Given an integer array and k, return the kth largest value when duplicates are counted separately. This is not the kth distinct value.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3,2,1,5,6,4], k = 2</code></p><p><strong>Output:</strong> <code>5</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[3,2,3,1,2,4,5,5,6], k = 4</code></p><p><strong>Output:</strong> <code>4</code></p></div></div>
-                <p><strong>Approach:</strong> The source puts all values in a descending priority queue, removes <code>k - 1</code> values, then returns the next one.</p>
+                <p><strong>Approach 1:</strong> The source puts all values in a descending priority queue, removes <code>k - 1</code> values, then returns the next one.</p>
                 <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">PriorityQueue</span>;
 <span class="token-keyword">public class</span> <span class="token-type">KthLargestElement</span> {
     <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
@@ -4055,7 +4090,7 @@
 <article class="problem" id="find-peak-element" data-source-order="72" data-topics="arrays binary-search" data-study-sets="leetcode-75 top-interview-150" data-study-frequency="2" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/find-peak-element/" target="_blank" rel="noopener noreferrer" aria-label="Open 72. Find Peak Element on LeetCode">72. Find Peak Element</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: LeetCode 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3><div class="problem-summary"><strong>Problem:</strong> Given an integer array, return the index of any peak value that is strictly greater than its adjacent values. Values beyond either array end are treated as negative infinity.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,1]</code></p><p><strong>Output:</strong> <code>2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,1,3,5,6,4]</code></p><p><strong>Output:</strong> <code>5</code></p></div></div>
-                <p><strong>Approach:</strong> Although the problem requests logarithmic time, the document’s code scans while tracking the greatest value seen and returns at the first descent.</p>
+                <p><strong>Approach 1:</strong> Although the problem requests logarithmic time, the document’s code scans while tracking the greatest value seen and returns at the first descent.</p>
                 <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">FindPeakElement</span> {
     <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
         <span class="token-type">int</span>[] numbers = {<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">1</span>};
@@ -4150,7 +4185,7 @@
 <article class="problem" id="house-robber" data-source-order="74" data-topics="dynamic-programming" data-study-sets="blind-75 leetcode-75 top-interview-150" data-study-frequency="3" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/house-robber/" target="_blank" rel="noopener noreferrer" aria-label="Open 74. House Robber on LeetCode">74. House Robber</a> <span class="study-frequency study-frequency--3" title="Appears in 3 curated study sets: Blind 75, LeetCode 75, Top Interview 150" aria-label="Appears in 3 curated study sets">3</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3><div class="problem-summary"><strong>Problem:</strong> Given non-negative values for houses in a row, return the greatest amount that can be collected without taking values from two adjacent houses.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,1]</code></p><p><strong>Output:</strong> <code>4</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[2,7,9,3,1]</code></p><p><strong>Output:</strong> <code>12</code></p></div></div>
-                <p><strong>Approach:</strong> The source DP array stores the best amount through each house: rob this one plus the best two houses back, or skip it and keep the previous best.</p>
+                <p><strong>Approach 1:</strong> The source DP array stores the best amount through each house: rob this one plus the best two houses back, or skip it and keep the previous best.</p>
                 <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">HouseRobber</span> {
     <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
         <span class="token-type">int</span>[] houses = {<span class="token-number">2</span>, <span class="token-number">7</span>, <span class="token-number">9</span>, <span class="token-number">3</span>, <span class="token-number">1</span>};
@@ -4223,7 +4258,7 @@
 <article class="problem" id="longest-common-subsequence" data-source-order="76" data-topics="dynamic-programming" data-study-sets="blind-75 leetcode-75" data-study-frequency="2" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/longest-common-subsequence/" target="_blank" rel="noopener noreferrer" aria-label="Open 76. Longest Common Subsequence on LeetCode">76. Longest Common Subsequence</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, LeetCode 75" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3><div class="problem-summary"><strong>Problem:</strong> Return the length of the longest sequence shared by two strings without reordering either one.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"abcde", "ace"</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"abc", "def"</code></p><p><strong>Output:</strong> <code>0</code></p></div></div>
-                <p><strong>Approach:</strong> The source’s DP solution compares each character pair; a match extends the diagonal subsequence, otherwise it keeps the longer upper or left result.</p>
+                <p><strong>Approach 1:</strong> The source’s DP solution compares each character pair; a match extends the diagonal subsequence, otherwise it keeps the longer upper or left result.</p>
                 <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">LongestCommonSubsequence</span> {
     <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
         System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">LongestCommonSubsequence</span>().<span class="token-method">longestCommonSubsequence</span>(<span class="token-string">"abcde"</span>, <span class="token-string">"ace"</span>));
@@ -4279,7 +4314,7 @@
 <article class="problem" id="edit-distance" data-source-order="77" data-topics="dynamic-programming" data-study-sets="leetcode-75 top-interview-150" data-study-frequency="2" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/edit-distance/" target="_blank" rel="noopener noreferrer" aria-label="Open 77. Edit Distance on LeetCode">77. Edit Distance</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: LeetCode 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3><div class="problem-summary"><strong>Problem:</strong> Return the fewest insertions, deletions, and replacements needed to transform one word into another.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"horse", "ros"</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"intention", "execution"</code></p><p><strong>Output:</strong> <code>5</code></p></div></div>
-                <p><strong>Approach:</strong> The source initializes the cost of converting to or from the empty string, then chooses the best of replace, delete, and insert for each unequal pair.</p>
+                <p><strong>Approach 1:</strong> The source initializes the cost of converting to or from the empty string, then chooses the best of replace, delete, and insert for each unequal pair.</p>
                 <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">EditDistance</span> {
     <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
         System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">EditDistance</span>().<span class="token-method">minDistance</span>(<span class="token-string">"horse"</span>, <span class="token-string">"ros"</span>));
@@ -4368,6 +4403,10 @@
 <article class="problem" id="implement-trie" data-source-order="79" data-topics="trees" data-study-sets="blind-75 leetcode-75 top-interview-150" data-study-frequency="3" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/implement-trie-prefix-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 79. Implement Trie (Prefix Tree) on LeetCode">79. Implement Trie (Prefix Tree)</a> <span class="study-frequency study-frequency--3" title="Appears in 3 curated study sets: Blind 75, LeetCode 75, Top Interview 150" aria-label="Appears in 3 curated study sets">3</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Implement a prefix tree that can insert words, test whether a complete word exists, and test whether any stored word starts with a supplied prefix.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/implement-trie.svg" alt="79. Implement Trie (Prefix Tree): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>insert("apple"), search("apple"), search("app")</code></p><p><strong>Output:</strong> <code>true, false</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>startsWith("app")</code></p><p><strong>Output:</strong> <code>true</code></p></div></div>
                 <p><strong>Approach:</strong> Each node stores up to 26 lowercase-English child references and a flag for a complete word.</p>
@@ -4713,7 +4752,7 @@
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/longest-common-prefix/" target="_blank" rel="noopener noreferrer" aria-label="Open 90. Longest Common Prefix on LeetCode">90. Longest Common Prefix</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given an array of strings, return the longest prefix shared by every string. Return an empty string when the strings have no common starting characters.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>["flower","flow","flight"]</code></p><p><strong>Output:</strong> <code>"fl"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>["dog","racecar","car"]</code></p><p><strong>Output:</strong> <code>""</code></p></div></div>
-                <p><strong>Approach:</strong> The source sorts the array, then compares only the first and last strings. Those two have the greatest lexicographic separation, so their shared prefix is shared by all strings between them.</p>
+                <p><strong>Approach 1:</strong> The source sorts the array, then compares only the first and last strings. Those two have the greatest lexicographic separation, so their shared prefix is shared by all strings between them.</p>
                 <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
 
 <span class="token-keyword">public class</span> <span class="token-type">LongestCommonPrefix</span> {
@@ -4772,7 +4811,7 @@
                 <h3 class="problem-title">91. 3Sum</h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given an integer array, return every unique triplet whose values total zero. A triplet uses three separate positions, and duplicate value combinations must appear only once.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[-1,0,1,2,-1,-4]</code></p><p><strong>Output:</strong> <code>[[-1,-1,2],[-1,0,1]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[0,1,1]</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
-                <p><strong>Approach:</strong> The source sorts the array, fixes one number, and moves two pointers inward. It stores found triplets in a set so duplicate triplets are removed.</p>
+                <p><strong>Approach 1:</strong> The source sorts the array, fixes one number, and moves two pointers inward. It stores found triplets in a set so duplicate triplets are removed.</p>
                 <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
 <span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
 <span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
@@ -5105,7 +5144,7 @@
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/group-anagrams/" target="_blank" rel="noopener noreferrer" aria-label="Open 97. Group Anagrams on LeetCode">97. Group Anagrams</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given an array of strings, group together strings made from the same letters with the same frequencies. The order of groups and the order inside each group may vary.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>["eat","tea","tan","ate","nat","bat"]</code></p><p><strong>Output:</strong> <code>[["eat","tea","ate"],["tan","nat"],["bat"]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[""]</code></p><p><strong>Output:</strong> <code>[[""]]</code></p></div></div>
-                <p><strong>Approach:</strong> The source sorts the characters of every word to form a common key. Words with the same sorted key are placed in the same map value list.</p>
+                <p><strong>Approach 1:</strong> The source sorts the characters of every word to form a common key. Words with the same sorted key are placed in the same map value list.</p>
                 <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
 <span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
 <span class="token-keyword">import</span> java.util.<span class="token-type">HashMap</span>;
@@ -5439,6 +5478,10 @@
 <article class="problem" id="linked-list-cycle" data-source-order="103" data-topics="linked-lists" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="easy">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/linked-list-cycle/" target="_blank" rel="noopener noreferrer" aria-label="Open 103. Linked List Cycle on LeetCode">103. Linked List Cycle</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given the head of a singly linked list, determine whether following next pointers eventually revisits a node and therefore forms a cycle.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/linked-list-cycle.svg" alt="103. Linked List Cycle: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [3,2,0,-4], pos = 1</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [1], pos = -1</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
                 <figure class="source-visual"><img src="images/image2.png" alt="Linked-list cycle examples with a tail that points back to an earlier node"><figcaption>Source visual: the tail can point back into the list, creating a cycle.</figcaption></figure>
                 <p><strong>Approach:</strong> The source uses Floyd’s slow and fast pointers. In a cycle, the fast pointer eventually catches the slow pointer; without one, it reaches the end.</p>
@@ -5476,6 +5519,10 @@
 <article class="problem" id="add-two-numbers" data-source-order="104" data-topics="arrays" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/add-two-numbers/" target="_blank" rel="noopener noreferrer" aria-label="Open 104. Add Two Numbers on LeetCode">104. Add Two Numbers</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Add two non-negative integers represented by reverse-order linked lists.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/add-two-numbers.svg" alt="104. Add Two Numbers: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,4,3] + [5,6,4]</code></p><p><strong>Output:</strong> <code>[7,0,8]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[0] + [0]</code></p><p><strong>Output:</strong> <code>[0]</code></p></div></div>
                 <figure class="source-visual"><img src="images/image51.jpg" alt="Two reverse-order digit lists adding to a result list"><figcaption>Source visual: 342 plus 465 becomes the reverse-order list 7 → 0 → 8.</figcaption></figure>
                 <p><strong>Approach:</strong> The source walks both lists together, adds available digits and carry, appends the ones digit, and carries the tens digit forward.</p>
@@ -5540,9 +5587,13 @@
 <article class="problem" id="merge-two-sorted-lists" data-source-order="105" data-topics="arrays" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="easy">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/merge-two-sorted-lists/" target="_blank" rel="noopener noreferrer" aria-label="Open 105. Merge Two Sorted Lists on LeetCode">105. Merge Two Sorted Lists</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given the heads of two singly linked lists already sorted in ascending order, merge their existing nodes into one ascending linked list and return its head.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/merge-two-sorted-lists.svg" alt="105. Merge Two Sorted Lists: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,4], [1,3,4]</code></p><p><strong>Output:</strong> <code>[1,1,2,3,4,4]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[], [0]</code></p><p><strong>Output:</strong> <code>[0]</code></p></div></div>
                 <figure class="source-visual"><img src="images/image37.jpg" alt="Two sorted linked lists being merged into one sorted list"><figcaption>Source visual: nodes are selected in sorted order from the two input lists.</figcaption></figure>
-                <p><strong>Approach:</strong> The source recursively selects the smaller head node and connects its <code>next</code> pointer to the result of merging the remaining lists.</p>
+                <p><strong>Approach 1:</strong> The source recursively selects the smaller head node and connects its <code>next</code> pointer to the result of merging the remaining lists.</p>
                 <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">MergeTwoSortedLists</span> {
     <span class="token-keyword">static class</span> <span class="token-type">ListNode</span> {
         <span class="token-type">int</span> value;
@@ -5642,6 +5693,10 @@
 <article class="problem" id="copy-list-random-pointer" data-source-order="106" data-topics="other" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/copy-list-with-random-pointer/" target="_blank" rel="noopener noreferrer" aria-label="Open 106. Copy List with Random Pointer on LeetCode">106. Copy List with Random Pointer</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Create a deep copy of a linked list in which every node has both a next pointer and a random pointer that may point to any node or to null.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/copy-list-random-pointer.svg" alt="106. Copy List with Random Pointer: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <figure class="source-visual"><img src="images/image55.png" alt="Linked-list nodes with next and random pointers"><figcaption>Source visual: a copy must preserve both next and random-pointer relationships.</figcaption></figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[7,null],[13,0],[11,4],[10,2],[1,0]]</code></p><p><strong>Output:</strong> <code>a deep copy with the same next and random links</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[]</code></p><p><strong>Output:</strong> <code>null</code></p></div></div>
@@ -5702,6 +5757,10 @@
 <article class="problem" id="reverse-nodes-k-group" data-source-order="107" data-topics="other" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="hard">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/reverse-nodes-in-k-group/" target="_blank" rel="noopener noreferrer" aria-label="Open 107. Reverse Nodes in k-Group on LeetCode">107. Reverse Nodes in k-Group</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--hard" title="Official LeetCode difficulty">Hard</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Reverse a singly linked list in consecutive groups of k nodes. Leave the final group unchanged when it contains fewer than k nodes.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/reverse-nodes-k-group.svg" alt="107. Reverse Nodes in k-Group: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <div class="source-visual-gallery"><figure class="source-visual"><img src="images/image36.jpg" alt="Linked list reversed in groups of two"><figcaption>Source visual: each full group of two is reversed.</figcaption></figure><figure class="source-visual"><img src="images/image60.jpg" alt="Linked list reversed in groups of three"><figcaption>Source visual: a final incomplete group remains unchanged.</figcaption></figure></div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,4,5], k = 2</code></p><p><strong>Output:</strong> <code>[2,1,4,3,5]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,3,4,5], k = 3</code></p><p><strong>Output:</strong> <code>[3,2,1,4,5]</code></p></div></div>
@@ -5872,6 +5931,10 @@
 <article class="problem" id="invert-binary-tree" data-source-order="109" data-topics="trees" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="easy">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/invert-binary-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 109. Invert Binary Tree on LeetCode">109. Invert Binary Tree</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Mirror a binary tree by swapping every node’s left and right subtrees.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/invert-binary-tree.svg" alt="109. Invert Binary Tree: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[4,2,7,1,3,6,9]</code></p><p><strong>Output:</strong> <code>[4,7,2,9,6,3,1]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[]</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
                 <figure class="source-visual"><img src="images/image23.png" alt="Binary tree before and after its left and right children are swapped"><figcaption>Source visual: each node’s two child subtrees are mirrored.</figcaption></figure>
                 <p><strong>Approach:</strong> The source performs a recursive pre-order traversal. It remembers the left subtree, recursively inverts the right into the left position, then recursively inverts the remembered left into the right position.</p>
@@ -5911,6 +5974,10 @@
 <article class="problem" id="symmetric-tree" data-source-order="110" data-topics="trees" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="easy">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/symmetric-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 110. Symmetric Tree on LeetCode">110. Symmetric Tree</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Determine whether a binary tree is a mirror of itself around its center.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/symmetric-tree.svg" alt="110. Symmetric Tree: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,2,3,4,4,3]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,2,null,3,null,3]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
                 <figure class="source-visual"><img src="images/image47.jpg" alt="A symmetric binary tree with mirrored left and right branches"><figcaption>Source visual: matching values appear in opposite mirror positions.</figcaption></figure>
                 <p><strong>Approach:</strong> The source recursively compares the left subtree’s outer and inner children against the corresponding mirrored children of the right subtree.</p>
@@ -5951,6 +6018,10 @@
 <article class="problem" id="construct-tree-preorder-inorder" data-source-order="111" data-topics="trees" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/" target="_blank" rel="noopener noreferrer" aria-label="Open 111. Construct Binary Tree from Preorder and Inorder Traversal on LeetCode">111. Construct Binary Tree from Preorder and Inorder Traversal</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Reconstruct a binary tree from its preorder and inorder traversals. The traversal values are unique, so they identify one tree.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/construct-tree-preorder-inorder.svg" alt="111. Construct Binary Tree from Preorder and Inorder Traversal: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <figure class="source-visual"><img src="images/image46.jpg" alt="Preorder and inorder sequences describing a binary tree"><figcaption>Source visual: preorder and inorder traversals describe the same tree from two perspectives.</figcaption></figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]</code></p><p><strong>Output:</strong> <code>[3,9,20,null,null,15,7]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>preorder = [-1], inorder = [-1]</code></p><p><strong>Output:</strong> <code>[-1]</code></p></div></div>
@@ -6003,6 +6074,10 @@
 <article class="problem" id="flatten-binary-tree" data-source-order="112" data-topics="linked-lists trees" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/flatten-binary-tree-to-linked-list/" target="_blank" rel="noopener noreferrer" aria-label="Open 112. Flatten Binary Tree to Linked List on LeetCode">112. Flatten Binary Tree to Linked List</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Flatten a binary tree in place into a right-only linked list that follows preorder traversal order; every left pointer must become null.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/flatten-binary-tree.svg" alt="112. Flatten Binary Tree to Linked List: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <figure class="source-visual"><img src="images/image29.jpg" alt="Binary tree flattened into a right-child linked list"><figcaption>Source visual: preorder nodes are connected through right pointers.</figcaption></figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,5,3,4,null,6]</code></p><p><strong>Output:</strong> <code>1 → 2 → 3 → 4 → 5 → 6</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[]</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
@@ -6054,6 +6129,10 @@
 <article class="problem" id="binary-tree-maximum-path-sum" data-source-order="113" data-topics="arrays trees" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="hard">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/binary-tree-maximum-path-sum/" target="_blank" rel="noopener noreferrer" aria-label="Open 113. Binary Tree Maximum Path Sum on LeetCode">113. Binary Tree Maximum Path Sum</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--hard" title="Official LeetCode difficulty">Hard</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Find the greatest sum obtainable from any non-empty path in a binary tree. A path may start and end at any nodes but cannot reuse a node.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/binary-tree-maximum-path-sum.svg" alt="113. Binary Tree Maximum Path Sum: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <div class="source-visual-gallery"><figure class="source-visual"><img src="images/image41.jpg" alt="Binary tree path through 2, 1, and 3 with sum six"><figcaption>Source visual: the best path can pass through the root.</figcaption></figure><figure class="source-visual"><img src="images/image12.jpg" alt="Binary tree path through 15, 20, and 7 with sum forty-two"><figcaption>Source visual: the best path does not have to include the root.</figcaption></figure></div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3]</code></p><p><strong>Output:</strong> <code>6</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[-10,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>42</code></p></div></div>
@@ -6100,6 +6179,10 @@
 <article class="problem" id="binary-tree-level-order" data-source-order="114" data-topics="trees" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener noreferrer" aria-label="Open 114. Binary Tree Level Order Traversal on LeetCode">114. Binary Tree Level Order Traversal</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Return the values of a binary tree level by level, listing all nodes at the same depth together from left to right.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/binary-tree-level-order.svg" alt="114. Binary Tree Level Order Traversal: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <figure class="source-visual"><img src="images/image7.jpg" alt="Binary tree nodes arranged into traversal levels"><figcaption>Source visual: output groups values one level at a time.</figcaption></figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>[[3],[9,20],[15,7]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[]</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
@@ -6160,6 +6243,10 @@
 <article class="problem" id="kth-smallest-bst" data-source-order="115" data-topics="arrays trees" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank" rel="noopener noreferrer" aria-label="Open 115. Kth Smallest Element in a BST on LeetCode">115. Kth Smallest Element in a BST</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given the root of a binary search tree and a valid k, return the kth smallest stored value according to the tree's sorted in-order traversal.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/kth-smallest-bst.svg" alt="115. Kth Smallest Element in a BST: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [3,1,4,null,2], k = 1</code></p><p><strong>Output:</strong> <code>1</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [5,3,6,2,4,null,null,1], k = 3</code></p><p><strong>Output:</strong> <code>3</code></p></div></div>
                 <figure class="source-visual"><img src="images/image49.jpg" alt="Binary search tree rooted at three with nodes one, two, and four"><figcaption>Source visual: an in-order traversal of a BST visits values in ascending order.</figcaption></figure>
                 <p><strong>Approach:</strong> The source performs iterative in-order traversal with a stack. Each popped node is the next smallest value, so it stops after decrementing <code>k</code> to zero.</p>
@@ -6203,6 +6290,10 @@
 <article class="problem" id="validate-bst" data-source-order="116" data-topics="binary-search trees" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 116. Validate Binary Search Tree on LeetCode">116. Validate Binary Search Tree</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Decide whether every node satisfies the strict binary-search-tree ordering rule.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/validate-bst.svg" alt="116. Validate Binary Search Tree: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,1,3]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[5,1,4,null,null,3,6]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
                 <figure class="source-visual"><img src="images/image38.jpg" alt="Valid binary search tree with root two, left child one, and right child three"><figcaption>Source visual: in-order traversal of a valid BST must be strictly increasing.</figcaption></figure>
                 <p><strong>Approach:</strong> The source uses iterative in-order traversal and compares every visited node with the previously visited node. A non-increasing value proves the tree is invalid.</p>
@@ -6476,7 +6567,7 @@
                 <div class="problem-summary"><strong>Problem:</strong> Determine whether a word can be formed by horizontally or vertically adjacent board cells without reusing a cell.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>board = [[A,B,C,E],[S,F,C,S],[A,D,E,E]], word = "ABCCED"</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> same board, <code>word = "SEE"</code></p><p><strong>Output:</strong> <code>true</code></p></div></div>
                 <figure class="source-visual"><img src="images/image34.jpg" alt="Word search grid with the ABCCED path highlighted"><figcaption>Source visual: adjacent highlighted cells spell the requested word.</figcaption></figure>
-                <p><strong>Approach:</strong> The source tries every matching first cell, then recursively explores four directions while a separate visited matrix prevents the current path from reusing a cell.</p>
+                <p><strong>Approach 1:</strong> The source tries every matching first cell, then recursively explores four directions while a separate visited matrix prevents the current path from reusing a cell.</p>
                 <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">WordSearch</span> {
     <span class="token-keyword">static boolean</span>[][] visited;
 
@@ -6570,6 +6661,10 @@
 <article class="problem" id="sort-list" data-source-order="123" data-topics="arrays linked-lists" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/sort-list/" target="_blank" rel="noopener noreferrer" aria-label="Open 123. Sort List on LeetCode">123. Sort List</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given the head of a singly linked list, reorder its existing nodes so their values are in ascending order and return the new head of the sorted list.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/sort-list.svg" alt="123. Sort List: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <figure class="source-visual"><img src="images/image35.jpg" alt="Linked list four to two to one to three sorted into one to two to three to four"><figcaption>Source visual: a linked list is sorted into ascending order.</figcaption></figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[4,2,1,3]</code></p><p><strong>Output:</strong> <code>[1,2,3,4]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[-1,5,3,4,0]</code></p><p><strong>Output:</strong> <code>[-1,0,3,4,5]</code></p></div></div>
@@ -6902,7 +6997,7 @@
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/median-of-two-sorted-arrays/" target="_blank" rel="noopener noreferrer" aria-label="Open 131. Median of Two Sorted Arrays on LeetCode">131. Median of Two Sorted Arrays</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--hard" title="Official LeetCode difficulty">Hard</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given two individually sorted integer arrays, return the median of all values after conceptually combining them into one sorted sequence.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,3], [2]</code></p><p><strong>Output:</strong> <code>2.0</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2], [3,4]</code></p><p><strong>Output:</strong> <code>2.5</code></p></div></div>
-                <p><strong>Approach:</strong> The source partially merges the arrays only until it reaches the middle, retaining the two most recently selected values for an even total length.</p>
+                <p><strong>Approach 1:</strong> The source partially merges the arrays only until it reaches the middle, retaining the two most recently selected values for an even total length.</p>
                 <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">MedianTwoSortedArrays</span> {
     <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
         <span class="token-type">int</span>[] first = {<span class="token-number">1</span>, <span class="token-number">2</span>};
@@ -7242,6 +7337,10 @@
 <article class="problem" id="remove-nth-node-end" data-source-order="140" data-topics="other" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="medium">
                 <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" target="_blank" rel="noopener noreferrer" aria-label="Open 140. Remove Nth Node From End of List on LeetCode">140. Remove Nth Node From End of List</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given the head of a singly linked list and n, remove the nth node counted from the end of the list and return the resulting head.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/remove-nth-node-end.svg" alt="140. Remove Nth Node From End of List: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <figure class="source-visual"><img src="images/image3.jpg" alt="Linked list with the second node from the end removed"><figcaption>Source visual: removing the second node from the end removes value 4.</figcaption></figure>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,4,5], n = 2</code></p><p><strong>Output:</strong> <code>[1,2,3,5]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1], n = 1</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
@@ -7608,6 +7707,10 @@
 <article class="problem" id="linked-list-palindrome" data-source-order="150" data-topics="linked-lists strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
                 <h3 class="problem-title">150. Palindrome Linked List</h3>
                 <div class="problem-summary"><strong>Problem:</strong> Return whether the values of a singly linked list read the same from the head and from the tail.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/linked-list-palindrome.svg" alt="150. Palindrome Linked List: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <p class="source-note"><strong>Study note:</strong> The original document gives only a title, so this guide supplies the runnable implementation.</p>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,2,1]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
                 <p><strong>Approach:</strong> Find the midpoint with slow and fast pointers, reverse the second half, then compare matching values from both ends.</p>
@@ -7671,6 +7774,10 @@
 <article class="problem" id="mirror-tree" data-source-order="151" data-topics="trees" data-study-sets="" data-study-frequency="0" data-difficulty="">
                 <h3 class="problem-title">151. Mirror a Binary Tree</h3>
                 <div class="problem-summary"><strong>Problem:</strong> Convert a binary tree into its mirror image by swapping the left and right child of every node.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/mirror-tree.svg" alt="151. Mirror a Binary Tree: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
                 <p class="source-note"><strong>Study note:</strong> The original document gives only a title, so this guide supplies the runnable implementation.</p>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[4,2,7,1,3,6,9]</code></p><p><strong>Output:</strong> <code>[4,7,2,9,6,3,1]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[]</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
                 <p><strong>Approach:</strong> At each node, mirror both subtrees and exchange their positions.</p>
@@ -7855,6 +7962,10 @@
 <article class="problem" id="reorder-list" data-source-order="157" data-topics="linked-lists" data-study-sets="blind-75" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/reorder-list/" target="_blank" rel="noopener noreferrer" aria-label="Open 157. Reorder List (LeetCode 143) on LeetCode">157. Reorder List (LeetCode 143)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Blind 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Given a singly linked list L0 → L1 → … → Ln, reorder it in place as L0 → Ln → L1 → Ln-1 → … without changing node values.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/reorder-list.svg" alt="157. Reorder List (LeetCode 143): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,4]</code></p><p><strong>Output:</strong> <code>[1,4,2,3]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,3,4,5]</code></p><p><strong>Output:</strong> <code>[1,5,2,4,3]</code></p></div></div>
     <p><strong>Approach:</strong> Find the middle, reverse the second half, then weave one node from each half until the reversed half is exhausted.</p>
     <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">ReorderList</span> {
@@ -8037,6 +8148,10 @@
 <article class="problem" id="serialize-and-deserialize-binary-tree" data-source-order="162" data-topics="trees" data-study-sets="blind-75" data-study-frequency="1" data-difficulty="hard">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/serialize-and-deserialize-binary-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 162. Serialize and Deserialize Binary Tree (LeetCode 297) on LeetCode">162. Serialize and Deserialize Binary Tree (LeetCode 297)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Blind 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--hard" title="Official LeetCode difficulty">Hard</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Design serialization and deserialization methods that convert a binary tree to text and reconstruct the same tree, including missing children.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/serialize-and-deserialize-binary-tree.svg" alt="162. Serialize and Deserialize Binary Tree (LeetCode 297): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <figure class="source-visual"><img src="images/tree-serialization.svg" alt="Binary tree encoded as preorder values with null markers"><figcaption>Null markers preserve the tree’s shape, allowing the same preorder stream to rebuild it.</figcaption></figure>
     <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,null,null,4,5]</code></p><p><strong>Output after deserialize:</strong> the same tree structure.</p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[]</code></p><p><strong>Output:</strong> <code>null</code></p></div></div>
     <p><strong>Approach:</strong> Preorder traversal writes each value and a marker for null children. Reading the tokens in the same order rebuilds the root, left subtree, and right subtree recursively.</p>
@@ -8124,6 +8239,10 @@
 <article class="problem" id="subtree-of-another-tree" data-source-order="165" data-topics="trees" data-study-sets="blind-75" data-study-frequency="1" data-difficulty="easy">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/subtree-of-another-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 165. Subtree of Another Tree (LeetCode 572) on LeetCode">165. Subtree of Another Tree (LeetCode 572)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Blind 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Given roots of two binary trees, return whether the second tree appears as a complete subtree of the first with the same values and structure.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/subtree-of-another-tree.svg" alt="165. Subtree of Another Tree (LeetCode 572): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [3,4,5,1,2], subRoot = [4,1,2]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
     <p><strong>Approach:</strong> At every node in the main tree, test whether the two trees are identical. If not, recursively continue through the main tree's left and right children.</p>
     <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">SubtreeOfAnotherTree</span> {
@@ -8232,6 +8351,10 @@
 <article class="problem" id="design-add-and-search-words-data-structure" data-source-order="170" data-topics="trees strings" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/design-add-and-search-words-data-structure/" target="_blank" rel="noopener noreferrer" aria-label="Open 170. Design Add and Search Words Data Structure (LeetCode 211) on LeetCode">170. Design Add and Search Words Data Structure (LeetCode 211)</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Design a dictionary that adds lowercase words and searches patterns where a dot matches any single letter.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/design-add-and-search-words-data-structure.svg" alt="170. Design Add and Search Words Data Structure (LeetCode 211): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Operations:</strong> <code>addWord("bad"), addWord("dad"), search(".ad")</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Operations:</strong> <code>search("pad")</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
     <p><strong>Approach:</strong> Store words in a trie. Normal letters follow one child; a dot branches through every child recursively at that position.</p>
     <pre><code class="language-java"><span class="token-keyword">import</span> <span class="token-variable">java</span>.<span class="token-variable">util</span>.<span class="token-operator">*</span>;
@@ -8309,6 +8432,10 @@
 <article class="problem" id="word-search-ii" data-source-order="173" data-topics="matrices trees recursion-backtracking" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="hard">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/word-search-ii/" target="_blank" rel="noopener noreferrer" aria-label="Open 173. Word Search II (LeetCode 212) on LeetCode">173. Word Search II (LeetCode 212)</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--hard" title="Official LeetCode difficulty">Hard</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Given a letter board and a word list, return every listed word that can be formed by horizontally or vertically adjacent cells without reusing a cell in one word path.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/word-search-ii.svg" alt="173. Word Search II (LeetCode 212): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <figure class="source-visual"><img src="images/image34.jpg" alt="Word-search grid with a path through adjacent letter cells"><figcaption>Visual aid: trace a word through adjacent cells without reusing a cell in the same path.</figcaption></figure>
     <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>board = [["o","a","a","n"],["e","t","a","e"],["i","h","k","r"],["i","f","l","v"]], words = ["oath","pea","eat","rain"]</code></p><p><strong>Output:</strong> <code>["oath","eat"]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>board = [["a","b"],["c","d"]], words = ["abcb"]</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
     <p><strong>Approach:</strong> Build a trie for all target words, then DFS from every board cell. A path stops immediately when its prefix is absent from the trie.</p>
@@ -8410,6 +8537,10 @@
 <article class="problem" id="same-tree" data-source-order="176" data-topics="trees" data-study-sets="blind-75 top-interview-150" data-study-frequency="2" data-difficulty="easy">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/same-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 176. Same Tree (LeetCode 100) on LeetCode">176. Same Tree (LeetCode 100)</a> <span class="study-frequency study-frequency--2" title="Appears in 2 curated study sets: Blind 75, Top Interview 150" aria-label="Appears in 2 curated study sets">2</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Given roots of two binary trees, return whether they have identical structure and equal values at every corresponding node.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/same-tree.svg" alt="176. Same Tree (LeetCode 100): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>p = [1,2,3], q = [1,2,3]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>p = [1,2], q = [1,null,2]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
     <p><strong>Approach:</strong> Compare the current pair of nodes, then recursively compare their left children and right children in the same positions.</p>
     <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">SameTree</span> {
@@ -8924,6 +9055,10 @@
 <article class="problem" id="delete-the-middle-node-of-a-linked-list" data-source-order="197" data-topics="linked-lists two-pointers" data-study-sets="leetcode-75" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/" target="_blank" rel="noopener noreferrer" aria-label="Open 197. Delete the Middle Node of a Linked List (LeetCode 2095) on LeetCode">197. Delete the Middle Node of a Linked List (LeetCode 2095)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: LeetCode 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Delete the middle node of a singly linked list. For an even number of nodes, delete the second of the two middle nodes.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/delete-the-middle-node-of-a-linked-list.svg" alt="197. Delete the Middle Node of a Linked List (LeetCode 2095): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [1,3,4,7,1,2,6]</code></p><p><strong>Output:</strong> <code>[1,3,4,1,2,6]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [1,2,3,4]</code></p><p><strong>Output:</strong> <code>[1,2,4]</code></p></div>
@@ -8956,6 +9091,10 @@
 <article class="problem" id="odd-even-linked-list" data-source-order="198" data-topics="linked-lists" data-study-sets="leetcode-75" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/odd-even-linked-list/" target="_blank" rel="noopener noreferrer" aria-label="Open 198. Odd Even Linked List (LeetCode 328) on LeetCode">198. Odd Even Linked List (LeetCode 328)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: LeetCode 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Group nodes with odd 1-based positions first, followed by nodes with even positions, while preserving the order within both groups.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/odd-even-linked-list.svg" alt="198. Odd Even Linked List (LeetCode 328): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [1,2,3,4,5]</code></p><p><strong>Output:</strong> <code>[1,3,5,2,4]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [2,1,3,5,6,4,7]</code></p><p><strong>Output:</strong> <code>[2,3,6,7,1,5,4]</code></p></div>
@@ -8989,6 +9128,10 @@
 <article class="problem" id="maximum-twin-sum-of-a-linked-list" data-source-order="199" data-topics="linked-lists two-pointers" data-study-sets="leetcode-75" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/" target="_blank" rel="noopener noreferrer" aria-label="Open 199. Maximum Twin Sum of a Linked List (LeetCode 2130) on LeetCode">199. Maximum Twin Sum of a Linked List (LeetCode 2130)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: LeetCode 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> For an even-length linked list, a node and its equally distant node from the other end are twins. Return the largest twin sum.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/maximum-twin-sum-of-a-linked-list.svg" alt="199. Maximum Twin Sum of a Linked List (LeetCode 2130): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [5,4,2,1]</code></p><p><strong>Output:</strong> <code>6</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [4,2,2,3]</code></p><p><strong>Output:</strong> <code>7</code></p></div>
@@ -9031,6 +9174,10 @@
 <article class="problem" id="leaf-similar-trees" data-source-order="200" data-topics="trees dfs" data-study-sets="leetcode-75" data-study-frequency="1" data-difficulty="easy">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/leaf-similar-trees/" target="_blank" rel="noopener noreferrer" aria-label="Open 200. Leaf-Similar Trees (LeetCode 872) on LeetCode">200. Leaf-Similar Trees (LeetCode 872)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: LeetCode 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Two binary trees are leaf-similar when their leaf values, read from left to right, form exactly the same sequence.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/leaf-similar-trees.svg" alt="200. Leaf-Similar Trees (LeetCode 872): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root1 = [3,5,1,6,2,9,8,null,null,7,4], root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8]</code></p><p><strong>Output:</strong> <code>true</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root1 = [1,2,3], root2 = [1,3,2]</code></p><p><strong>Output:</strong> <code>false</code></p></div>
@@ -9068,6 +9215,10 @@
 <article class="problem" id="count-good-nodes-in-binary-tree" data-source-order="201" data-topics="trees dfs" data-study-sets="leetcode-75" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/count-good-nodes-in-binary-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 201. Count Good Nodes in Binary Tree (LeetCode 1448) on LeetCode">201. Count Good Nodes in Binary Tree (LeetCode 1448)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: LeetCode 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> A tree node is good if no earlier node on its root-to-node path has a value greater than it. Count all good nodes.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/count-good-nodes-in-binary-tree.svg" alt="201. Count Good Nodes in Binary Tree (LeetCode 1448): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [3,1,4,3,null,1,5]</code></p><p><strong>Output:</strong> <code>4</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [3,3,null,4,2]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
@@ -9098,6 +9249,10 @@
 <article class="problem" id="path-sum-iii" data-source-order="202" data-topics="trees prefix-sum hash-table" data-study-sets="leetcode-75" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/path-sum-iii/" target="_blank" rel="noopener noreferrer" aria-label="Open 202. Path Sum III (LeetCode 437) on LeetCode">202. Path Sum III (LeetCode 437)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: LeetCode 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Count downward paths in a binary tree whose node values sum to targetSum. A path may start and end at any nodes but must go from parent to child.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/path-sum-iii.svg" alt="202. Path Sum III (LeetCode 437): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [10,5,-3,3,2,null,11,3,-2,null,1], targetSum = 8</code></p><p><strong>Output:</strong> <code>3</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22</code></p><p><strong>Output:</strong> <code>3</code></p></div>
@@ -9134,6 +9289,10 @@
 <article class="problem" id="longest-zigzag-path-in-a-binary-tree" data-source-order="203" data-topics="trees dfs" data-study-sets="leetcode-75" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 203. Longest ZigZag Path in a Binary Tree (LeetCode 1372) on LeetCode">203. Longest ZigZag Path in a Binary Tree (LeetCode 1372)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: LeetCode 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> A ZigZag path alternates between left and right child edges. Return the greatest possible number of edges in such a path.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/longest-zigzag-path-in-a-binary-tree.svg" alt="203. Longest ZigZag Path in a Binary Tree (LeetCode 1372): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [1,null,1,1,1,null,null,1,1,null,1,null,null,null,1]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [1,1,1,null,1,null,null,1,1,null,1]</code></p><p><strong>Output:</strong> <code>4</code></p></div>
@@ -9166,6 +9325,10 @@
 <article class="problem" id="maximum-level-sum-of-a-binary-tree" data-source-order="204" data-topics="trees bfs queue" data-study-sets="leetcode-75" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 204. Maximum Level Sum of a Binary Tree (LeetCode 1161) on LeetCode">204. Maximum Level Sum of a Binary Tree (LeetCode 1161)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: LeetCode 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Return the smallest level number whose node values have the largest sum. The root is at level one.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/maximum-level-sum-of-a-binary-tree.svg" alt="204. Maximum Level Sum of a Binary Tree (LeetCode 1161): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [1,7,0,7,-8,null,null]</code></p><p><strong>Output:</strong> <code>2</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [989,null,10250,98693,-89388,null,null,null,-32127]</code></p><p><strong>Output:</strong> <code>2</code></p></div>
@@ -9208,6 +9371,10 @@
 <article class="problem" id="search-in-a-binary-search-tree" data-source-order="205" data-topics="trees binary-search" data-study-sets="leetcode-75" data-study-frequency="1" data-difficulty="easy">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/search-in-a-binary-search-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 205. Search in a Binary Search Tree (LeetCode 700) on LeetCode">205. Search in a Binary Search Tree (LeetCode 700)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: LeetCode 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Find and return the subtree rooted at the node whose value equals val in a binary search tree, or return null if absent.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/search-in-a-binary-search-tree.svg" alt="205. Search in a Binary Search Tree (LeetCode 700): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [4,2,7,1,3], val = 2</code></p><p><strong>Output:</strong> <code>[2,1,3]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [4,2,7,1,3], val = 5</code></p><p><strong>Output:</strong> <code>null</code></p></div>
@@ -9233,6 +9400,10 @@
 <article class="problem" id="delete-node-in-a-bst" data-source-order="206" data-topics="trees binary-search" data-study-sets="leetcode-75" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/delete-node-in-a-bst/" target="_blank" rel="noopener noreferrer" aria-label="Open 206. Delete Node in a BST (LeetCode 450) on LeetCode">206. Delete Node in a BST (LeetCode 450)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: LeetCode 75" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Delete the node with a given key from a binary search tree and return the resulting root while preserving BST ordering.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/delete-node-in-a-bst.svg" alt="206. Delete Node in a BST (LeetCode 450): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [5,3,6,2,4,null,7], key = 3</code></p><p><strong>Output:</strong> <code>[5,4,6,2,null,null,7]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [5,3,6,2,4,null,7], key = 0</code></p><p><strong>Output:</strong> <code>[5,3,6,2,4,null,7]</code></p></div>
@@ -9848,7 +10019,7 @@
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>citations = [3,0,6,1,5]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>citations = [1,3,1]</code></p><p><strong>Output:</strong> <code>1</code></p></div>
     </div>
-    <p><strong>Approach:</strong> Sort citations and find the first position whose remaining-paper count is no greater than its citation count.</p>
+    <p><strong>Approach 1:</strong> Sort citations and find the first position whose remaining-paper count is no greater than its citation count.</p>
     <pre><code class="language-java"><span class="token-keyword">import</span> <span class="token-variable">java</span>.<span class="token-variable">util</span>.<span class="token-operator">*</span>;
 <span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">HIndex</span> {
     <span class="token-keyword">public</span> <span class="token-type">int</span> <span class="token-method">hIndex</span>(<span class="token-type">int</span>[] <span class="token-variable">citations</span>) {
@@ -10245,7 +10416,7 @@
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 19</code></p><p><strong>Output:</strong> <code>true</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 2</code></p><p><strong>Output:</strong> <code>false</code></p></div>
     </div>
-    <p><strong>Approach:</strong> Remember values already generated; seeing one again proves a cycle.</p>
+    <p><strong>Approach 1:</strong> Remember values already generated; seeing one again proves a cycle.</p>
     <pre><code class="language-java"><span class="token-keyword">import</span> <span class="token-variable">java</span>.<span class="token-variable">util</span>.<span class="token-operator">*</span>;
 <span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">HappyNumber</span> {
     <span class="token-keyword">public</span> <span class="token-type">boolean</span> <span class="token-method">isHappy</span>(<span class="token-type">int</span> <span class="token-variable">n</span>) {
@@ -10419,6 +10590,10 @@
 <article class="problem" id="reverse-linked-list-ii" data-source-order="247" data-topics="linked-lists" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/reverse-linked-list-ii/" target="_blank" rel="noopener noreferrer" aria-label="Open 247. Reverse Linked List II (LeetCode 92) on LeetCode">247. Reverse Linked List II (LeetCode 92)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Reverse the nodes from 1-based position left through right in a singly linked list.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/reverse-linked-list-ii.svg" alt="247. Reverse Linked List II (LeetCode 92): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [1,2,3,4,5], left = 2, right = 4</code></p><p><strong>Output:</strong> <code>[1,4,3,2,5]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [5], left = 1, right = 1</code></p><p><strong>Output:</strong> <code>[5]</code></p></div>
@@ -10454,6 +10629,10 @@
 <article class="problem" id="remove-duplicates-from-sorted-list-ii" data-source-order="248" data-topics="linked-lists" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/" target="_blank" rel="noopener noreferrer" aria-label="Open 248. Remove Duplicates from Sorted List II (LeetCode 82) on LeetCode">248. Remove Duplicates from Sorted List II (LeetCode 82)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Remove every value that occurs more than once in a sorted linked list, leaving only distinct values.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/remove-duplicates-from-sorted-list-ii.svg" alt="248. Remove Duplicates from Sorted List II (LeetCode 82): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [1,2,3,3,4,4,5]</code></p><p><strong>Output:</strong> <code>[1,2,5]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [1,1,1,2,3]</code></p><p><strong>Output:</strong> <code>[2,3]</code></p></div>
@@ -10492,6 +10671,10 @@
 <article class="problem" id="rotate-list" data-source-order="249" data-topics="linked-lists" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/rotate-list/" target="_blank" rel="noopener noreferrer" aria-label="Open 249. Rotate List (LeetCode 61) on LeetCode">249. Rotate List (LeetCode 61)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Rotate a linked list right by k positions.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/rotate-list.svg" alt="249. Rotate List (LeetCode 61): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [1,2,3,4,5], k = 2</code></p><p><strong>Output:</strong> <code>[4,5,1,2,3]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [0,1,2], k = 4</code></p><p><strong>Output:</strong> <code>[2,0,1]</code></p></div>
@@ -10527,6 +10710,10 @@
 <article class="problem" id="partition-list" data-source-order="250" data-topics="linked-lists" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/partition-list/" target="_blank" rel="noopener noreferrer" aria-label="Open 250. Partition List (LeetCode 86) on LeetCode">250. Partition List (LeetCode 86)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Rearrange a linked list so nodes less than x come before nodes at least x, preserving relative order in both groups.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/partition-list.svg" alt="250. Partition List (LeetCode 86): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>head = [1,4,3,2,5,2], x = 3</code></p><p><strong>Output:</strong> <code>[1,2,2,4,3,5]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>head = [2,1], x = 2</code></p><p><strong>Output:</strong> <code>[1,2]</code></p></div>
@@ -10565,6 +10752,10 @@
 <article class="problem" id="construct-binary-tree-from-inorder-and-postorder-traversal" data-source-order="251" data-topics="trees recursion hash-table" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/" target="_blank" rel="noopener noreferrer" aria-label="Open 251. Construct Binary Tree from Inorder and Postorder Traversal (LeetCode 106) on LeetCode">251. Construct Binary Tree from Inorder and Postorder Traversal (LeetCode 106)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Reconstruct a binary tree from its inorder and postorder traversals, whose values are unique.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/construct-binary-tree-from-inorder-and-postorder-traversal.svg" alt="251. Construct Binary Tree from Inorder and Postorder Traversal (LeetCode 106): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>inorder = [9,3,15,20,7], postorder = [9,15,7,20,3]</code></p><p><strong>Output:</strong> <code>[3,9,20,null,null,15,7]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>inorder = [-1], postorder = [-1]</code></p><p><strong>Output:</strong> <code>[-1]</code></p></div>
@@ -10603,11 +10794,15 @@
 <article class="problem" id="populating-next-right-pointers-in-each-node-ii" data-source-order="252" data-topics="trees bfs queue" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/" target="_blank" rel="noopener noreferrer" aria-label="Open 252. Populating Next Right Pointers in Each Node II (LeetCode 117) on LeetCode">252. Populating Next Right Pointers in Each Node II (LeetCode 117)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Set each node’s next pointer to its adjacent node on the same level, or null if it is the level’s last node.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/populating-next-right-pointers-in-each-node-ii.svg" alt="252. Populating Next Right Pointers in Each Node II (LeetCode 117): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [1,2,3,4,5,null,7]</code></p><p><strong>Output:</strong> <code>[1,#,2,3,#,4,5,7,#]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = []</code></p><p><strong>Output:</strong> <code>[]</code></p></div>
     </div>
-    <p><strong>Approach:</strong> Breadth-first traversal exposes each level, so consecutive polled nodes can be linked.</p>
+    <p><strong>Approach 1:</strong> Breadth-first traversal exposes each level, so consecutive polled nodes can be linked.</p>
     <pre><code class="language-java"><span class="token-keyword">import</span> <span class="token-variable">java</span>.<span class="token-variable">util</span>.<span class="token-operator">*</span>;
 <span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">PopulatingNextRightPointersII</span> {
     <span class="token-keyword">static</span> <span class="token-keyword">class</span> <span class="token-type">Node</span> {
@@ -10683,6 +10878,10 @@
 <article class="problem" id="path-sum" data-source-order="253" data-topics="trees dfs" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="easy">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/path-sum/" target="_blank" rel="noopener noreferrer" aria-label="Open 253. Path Sum (LeetCode 112) on LeetCode">253. Path Sum (LeetCode 112)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Return whether a root-to-leaf path has a sum equal to targetSum.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/path-sum.svg" alt="253. Path Sum (LeetCode 112): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22</code></p><p><strong>Output:</strong> <code>true</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [1,2,3], targetSum = 5</code></p><p><strong>Output:</strong> <code>false</code></p></div>
@@ -10709,6 +10908,10 @@
 <article class="problem" id="sum-root-to-leaf-numbers" data-source-order="254" data-topics="trees dfs" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/sum-root-to-leaf-numbers/" target="_blank" rel="noopener noreferrer" aria-label="Open 254. Sum Root to Leaf Numbers (LeetCode 129) on LeetCode">254. Sum Root to Leaf Numbers (LeetCode 129)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Every root-to-leaf path represents a decimal number. Return the sum of all path numbers.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/sum-root-to-leaf-numbers.svg" alt="254. Sum Root to Leaf Numbers (LeetCode 129): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [1,2,3]</code></p><p><strong>Output:</strong> <code>25</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [4,9,0,5,1]</code></p><p><strong>Output:</strong> <code>1026</code></p></div>
@@ -10739,6 +10942,10 @@
 <article class="problem" id="binary-search-tree-iterator" data-source-order="255" data-topics="trees stack design" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/binary-search-tree-iterator/" target="_blank" rel="noopener noreferrer" aria-label="Open 255. Binary Search Tree Iterator (LeetCode 173) on LeetCode">255. Binary Search Tree Iterator (LeetCode 173)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Iterate a BST in ascending order with next() and hasNext().</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/binary-search-tree-iterator.svg" alt="255. Binary Search Tree Iterator (LeetCode 173): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>operations = [&quot;BSTIterator&quot;,&quot;next&quot;,&quot;next&quot;,&quot;hasNext&quot;,&quot;next&quot;,&quot;hasNext&quot;]</code></p><p><strong>Output:</strong> <code>[null,3,7,true,9,true]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>tree = [1]</code></p><p><strong>Output:</strong> <code>next() returns 1</code></p></div>
@@ -10779,6 +10986,10 @@
 <article class="problem" id="count-complete-tree-nodes" data-source-order="256" data-topics="trees binary-search" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/count-complete-tree-nodes/" target="_blank" rel="noopener noreferrer" aria-label="Open 256. Count Complete Tree Nodes (LeetCode 222) on LeetCode">256. Count Complete Tree Nodes (LeetCode 222)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Count nodes in a complete binary tree faster than visiting every node.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/count-complete-tree-nodes.svg" alt="256. Count Complete Tree Nodes (LeetCode 222): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [1,2,3,4,5,6]</code></p><p><strong>Output:</strong> <code>6</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = []</code></p><p><strong>Output:</strong> <code>0</code></p></div>
@@ -10814,6 +11025,10 @@
 <article class="problem" id="average-of-levels-in-binary-tree" data-source-order="257" data-topics="trees bfs queue" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="easy">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/average-of-levels-in-binary-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 257. Average of Levels in Binary Tree (LeetCode 637) on LeetCode">257. Average of Levels in Binary Tree (LeetCode 637)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Return the average value of the nodes on each binary-tree level.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/average-of-levels-in-binary-tree.svg" alt="257. Average of Levels in Binary Tree (LeetCode 637): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [3,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>[3.0,14.5,11.0]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [3,9,20,15,7]</code></p><p><strong>Output:</strong> <code>[3.0,14.5,11.0]</code></p></div>
@@ -10853,6 +11068,10 @@
 <article class="problem" id="binary-tree-zigzag-level-order-traversal" data-source-order="258" data-topics="trees bfs queue" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="medium">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/" target="_blank" rel="noopener noreferrer" aria-label="Open 258. Binary Tree Zigzag Level Order Traversal (LeetCode 103) on LeetCode">258. Binary Tree Zigzag Level Order Traversal (LeetCode 103)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--medium" title="Official LeetCode difficulty">Medium</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Return tree levels from left to right, then right to left, alternating for every level.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/binary-tree-zigzag-level-order-traversal.svg" alt="258. Binary Tree Zigzag Level Order Traversal (LeetCode 103): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [3,9,20,null,null,15,7]</code></p><p><strong>Output:</strong> <code>[[3],[20,9],[15,7]]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [1]</code></p><p><strong>Output:</strong> <code>[[1]]</code></p></div>
@@ -10895,6 +11114,10 @@
 <article class="problem" id="minimum-absolute-difference-in-bst" data-source-order="259" data-topics="trees dfs" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="easy">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/minimum-absolute-difference-in-bst/" target="_blank" rel="noopener noreferrer" aria-label="Open 259. Minimum Absolute Difference in BST (LeetCode 530) on LeetCode">259. Minimum Absolute Difference in BST (LeetCode 530)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Find the smallest absolute difference between values of any two nodes in a BST.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/minimum-absolute-difference-in-bst.svg" alt="259. Minimum Absolute Difference in BST (LeetCode 530): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>root = [4,2,6,1,3]</code></p><p><strong>Output:</strong> <code>1</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>root = [1,0,48,null,null,12,49]</code></p><p><strong>Output:</strong> <code>1</code></p></div>
@@ -11181,6 +11404,10 @@
 <article class="problem" id="convert-sorted-array-to-binary-search-tree" data-source-order="267" data-topics="trees recursion arrays" data-study-sets="top-interview-150" data-study-frequency="1" data-difficulty="easy">
     <h3 class="problem-title"><a class="problem-title-link" href="https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/" target="_blank" rel="noopener noreferrer" aria-label="Open 267. Convert Sorted Array to Binary Search Tree (LeetCode 108) on LeetCode">267. Convert Sorted Array to Binary Search Tree (LeetCode 108)</a> <span class="study-frequency study-frequency--1" title="Appears in 1 curated study set: Top Interview 150" aria-label="Appears in 1 curated study set">1</span> <span class="leetcode-difficulty leetcode-difficulty--easy" title="Official LeetCode difficulty">Easy</span></h3>
     <div class="problem-summary"><strong>Problem:</strong> Convert a sorted integer array into a height-balanced BST.</div>
+                <figure class="source-visual generated-visual example-visual">
+                    <img src="images/examples/convert-sorted-array-to-binary-search-tree.svg" alt="267. Convert Sorted Array to Binary Search Tree (LeetCode 108): supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
+                    <figcaption>Both supplied examples shown as input → expected output.</figcaption>
+                </figure>
     <div class="examples">
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [-10,-3,0,5,9]</code></p><p><strong>Output:</strong> <code>[0,-3,9,-10,null,5]</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>nums = [1,3]</code></p><p><strong>Output:</strong> <code>[3,1] or [1,null,3]</code></p></div>
@@ -11218,7 +11445,7 @@
         <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>grid = [[0,1],[1,0]]</code></p><p><strong>Output:</strong> <code>non-leaf root with four leaf children</code></p></div>
         <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>grid = [[1,1],[1,1]]</code></p><p><strong>Output:</strong> <code>leaf(true)</code></p></div>
     </div>
-    <p><strong>Approach:</strong> Recursively test a region for uniformity; only non-uniform regions are divided.</p>
+    <p><strong>Approach 1:</strong> Recursively test a region for uniformity; only non-uniform regions are divided.</p>
     <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">ConstructQuadTree</span> {
     <span class="token-keyword">static</span> <span class="token-keyword">class</span> <span class="token-type">Node</span> {
         <span class="token-type">boolean</span> <span class="token-variable">val</span>,<span class="token-variable">isLeaf</span>;
