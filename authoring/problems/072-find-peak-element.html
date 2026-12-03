@@ -1,0 +1,48 @@
+<article class="problem" id="find-peak-element" data-source-order="72">
+                <h3>72. Find Peak Element</h3><div class="problem-summary"><strong>Problem:</strong> Return the index of any value strictly larger than its neighbours.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,1]</code></p><p><strong>Output:</strong> <code>2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,1,3,5,6,4]</code></p><p><strong>Output:</strong> <code>5</code></p></div></div>
+                <p><strong>Approach:</strong> Although the problem requests logarithmic time, the document’s code scans while tracking the greatest value seen and returns at the first descent.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">FindPeakElement</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">3</span>, <span class="token-number">1</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">FindPeakElement</span>().<span class="token-method">findPeakElement</span>(numbers));
+    }
+    <span class="token-keyword">public int</span> <span class="token-method">findPeakElement</span>(<span class="token-type">int</span>[] numbers) {
+        <span class="token-keyword">if</span> (numbers.length &lt; <span class="token-number">2</span>) <span class="token-keyword">return</span> <span class="token-number">0</span>;
+        <span class="token-type">int</span> maximumIndex = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">1</span>; i &lt; numbers.length; i++) {
+            <span class="token-keyword">if</span> (numbers[i] &gt; numbers[maximumIndex]) maximumIndex = i;
+            <span class="token-keyword">if</span> (numbers[i] &lt; numbers[maximumIndex]) <span class="token-keyword">return</span> maximumIndex;
+        }
+        <span class="token-keyword">return</span> maximumIndex;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source has a single forward loop that can scan the entire array.</p><p><strong>Space:</strong> It retains only the current index and the best index.</p></div>
+    <p><strong>Approach 2:</strong> Binary search the rising slope. If the middle value is greater than its next neighbour, a peak lies at the middle or to its left; otherwise it lies to the right.</p>
+    <pre><code class="language-java">public class FindPeakElementBinarySearch {
+    public static void main(String[] args) {
+        int[] numbers = {1, 2, 3, 1};
+        System.out.println(findPeakElement(numbers));
+    }
+
+    public static int findPeakElement(int[] numbers) {
+        if (numbers == null || numbers.length == 0) {
+            return -1;
+        }
+
+        int left = 0;
+        int right = numbers.length - 1;
+        while (left &lt; right) {
+            int middle = left + (right - left) / 2;
+            if (numbers[middle] &gt; numbers[middle + 1]) {
+                right = middle;
+            } else {
+                left = middle + 1;
+            }
+        }
+        return left;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(log n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each comparison discards half of the remaining search interval.</p><p><strong>Space:</strong> The search stores only two boundaries and one middle index.</p></div>
+</article>

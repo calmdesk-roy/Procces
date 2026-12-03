@@ -1,0 +1,78 @@
+<article class="problem" id="median-two-sorted-arrays" data-source-order="131">
+                <h3>131. Median of Two Sorted Arrays</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the median value of two individually sorted arrays.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,3], [2]</code></p><p><strong>Output:</strong> <code>2.0</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2], [3,4]</code></p><p><strong>Output:</strong> <code>2.5</code></p></div></div>
+                <p><strong>Approach:</strong> The source partially merges the arrays only until it reaches the middle, retaining the two most recently selected values for an even total length.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">MedianTwoSortedArrays</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] first = {<span class="token-number">1</span>, <span class="token-number">2</span>};
+        <span class="token-type">int</span>[] second = {<span class="token-number">3</span>, <span class="token-number">4</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">MedianTwoSortedArrays</span>().<span class="token-method">findMedianSortedArrays</span>(first, second));
+    }
+
+    <span class="token-keyword">public double</span> <span class="token-method">findMedianSortedArrays</span>(<span class="token-type">int</span>[] first, <span class="token-type">int</span>[] second) {
+        <span class="token-type">int</span> firstIndex = <span class="token-number">0</span>;
+        <span class="token-type">int</span> secondIndex = <span class="token-number">0</span>;
+        <span class="token-type">int</span> previousMedian = <span class="token-number">0</span>;
+        <span class="token-type">int</span> currentMedian = <span class="token-number">0</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt;= (first.length + second.length) / <span class="token-number">2</span>; i++) {
+            previousMedian = currentMedian;
+            <span class="token-keyword">if</span> (firstIndex == first.length) {
+                currentMedian = second[secondIndex++];
+            } <span class="token-keyword">else if</span> (secondIndex == second.length) {
+                currentMedian = first[firstIndex++];
+            } <span class="token-keyword">else if</span> (first[firstIndex] &lt; second[secondIndex]) {
+                currentMedian = first[firstIndex++];
+            } <span class="token-keyword">else</span> {
+                currentMedian = second[secondIndex++];
+            }
+        }
+        <span class="token-keyword">if</span> ((first.length + second.length) % <span class="token-number">2</span> == <span class="token-number">0</span>) <span class="token-keyword">return</span> (<span class="token-type">float</span>) (previousMedian + currentMedian) / <span class="token-number">2</span>;
+        <span class="token-keyword">return</span> currentMedian;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(m + n)</span><span><strong>Space</strong>O(1)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source advances pointers through at most half of the combined arrays, which is linear in m + n in the worst case.</p><p><strong>Space:</strong> It keeps two indices and two median candidates without building a merged array.</p></div>
+    <p><strong>Approach 2:</strong> Binary-search a partition in the shorter array. The correct partition has every left-side value no greater than every right-side value.</p>
+    <pre><code class="language-java">public class MedianTwoSortedArraysBinarySearch {
+    public static void main(String[] args) {
+        int[] first = {1, 2};
+        int[] second = {3, 4};
+        System.out.println(findMedianSortedArrays(first, second));
+    }
+
+    public static double findMedianSortedArrays(int[] first, int[] second) {
+        if (first.length &gt; second.length) {
+            return findMedianSortedArrays(second, first);
+        }
+
+        int firstLength = first.length;
+        int secondLength = second.length;
+        int left = 0;
+        int right = firstLength;
+        while (left &lt;= right) {
+            int firstCut = left + (right - left) / 2;
+            int secondCut = (firstLength + secondLength + 1) / 2 - firstCut;
+
+            int firstLeft = firstCut == 0 ? Integer.MIN_VALUE : first[firstCut - 1];
+            int firstRight = firstCut == firstLength ? Integer.MAX_VALUE : first[firstCut];
+            int secondLeft = secondCut == 0 ? Integer.MIN_VALUE : second[secondCut - 1];
+            int secondRight = secondCut == secondLength ? Integer.MAX_VALUE : second[secondCut];
+
+            if (firstLeft &lt;= secondRight &amp;&amp; secondLeft &lt;= firstRight) {
+                if ((firstLength + secondLength) % 2 == 1) {
+                    return Math.max(firstLeft, secondLeft);
+                }
+                return ((long) Math.max(firstLeft, secondLeft) + Math.min(firstRight, secondRight)) / 2.0;
+            }
+            if (firstLeft &gt; secondRight) {
+                right = firstCut - 1;
+            } else {
+                left = firstCut + 1;
+            }
+        }
+        throw new IllegalArgumentException("The inputs must be sorted arrays.");
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(log min(m,n))</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Binary search halves only the shorter array’s partition range.</p><p><strong>Space:</strong> The partition uses a fixed number of indices and boundary values.</p></div>
+</article>

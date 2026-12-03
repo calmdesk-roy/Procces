@@ -1,0 +1,19 @@
+<article class="problem" id="surrounded-regions" data-source-order="260" data-topics="matrices dfs">
+    <h3>260. Surrounded Regions (LeetCode 130)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Replace every O fully surrounded by X with X; O cells connected to the boundary must remain.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>board = [[&quot;X&quot;,&quot;X&quot;,&quot;X&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;O&quot;,&quot;O&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;X&quot;,&quot;O&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;O&quot;,&quot;X&quot;,&quot;X&quot;]]</code></p><p><strong>Output:</strong> <code>[[&quot;X&quot;,&quot;X&quot;,&quot;X&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;X&quot;,&quot;X&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;X&quot;,&quot;X&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;O&quot;,&quot;X&quot;,&quot;X&quot;]]</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>board = [[&quot;X&quot;]]</code></p><p><strong>Output:</strong> <code>[[&quot;X&quot;]]</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Mark boundary-connected O cells first. All unmarked O cells are enclosed and can be flipped.</p>
+    <figure class="problem-figure">
+        <img src="images/surrounded-regions.svg" alt="A board showing boundary-connected O cells preserved in green and enclosed O cells flipped to X in red." loading="lazy">
+        <figcaption>Only O cells unreachable from every border flip to X.</figcaption>
+    </figure>
+    <pre><code class="language-java">public class SurroundedRegions {
+    public void solve(char[][] board){int m=board.length,n=board[0].length; for(int row=0;row&lt;m;row++){mark(board,row,0);mark(board,row,n-1);} for(int col=0;col&lt;n;col++){mark(board,0,col);mark(board,m-1,col);} for(int row=0;row&lt;m;row++)for(int col=0;col&lt;n;col++)board[row][col]=board[row][col]=='#'?'O':'X';}
+    private void mark(char[][] b,int row,int col){if(row&lt;0||col&lt;0||row==b.length||col==b[0].length||b[row][col]!='O')return; b[row][col]='#';mark(b,row+1,col);mark(b,row-1,col);mark(b,row,col+1);mark(b,row,col-1);}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(mn)</span><span><strong>Space</strong>O(mn)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each board cell is marked or flipped at most once.</p><p><strong>Space:</strong> DFS recursion can span all open cells in the worst case.</p></div>
+</article>

@@ -1,0 +1,49 @@
+<article class="problem" id="h-index" data-source-order="229" data-topics="arrays sorting">
+    <h3>229. H-Index (LeetCode 274)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given citation counts, return the greatest h such that at least h papers have at least h citations.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>citations = [3,0,6,1,5]</code></p><p><strong>Output:</strong> <code>3</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>citations = [1,3,1]</code></p><p><strong>Output:</strong> <code>1</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Sort citations and find the first position whose remaining-paper count is no greater than its citation count.</p>
+    <pre><code class="language-java">import java.util.*;
+
+public class HIndex {
+    public int hIndex(int[] citations) {
+        Arrays.sort(citations);
+        for (int i = 0; i &lt; citations.length; i++) {
+            int papers = citations.length - i;
+            if (citations[i] &gt;= papers) return papers;
+        }
+        return 0;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n log n)</span><span><strong>Space</strong>O(log n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Sorting the citation counts dominates the final scan.</p><p><strong>Space:</strong> Primitive-array sorting requires logarithmic stack space.</p></div>
+    <p><strong>Approach 2:</strong> Count citations in buckets capped at n. A paper with more than n citations has the same effect on the h-index as exactly n citations.</p>
+    <pre><code class="language-java">public class HIndexBuckets {
+    public static void main(String[] args) {
+        int[] citations = {3, 0, 6, 1, 5};
+        System.out.println(hIndex(citations));
+    }
+
+    public static int hIndex(int[] citations) {
+        int paperCount = citations.length;
+        int[] frequency = new int[paperCount + 1];
+        for (int citation : citations) {
+            frequency[Math.min(citation, paperCount)]++;
+        }
+
+        int papersAtLeastThisCited = 0;
+        for (int h = paperCount; h &gt;= 0; h--) {
+            papersAtLeastThisCited += frequency[h];
+            if (papersAtLeastThisCited &gt;= h) {
+                return h;
+            }
+        }
+        return 0;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> One pass fills n buckets and one reverse pass finds the greatest feasible h.</p><p><strong>Space:</strong> The bucket array has one position for every possible h value from 0 through n.</p></div>
+</article>

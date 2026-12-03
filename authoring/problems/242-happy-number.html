@@ -1,0 +1,44 @@
+<article class="problem" id="happy-number" data-source-order="242" data-topics="math hash-table">
+    <h3>242. Happy Number (LeetCode 202)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Repeatedly replace a positive number by the sum of squared digits and decide whether the process reaches one.</div>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 19</code></p><p><strong>Output:</strong> <code>true</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 2</code></p><p><strong>Output:</strong> <code>false</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Remember values already generated; seeing one again proves a cycle.</p>
+    <pre><code class="language-java">import java.util.*;
+public class HappyNumber {
+    public boolean isHappy(int n) { Set&lt;Integer&gt; seen = new HashSet&lt;&gt;(); while (n != 1 &amp;&amp; seen.add(n)) n = next(n); return n == 1; }
+    private int next(int value) { int sum = 0; while (value &gt; 0) { int digit = value % 10; sum += digit * digit; value /= 10; } return sum; }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(log n) expected</span><span><strong>Space</strong>O(log n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each state processes its digits and the sequence quickly reaches one or a repeated state.</p><p><strong>Space:</strong> The set keeps generated states until termination.</p></div>
+    <p><strong>Approach 2:</strong> Apply Floyd’s slow-and-fast-pointer cycle detection to the generated numbers. A non-happy number eventually enters a cycle that cannot include 1.</p>
+    <pre><code class="language-java">public class HappyNumberFloyd {
+    public static void main(String[] args) {
+        System.out.println(isHappy(19));
+    }
+
+    public static boolean isHappy(int number) {
+        int slow = number;
+        int fast = next(number);
+        while (fast != 1 &amp;&amp; slow != fast) {
+            slow = next(slow);
+            fast = next(next(fast));
+        }
+        return fast == 1;
+    }
+
+    private static int next(int value) {
+        int sum = 0;
+        while (value &gt; 0) {
+            int digit = value % 10;
+            sum += digit * digit;
+            value /= 10;
+        }
+        return sum;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(log n) expected</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each generated value has at most the digits of the original number, and the sequence quickly reaches 1 or a bounded cycle.</p><p><strong>Space:</strong> The two moving values and digit accumulator replace the visited-value set.</p></div>
+</article>

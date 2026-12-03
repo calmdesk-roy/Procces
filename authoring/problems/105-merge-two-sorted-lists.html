@@ -1,0 +1,105 @@
+<article class="problem" id="merge-two-sorted-lists" data-source-order="105">
+                <h3>105. Merge Two Sorted Lists</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Merge two sorted linked lists by reusing their existing nodes.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,4], [1,3,4]</code></p><p><strong>Output:</strong> <code>[1,1,2,3,4,4]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[], [0]</code></p><p><strong>Output:</strong> <code>[0]</code></p></div></div>
+                <figure class="source-visual"><img src="images/image37.jpg" alt="Two sorted linked lists being merged into one sorted list"><figcaption>Source visual: nodes are selected in sorted order from the two input lists.</figcaption></figure>
+                <p><strong>Approach:</strong> The source recursively selects the smaller head node and connects its <code>next</code> pointer to the result of merging the remaining lists.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">MergeTwoSortedLists</span> {
+    <span class="token-keyword">static class</span> <span class="token-type">ListNode</span> {
+        <span class="token-type">int</span> value;
+        <span class="token-type">ListNode</span> next;
+        <span class="token-type">ListNode</span>(<span class="token-type">int</span> value) { <span class="token-keyword">this</span>.value = value; }
+    }
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">ListNode</span> first = <span class="token-method">fromValues</span>(<span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">4</span>);
+        <span class="token-type">ListNode</span> second = <span class="token-method">fromValues</span>(<span class="token-number">1</span>, <span class="token-number">3</span>, <span class="token-number">4</span>);
+        <span class="token-method">printList</span>(<span class="token-keyword">new</span> <span class="token-type">MergeTwoSortedLists</span>().<span class="token-method">mergeTwoLists</span>(first, second));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">ListNode</span> <span class="token-method">mergeTwoLists</span>(<span class="token-type">ListNode</span> first, <span class="token-type">ListNode</span> second) {
+        <span class="token-keyword">if</span> (first == <span class="token-keyword">null</span>) <span class="token-keyword">return</span> second;
+        <span class="token-keyword">if</span> (second == <span class="token-keyword">null</span>) <span class="token-keyword">return</span> first;
+        <span class="token-keyword">if</span> (first.value &lt; second.value) {
+            first.next = <span class="token-method">mergeTwoLists</span>(first.next, second);
+            <span class="token-keyword">return</span> first;
+        } <span class="token-keyword">else</span> {
+            second.next = <span class="token-method">mergeTwoLists</span>(first, second.next);
+            <span class="token-keyword">return</span> second;
+        }
+    }
+
+    <span class="token-keyword">static</span> <span class="token-type">ListNode</span> <span class="token-method">fromValues</span>(<span class="token-type">int</span>... values) {
+        <span class="token-type">ListNode</span> dummy = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(<span class="token-number">0</span>);
+        <span class="token-type">ListNode</span> current = dummy;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> value : values) {
+            current.next = <span class="token-keyword">new</span> <span class="token-type">ListNode</span>(value);
+            current = current.next;
+        }
+        <span class="token-keyword">return</span> dummy.next;
+    }
+
+    <span class="token-keyword">static void</span> <span class="token-method">printList</span>(<span class="token-type">ListNode</span> node) {
+        <span class="token-keyword">while</span> (node != <span class="token-keyword">null</span>) {
+            System.out.<span class="token-method">print</span>(node.value + <span class="token-string">" "</span>);
+            node = node.next;
+        }
+        System.out.<span class="token-method">println</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(m + n)</span><span><strong>Space</strong>O(m + n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Each recursive call attaches one head node, so every node from both lists is considered once.</p><p><strong>Space:</strong> The source’s recursion stack can grow to the combined list length; it reuses the list nodes themselves.</p></div>
+    <p><strong>Approach 2:</strong> Iteratively connect the smaller current node to a dummy tail. This keeps the same merge order without recursive call-stack growth.</p>
+    <pre><code class="language-java">public class MergeTwoSortedListsIterative {
+    static class ListNode {
+        int value;
+        ListNode next;
+
+        ListNode(int value) {
+            this.value = value;
+        }
+    }
+
+    public static void main(String[] args) {
+        ListNode first = fromValues(1, 2, 4);
+        ListNode second = fromValues(1, 3, 4);
+        printList(mergeTwoLists(first, second));
+    }
+
+    public static ListNode mergeTwoLists(ListNode first, ListNode second) {
+        ListNode dummy = new ListNode(0);
+        ListNode tail = dummy;
+        while (first != null &amp;&amp; second != null) {
+            if (first.value &lt;= second.value) {
+                tail.next = first;
+                first = first.next;
+            } else {
+                tail.next = second;
+                second = second.next;
+            }
+            tail = tail.next;
+        }
+        tail.next = first != null ? first : second;
+        return dummy.next;
+    }
+
+    private static ListNode fromValues(int... values) {
+        ListNode dummy = new ListNode(0);
+        ListNode tail = dummy;
+        for (int value : values) {
+            tail.next = new ListNode(value);
+            tail = tail.next;
+        }
+        return dummy.next;
+    }
+
+    private static void printList(ListNode node) {
+        while (node != null) {
+            System.out.print(node.value + " ");
+            node = node.next;
+        }
+        System.out.println();
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(m + n)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Each node from the two input lists is attached at most once.</p><p><strong>Space:</strong> The dummy node and tail reference are constant; existing nodes are reused.</p></div>
+</article>

@@ -1,0 +1,71 @@
+<article class="problem" id="fibonacci-series" data-source-order="9">
+                <h3>9. Fibonacci Series</h3>
+                <div class="problem-summary">
+                    <strong>Problem:</strong> Print the first <code>n</code> values of the Fibonacci sequence, starting with <code>0, 1</code>. The document’s runnable example uses <code>n = 10</code> and an <code>int</code> array.
+                </div>
+                <div class="examples">
+                    <div class="example">
+                        <strong>Example 1</strong>
+                        <p><strong>Input:</strong> <code>10</code></p>
+                        <p><strong>Output:</strong> <code>0 1 1 2 3 5 8 13 21 34</code></p>
+                    </div>
+                    <div class="example">
+                        <strong>Example 2</strong>
+                        <p><strong>Input:</strong> <code>7</code></p>
+                        <p><strong>Output:</strong> <code>0 1 1 2 3 5 8</code></p>
+                    </div>
+                </div>
+                <p><strong>Approach:</strong> The source stores terms in an array, prints the first two, then fills and prints every remaining value as the sum of the preceding two.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">FibonaaciSeries</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">int</span> <span class="token-variable">totalNumber</span> = <span class="token-number">10</span>;
+        <span class="token-method">fibo</span>(<span class="token-variable">totalNumber</span>);
+    }
+
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">fibo</span>(<span class="token-type">int</span> <span class="token-variable">n</span>) {
+        <span class="token-type">int</span>[] <span class="token-variable">terms</span> = <span class="token-keyword">new</span> <span class="token-type">int</span>[<span class="token-variable">n</span>];
+        <span class="token-variable">terms</span>[<span class="token-number">0</span>] = <span class="token-number">0</span>;
+        <span class="token-variable">terms</span>[<span class="token-number">1</span>] = <span class="token-number">1</span>;
+        System.out.<span class="token-method">print</span>(<span class="token-variable">terms</span>[<span class="token-number">0</span>] + <span class="token-string">" "</span> + <span class="token-variable">terms</span>[<span class="token-number">1</span>] + <span class="token-string">" "</span>);
+
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">2</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">n</span>; <span class="token-variable">i</span>++) {
+            <span class="token-variable">terms</span>[<span class="token-variable">i</span>] = <span class="token-variable">terms</span>[<span class="token-variable">i</span> - <span class="token-number">1</span>] + <span class="token-variable">terms</span>[<span class="token-variable">i</span> - <span class="token-number">2</span>];
+            System.out.<span class="token-method">print</span>(<span class="token-variable">terms</span>[<span class="token-variable">i</span>] + <span class="token-string">" "</span>);
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason">
+                    <p><strong>Time:</strong> After the two initial values, the loop calculates each remaining term once. The number of additions is proportional to n.</p>
+                    <p><strong>Space:</strong> The array stores n Fibonacci values; the other variables use constant space.</p>
+                </div>
+                <p><strong>Approach 2:</strong> Retain only the two most recent terms. This prints the same sequence while avoiding an array, and handles zero or one requested term.</p>
+                <pre><code class="language-java">public class FibonacciSeriesConstantSpace {
+    public static void main(String[] args) {
+        printFibonacci(10);
+    }
+
+    public static void printFibonacci(int count) {
+        if (count &lt;= 0) {
+            return;
+        }
+
+        int previous = 0;
+        System.out.print(previous);
+        if (count == 1) {
+            return;
+        }
+
+        int current = 1;
+        System.out.print(" " + current);
+        for (int i = 2; i &lt; count; i++) {
+            int next = previous + current;
+            System.out.print(" " + next);
+            previous = current;
+            current = next;
+        }
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> It computes and prints one term for every requested position.</p><p><strong>Space:</strong> Apart from the printed output, only <code>previous</code>, <code>current</code>, and <code>next</code> are kept.</p></div>
+            </article>

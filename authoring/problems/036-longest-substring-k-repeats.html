@@ -1,0 +1,74 @@
+<article class="problem" id="longest-substring-k-repeats" data-source-order="36">
+                <h3>36. Longest Substring with At Least K Repeating Characters</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Find the longest substring in which every character occurs at least <code>k</code> times.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = "aaabb", k = 3</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = "ababbc", k = 2</code></p><p><strong>Output:</strong> <code>5</code></p></div></div>
+                <p><strong>Approach:</strong> The source counts the current string. Any character occurring fewer than k times cannot belong to a valid answer, so the solution splits around it and solves the pieces recursively.</p>
+                <pre><code class="language-java"><span class="token-keyword">public</span> <span class="token-keyword">class</span> <span class="token-type">LongestSubstringKRepeats</span> {
+    <span class="token-keyword">public</span> <span class="token-keyword">static</span> <span class="token-keyword">void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] <span class="token-variable">args</span>) {
+        <span class="token-type">LongestSubstringKRepeats</span> <span class="token-variable">solution</span> = <span class="token-keyword">new</span> <span class="token-type">LongestSubstringKRepeats</span>();
+        System.out.<span class="token-method">println</span>(<span class="token-variable">solution</span>.<span class="token-method">longestSubstring</span>(<span class="token-string">"aaabb"</span>, <span class="token-number">3</span>));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">int</span> <span class="token-method">longestSubstring</span>(<span class="token-type">String</span> <span class="token-variable">text</span>, <span class="token-type">int</span> <span class="token-variable">k</span>) {
+        <span class="token-keyword">if</span> (<span class="token-variable">text</span>.<span class="token-method">length</span>() &lt; <span class="token-variable">k</span>) <span class="token-keyword">return</span> <span class="token-number">0</span>;
+        <span class="token-type">int</span>[] <span class="token-variable">counts</span> = <span class="token-keyword">new</span> <span class="token-type">int</span>[<span class="token-number">26</span>];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">0</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">text</span>.<span class="token-method">length</span>(); <span class="token-variable">i</span>++) <span class="token-variable">counts</span>[<span class="token-variable">text</span>.<span class="token-method">charAt</span>(<span class="token-variable">i</span>) - <span class="token-string">'a'</span>]++;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> <span class="token-variable">i</span> = <span class="token-number">0</span>; <span class="token-variable">i</span> &lt; <span class="token-variable">text</span>.<span class="token-method">length</span>(); <span class="token-variable">i</span>++) {
+            <span class="token-keyword">if</span> (<span class="token-variable">counts</span>[<span class="token-variable">text</span>.<span class="token-method">charAt</span>(<span class="token-variable">i</span>) - <span class="token-string">'a'</span>] &gt;= <span class="token-variable">k</span>) <span class="token-keyword">continue</span>;
+            <span class="token-type">int</span> <span class="token-variable">next</span> = <span class="token-variable">i</span> + <span class="token-number">1</span>;
+            <span class="token-keyword">while</span> (<span class="token-variable">next</span> &lt; <span class="token-variable">text</span>.<span class="token-method">length</span>() &amp;&amp; <span class="token-variable">counts</span>[<span class="token-variable">text</span>.<span class="token-method">charAt</span>(<span class="token-variable">next</span>) - <span class="token-string">'a'</span>] &lt; <span class="token-variable">k</span>) <span class="token-variable">next</span>++;
+            <span class="token-keyword">return</span> <span class="token-type">Math</span>.<span class="token-method">max</span>(<span class="token-method">longestSubstring</span>(<span class="token-variable">text</span>.<span class="token-method">substring</span>(<span class="token-number">0</span>, <span class="token-variable">i</span>), <span class="token-variable">k</span>), <span class="token-method">longestSubstring</span>(<span class="token-variable">text</span>.<span class="token-method">substring</span>(<span class="token-variable">next</span>), <span class="token-variable">k</span>));
+        }
+        <span class="token-keyword">return</span> <span class="token-variable">text</span>.<span class="token-method">length</span>();
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Repeated splitting and substring creation can rescan characters across recursive calls, giving O(n²) in the worst case.</p><p><strong>Space:</strong> Recursive calls and substring objects can retain O(n) data along a call path.</p></div>
+                <p><strong>Approach 2:</strong> For lowercase English input, use a sliding window for every possible number of distinct letters (1 through 26). A window is valid when all of its distinct letters occur at least <code>k</code> times.</p>
+                <pre><code class="language-java">public class LongestSubstringKRepeatsSlidingWindow {
+    public static void main(String[] args) {
+        System.out.println(longestSubstring("ababbc", 2));
+    }
+
+    public static int longestSubstring(String text, int k) {
+        if (k &lt;= 1) {
+            return text.length();
+        }
+
+        int bestLength = 0;
+        for (int targetUnique = 1; targetUnique &lt;= 26; targetUnique++) {
+            int[] frequency = new int[26];
+            int left = 0;
+            int unique = 0;
+            int atLeastK = 0;
+
+            for (int right = 0; right &lt; text.length(); right++) {
+                int letter = text.charAt(right) - 'a';
+                if (frequency[letter]++ == 0) {
+                    unique++;
+                }
+                if (frequency[letter] == k) {
+                    atLeastK++;
+                }
+
+                while (unique &gt; targetUnique) {
+                    int leftLetter = text.charAt(left++) - 'a';
+                    if (frequency[leftLetter] == k) {
+                        atLeastK--;
+                    }
+                    if (--frequency[leftLetter] == 0) {
+                        unique--;
+                    }
+                }
+
+                if (unique == targetUnique &amp;&amp; unique == atLeastK) {
+                    bestLength = Math.max(bestLength, right - left + 1);
+                }
+            }
+        }
+        return bestLength;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(1)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> There are 26 fixed target counts; for each, both window pointers move across the string at most once, giving O(26n) = O(n).</p><p><strong>Space:</strong> The 26-slot frequency array and counters are fixed-size for lowercase English letters.</p></div>
+            </article>

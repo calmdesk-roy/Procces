@@ -1,0 +1,98 @@
+<article class="problem" id="word-search" data-source-order="122">
+                <h3>122. Word Search</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Determine whether a word can be formed by horizontally or vertically adjacent board cells without reusing a cell.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>board = [[A,B,C,E],[S,F,C,S],[A,D,E,E]], word = "ABCCED"</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> same board, <code>word = "SEE"</code></p><p><strong>Output:</strong> <code>true</code></p></div></div>
+                <figure class="source-visual"><img src="images/image34.jpg" alt="Word search grid with the ABCCED path highlighted"><figcaption>Source visual: adjacent highlighted cells spell the requested word.</figcaption></figure>
+                <p><strong>Approach:</strong> The source tries every matching first cell, then recursively explores four directions while a separate visited matrix prevents the current path from reusing a cell.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">WordSearch</span> {
+    <span class="token-keyword">static boolean</span>[][] visited;
+
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">char</span>[][] board = {
+            {<span class="token-string">'A'</span>, <span class="token-string">'B'</span>, <span class="token-string">'C'</span>, <span class="token-string">'E'</span>},
+            {<span class="token-string">'S'</span>, <span class="token-string">'F'</span>, <span class="token-string">'C'</span>, <span class="token-string">'S'</span>},
+            {<span class="token-string">'A'</span>, <span class="token-string">'D'</span>, <span class="token-string">'E'</span>, <span class="token-string">'E'</span>}
+        };
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">WordSearch</span>().<span class="token-method">exist</span>(board, <span class="token-string">"ABCCED"</span>));
+    }
+
+    <span class="token-keyword">public boolean</span> <span class="token-method">exist</span>(<span class="token-type">char</span>[][] board, <span class="token-type">String</span> word) {
+        visited = <span class="token-keyword">new boolean</span>[board.length][board[<span class="token-number">0</span>].length];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">0</span>; row &lt; board.length; row++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">0</span>; column &lt; board[row].length; column++) {
+                <span class="token-keyword">if</span> (word.<span class="token-method">charAt</span>(<span class="token-number">0</span>) == board[row][column] &amp;&amp; <span class="token-method">search</span>(board, word, row, column, <span class="token-number">0</span>)) <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+            }
+        }
+        <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+    }
+
+    <span class="token-keyword">private boolean</span> <span class="token-method">search</span>(<span class="token-type">char</span>[][] board, <span class="token-type">String</span> word, <span class="token-type">int</span> row, <span class="token-type">int</span> column, <span class="token-type">int</span> i) {
+        <span class="token-keyword">if</span> (i == word.<span class="token-method">length</span>()) <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+        <span class="token-keyword">if</span> (
+            row &gt;= board.length || row &lt; <span class="token-number">0</span> ||
+            column &gt;= board[row].length || column &lt; <span class="token-number">0</span> ||
+            board[row][column] != word.<span class="token-method">charAt</span>(i) || visited[row][column]
+        ) {
+            <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+        }
+
+        visited[row][column] = <span class="token-keyword">true</span>;
+        <span class="token-keyword">if</span> (
+            <span class="token-method">search</span>(board, word, row - <span class="token-number">1</span>, column, i + <span class="token-number">1</span>) ||
+            <span class="token-method">search</span>(board, word, row + <span class="token-number">1</span>, column, i + <span class="token-number">1</span>) ||
+            <span class="token-method">search</span>(board, word, row, column - <span class="token-number">1</span>, i + <span class="token-number">1</span>) ||
+            <span class="token-method">search</span>(board, word, row, column + <span class="token-number">1</span>, i + <span class="token-number">1</span>)
+        ) {
+            <span class="token-keyword">return</span> <span class="token-keyword">true</span>;
+        }
+        visited[row][column] = <span class="token-keyword">false</span>;
+        <span class="token-keyword">return</span> <span class="token-keyword">false</span>;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(mn × 4ˡ)</span><span><strong>Space</strong>O(mn + l)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source may start from each of m × n cells and branch to up to four neighbours for each of l word characters.</p><p><strong>Space:</strong> It allocates an m × n visited matrix, and recursive calls can be as deep as the word length l.</p></div>
+    <p><strong>Approach 2:</strong> Mark the current board cell temporarily while exploring, then restore it during backtracking. This replaces the separate m by n visited matrix.</p>
+    <pre><code class="language-java">public class WordSearchInPlace {
+    public static void main(String[] args) {
+        char[][] board = {
+            {'A', 'B', 'C', 'E'},
+            {'S', 'F', 'C', 'S'},
+            {'A', 'D', 'E', 'E'}
+        };
+        System.out.println(exist(board, "ABCCED"));
+    }
+
+    public static boolean exist(char[][] board, String word) {
+        if (word.isEmpty()) {
+            return true;
+        }
+        for (int row = 0; row &lt; board.length; row++) {
+            for (int column = 0; column &lt; board[0].length; column++) {
+                if (search(board, word, row, column, 0)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean search(char[][] board, String word, int row, int column, int i) {
+        if (i == word.length()) {
+            return true;
+        }
+        if (row &lt; 0 || row &gt;= board.length || column &lt; 0 || column &gt;= board[0].length || board[row][column] != word.charAt(i)) {
+            return false;
+        }
+
+        char saved = board[row][column];
+        board[row][column] = '#';
+        boolean found = search(board, word, row - 1, column, i + 1)
+            || search(board, word, row + 1, column, i + 1)
+            || search(board, word, row, column - 1, i + 1)
+            || search(board, word, row, column + 1, i + 1);
+        board[row][column] = saved;
+        return found;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(mn × 4ˡ)</span><span><strong>Space</strong>O(l)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> The same backtracking choices are explored from each board cell.</p><p><strong>Space:</strong> The board itself records the current path; only recursion up to word length l remains.</p></div>
+</article>

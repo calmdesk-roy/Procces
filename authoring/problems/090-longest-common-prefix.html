@@ -1,0 +1,60 @@
+<article class="problem" id="longest-common-prefix" data-source-order="90">
+                <h3>90. Longest Common Prefix</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the longest starting substring shared by every string.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>["flower","flow","flight"]</code></p><p><strong>Output:</strong> <code>"fl"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>["dog","racecar","car"]</code></p><p><strong>Output:</strong> <code>""</code></p></div></div>
+                <p><strong>Approach:</strong> The source sorts the array, then compares only the first and last strings. Those two have the greatest lexicographic separation, so their shared prefix is shared by all strings between them.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">LongestCommonPrefix</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">String</span>[] words = {<span class="token-string">"flower"</span>, <span class="token-string">"flow"</span>, <span class="token-string">"flight"</span>};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">LongestCommonPrefix</span>().<span class="token-method">longestCommonPrefix</span>(words));
+    }
+
+    <span class="token-keyword">public</span> <span class="token-type">String</span> <span class="token-method">longestCommonPrefix</span>(<span class="token-type">String</span>[] words) {
+        <span class="token-keyword">if</span> (words == <span class="token-keyword">null</span> || words.length == <span class="token-number">0</span>) {
+            <span class="token-keyword">return</span> <span class="token-string">""</span>;
+        }
+
+        <span class="token-type">Arrays</span>.<span class="token-method">sort</span>(words);
+        <span class="token-type">String</span> first = words[<span class="token-number">0</span>];
+        <span class="token-type">String</span> last = words[words.length - <span class="token-number">1</span>];
+        <span class="token-type">int</span> commonLength = <span class="token-number">0</span>;
+        <span class="token-keyword">while</span> (commonLength &lt; first.length()) {
+            <span class="token-keyword">if</span> (first.<span class="token-method">charAt</span>(commonLength) == last.<span class="token-method">charAt</span>(commonLength)) {
+                commonLength++;
+            } <span class="token-keyword">else</span> {
+                <span class="token-keyword">break</span>;
+            }
+        }
+        <span class="token-keyword">return</span> commonLength == <span class="token-number">0</span> ? <span class="token-string">""</span> : first.<span class="token-method">substring</span>(<span class="token-number">0</span>, commonLength);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n log n × m)</span><span><strong>Space</strong>O(n)</span></div><div class="complexity-reason"><p><strong>Time:</strong> The source sorts n strings; comparing strings during sorting can inspect up to m characters. The final first/last comparison is O(m).</p><p><strong>Space:</strong> The source calls Java’s object-array sort, which can use an auxiliary array proportional to the number of strings; its own variables are constant-sized.</p></div>
+    <p><strong>Approach 2:</strong> Compare every string at each character position until one string ends or a mismatch occurs. This avoids sorting the complete array.</p>
+    <pre><code class="language-java">public class LongestCommonPrefixScan {
+    public static void main(String[] args) {
+        String[] words = {"flower", "flow", "flight"};
+        System.out.println(longestCommonPrefix(words));
+    }
+
+    public static String longestCommonPrefix(String[] words) {
+        if (words == null || words.length == 0) {
+            return "";
+        }
+
+        String first = words[0];
+        for (int i = 0; i &lt; first.length(); i++) {
+            char expected = first.charAt(i);
+            for (int j = 1; j &lt; words.length; j++) {
+                if (i == words[j].length() || words[j].charAt(i) != expected) {
+                    return first.substring(0, i);
+                }
+            }
+        }
+        return first;
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n × m)</span><span><strong>Space</strong>O(1)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> At most m positions of the first word are checked against each of n words.</p><p><strong>Space:</strong> It stores only loop variables; the returned prefix is output rather than working storage.</p></div>
+</article>

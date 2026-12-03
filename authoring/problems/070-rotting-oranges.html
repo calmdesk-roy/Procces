@@ -1,0 +1,95 @@
+<article class="problem" id="rotting-oranges" data-source-order="70">
+                <h3>70. Rotting Oranges</h3><div class="problem-summary"><strong>Problem:</strong> Return the minutes required to rot all fresh oranges, or <code>-1</code> if some remain fresh.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[2,1,1],[1,1,0],[0,1,1]]</code></p><p><strong>Output:</strong> <code>4</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[2,1,1],[0,1,1],[1,0,1]]</code></p><p><strong>Output:</strong> <code>-1</code></p></div></div>
+                <p><strong>Approach:</strong> The source labels each newly rotten orange with the minute it rotted by recursively visiting its four adjacent cells.</p>
+                <pre><code class="language-java"><span class="token-keyword">public class</span> <span class="token-type">RottingOranges</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[][] grid = {{<span class="token-number">2</span>, <span class="token-number">1</span>, <span class="token-number">1</span>}, {<span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">0</span>}, {<span class="token-number">0</span>, <span class="token-number">1</span>, <span class="token-number">1</span>}};
+        System.out.<span class="token-method">println</span>(<span class="token-keyword">new</span> <span class="token-type">RottingOranges</span>().<span class="token-method">orangesRotting</span>(grid));
+    }
+
+    <span class="token-keyword">public int</span> <span class="token-method">orangesRotting</span>(<span class="token-type">int</span>[][] grid) {
+        <span class="token-keyword">if</span> (grid == <span class="token-keyword">null</span> || grid.length == <span class="token-number">0</span>) <span class="token-keyword">return</span> -<span class="token-number">1</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> row = <span class="token-number">0</span>; row &lt; grid.length; row++) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> column = <span class="token-number">0</span>; column &lt; grid[<span class="token-number">0</span>].length; column++) {
+                <span class="token-keyword">if</span> (grid[row][column] == <span class="token-number">2</span>) <span class="token-method">rotAdjacent</span>(grid, row, column, <span class="token-number">2</span>);
+            }
+        }
+        <span class="token-type">int</span> minutes = <span class="token-number">2</span>;
+        <span class="token-keyword">for</span> (<span class="token-type">int</span>[] row : grid) {
+            <span class="token-keyword">for</span> (<span class="token-type">int</span> cell : row) {
+                <span class="token-keyword">if</span> (cell == <span class="token-number">1</span>) <span class="token-keyword">return</span> -<span class="token-number">1</span>;
+                minutes = <span class="token-type">Math</span>.<span class="token-method">max</span>(minutes, cell);
+            }
+        }
+        <span class="token-keyword">return</span> minutes - <span class="token-number">2</span>;
+    }
+
+    <span class="token-keyword">private void</span> <span class="token-method">rotAdjacent</span>(<span class="token-type">int</span>[][] grid, <span class="token-type">int</span> row, <span class="token-type">int</span> column, <span class="token-type">int</span> minutes) {
+        <span class="token-keyword">if</span> (
+            row &lt; <span class="token-number">0</span> || row &gt;= grid.length ||
+            column &lt; <span class="token-number">0</span> || column &gt;= grid[<span class="token-number">0</span>].length ||
+            grid[row][column] == <span class="token-number">0</span> ||
+            (<span class="token-number">1</span> &lt; grid[row][column] &amp;&amp; grid[row][column] &lt; minutes)
+        ) {
+            <span class="token-keyword">return</span>;
+        }
+        grid[row][column] = minutes;
+        <span class="token-method">rotAdjacent</span>(grid, row - <span class="token-number">1</span>, column, minutes + <span class="token-number">1</span>);
+        <span class="token-method">rotAdjacent</span>(grid, row + <span class="token-number">1</span>, column, minutes + <span class="token-number">1</span>);
+        <span class="token-method">rotAdjacent</span>(grid, row, column - <span class="token-number">1</span>, minutes + <span class="token-number">1</span>);
+        <span class="token-method">rotAdjacent</span>(grid, row, column + <span class="token-number">1</span>, minutes + <span class="token-number">1</span>);
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O((mn)²) worst case</span><span><strong>Space</strong>O(mn)</span></div><div class="complexity-reason"><p><strong>Time:</strong> This source recursion can revisit regions from more than one initial rotten cell, so the conservative worst case is quadratic in the number of cells.</p><p><strong>Space:</strong> Recursive calls can reach the number of grid cells in a connected region.</p></div>
+                <p><strong>Approach 2:</strong> Start breadth-first search from every rotten orange at once. Each BFS level represents one minute, so every fresh orange is processed at most once.</p>
+                <pre><code class="language-java">import java.util.ArrayDeque;
+import java.util.Queue;
+
+public class RottingOrangesBfs {
+    public static void main(String[] args) {
+        int[][] grid = {{2, 1, 1}, {1, 1, 0}, {0, 1, 1}};
+        System.out.println(orangesRotting(grid));
+    }
+
+    public static int orangesRotting(int[][] grid) {
+        if (grid == null || grid.length == 0 || grid[0].length == 0) {
+            return 0;
+        }
+
+        Queue&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+        int fresh = 0;
+        for (int row = 0; row &lt; grid.length; row++) {
+            for (int column = 0; column &lt; grid[0].length; column++) {
+                if (grid[row][column] == 2) {
+                    queue.offer(new int[] {row, column});
+                } else if (grid[row][column] == 1) {
+                    fresh++;
+                }
+            }
+        }
+
+        int minutes = 0;
+        int[][] directions = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        while (!queue.isEmpty() &amp;&amp; fresh &gt; 0) {
+            for (int size = queue.size(); size &gt; 0; size--) {
+                int[] cell = queue.poll();
+                for (int[] direction : directions) {
+                    int row = cell[0] + direction[0];
+                    int column = cell[1] + direction[1];
+                    if (row &lt; 0 || row &gt;= grid.length || column &lt; 0 || column &gt;= grid[0].length || grid[row][column] != 1) {
+                        continue;
+                    }
+                    grid[row][column] = 2;
+                    fresh--;
+                    queue.offer(new int[] {row, column});
+                }
+            }
+            minutes++;
+        }
+        return fresh == 0 ? minutes : -1;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(mn)</span><span><strong>Space</strong>O(mn)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Each cell is enqueued at most once and each of its four neighbours is checked once.</p><p><strong>Space:</strong> In the worst case, the queue contains a frontier with O(mn) cells.</p></div>
+            </article>

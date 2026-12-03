@@ -1,0 +1,74 @@
+<article class="problem" id="construct-quad-tree" data-source-order="268" data-topics="matrices recursion">
+    <h3>268. Construct Quad Tree (LeetCode 427)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Build a quad tree for a binary square grid. A uniform region becomes one leaf; otherwise split it into four equal quadrants.</div>
+    <figure class="source-visual"><img src="images/quad-tree.svg" alt="Binary grid subdivided into quadrants and represented by a quad tree"><figcaption>Only mixed regions split; a uniform region is represented by one leaf.</figcaption></figure>
+    <div class="examples">
+        <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>grid = [[0,1],[1,0]]</code></p><p><strong>Output:</strong> <code>non-leaf root with four leaf children</code></p></div>
+        <div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>grid = [[1,1],[1,1]]</code></p><p><strong>Output:</strong> <code>leaf(true)</code></p></div>
+    </div>
+    <p><strong>Approach:</strong> Recursively test a region for uniformity; only non-uniform regions are divided.</p>
+    <pre><code class="language-java">public class ConstructQuadTree {
+    static class Node { boolean val,isLeaf; Node topLeft,topRight,bottomLeft,bottomRight; Node(boolean v,boolean leaf){val=v;isLeaf=leaf;} }
+    public Node construct(int[][] grid){return build(grid,0,0,grid.length);}
+    private Node build(int[][] grid,int row,int col,int size){boolean same=true;for(int i=row;i&lt;row+size&amp;&amp;same;i++)for(int j=col;j&lt;col+size;j++)if(grid[i][j]!=grid[row][col]){same=false;break;}if(same)return new Node(grid[row][col]==1,true);int half=size/2;Node root=new Node(true,false);root.topLeft=build(grid,row,col,half);root.topRight=build(grid,row,col+half,half);root.bottomLeft=build(grid,row+half,col,half);root.bottomRight=build(grid,row+half,col+half,half);return root;}
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n² log n) worst case</span><span><strong>Space</strong>O(log n) excluding tree</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Repeated uniformity checks can revisit cells at each subdivision level.</p><p><strong>Space:</strong> The recursive depth is logarithmic in side length; constructed nodes are output.</p></div>
+    <p><strong>Approach 2:</strong> Precompute a two-dimensional prefix sum. A region is uniform when its sum is either zero or its full area, so each uniformity test becomes O(1).</p>
+    <pre><code class="language-java">public class ConstructQuadTreePrefixSum {
+    static class Node {
+        boolean value;
+        boolean isLeaf;
+        Node topLeft;
+        Node topRight;
+        Node bottomLeft;
+        Node bottomRight;
+
+        Node(boolean value, boolean isLeaf) {
+            this.value = value;
+            this.isLeaf = isLeaf;
+        }
+    }
+
+    private int[][] prefix;
+
+    public static void main(String[] args) {
+        int[][] grid = {{0, 1}, {1, 0}};
+        Node root = new ConstructQuadTreePrefixSum().construct(grid);
+        System.out.println(root.isLeaf);
+    }
+
+    public Node construct(int[][] grid) {
+        int size = grid.length;
+        prefix = new int[size + 1][size + 1];
+        for (int row = 0; row &lt; size; row++) {
+            for (int column = 0; column &lt; size; column++) {
+                prefix[row + 1][column + 1] = grid[row][column] + prefix[row][column + 1]
+                    + prefix[row + 1][column] - prefix[row][column];
+            }
+        }
+        return build(0, 0, size);
+    }
+
+    private Node build(int row, int column, int size) {
+        int ones = regionSum(row, column, row + size, column + size);
+        if (ones == 0 || ones == size * size) {
+            return new Node(ones == size * size, true);
+        }
+
+        int half = size / 2;
+        Node root = new Node(true, false);
+        root.topLeft = build(row, column, half);
+        root.topRight = build(row, column + half, half);
+        root.bottomLeft = build(row + half, column, half);
+        root.bottomRight = build(row + half, column + half, half);
+        return root;
+    }
+
+    private int regionSum(int top, int left, int bottom, int right) {
+        return prefix[bottom][right] - prefix[top][right] - prefix[bottom][left] + prefix[top][left];
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n²)</span><span><strong>Space</strong>O(n²)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Prefix construction is O(n²), and the quad-tree contains O(n²) nodes in the most detailed case with O(1) work per node.</p><p><strong>Space:</strong> The prefix-sum matrix has one entry per grid position, aside from the returned tree.</p></div>
+</article>

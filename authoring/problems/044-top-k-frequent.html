@@ -1,0 +1,94 @@
+<article class="problem" id="top-k-frequent" data-source-order="44">
+                <h3>44. Top K Frequent Elements</h3>
+                <div class="problem-summary"><strong>Problem:</strong> Return the k most frequent values in an integer array.</div>
+                <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,1,1,2,2,3], k = 2</code></p><p><strong>Output:</strong> <code>[1,2]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1], k = 1</code></p><p><strong>Output:</strong> <code>[1]</code></p></div></div>
+                <p><strong>Approach:</strong> The source counts values in a map, sorts the distinct values by descending map count, and copies the first k values.</p>
+                <pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">ArrayList</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Collections</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">HashMap</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
+<span class="token-keyword">import</span> java.util.<span class="token-type">Map</span>;
+
+<span class="token-keyword">public class</span> <span class="token-type">TopKFrequentElements</span> {
+    <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
+        <span class="token-type">int</span>[] numbers = {<span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">1</span>, <span class="token-number">2</span>, <span class="token-number">2</span>, <span class="token-number">3</span>};
+        <span class="token-type">int</span>[] result = <span class="token-keyword">new</span> <span class="token-type">TopKFrequentElements</span>().<span class="token-method">topKFrequent</span>(numbers, <span class="token-number">2</span>);
+        System.out.<span class="token-method">println</span>(<span class="token-type">Arrays</span>.<span class="token-method">toString</span>(result));
+    }
+
+    <span class="token-keyword">public int</span>[] <span class="token-method">topKFrequent</span>(<span class="token-type">int</span>[] numbers, <span class="token-type">int</span> k) {
+        <span class="token-comment">// Build a map from each number to its frequency.</span>
+        <span class="token-type">Map</span>&lt;<span class="token-type">Integer</span>, <span class="token-type">Integer</span>&gt; frequency = <span class="token-keyword">new</span> <span class="token-type">HashMap</span>&lt;&gt;();
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> number : numbers) {
+            frequency.<span class="token-method">put</span>(number, frequency.<span class="token-method">getOrDefault</span>(number, <span class="token-number">0</span>) + <span class="token-number">1</span>);
+        }
+
+        <span class="token-comment">// Sort distinct values by their counts in descending order.</span>
+        <span class="token-type">List</span>&lt;<span class="token-type">Integer</span>&gt; values = <span class="token-keyword">new</span> <span class="token-type">ArrayList</span>&lt;&gt;(frequency.<span class="token-method">keySet</span>());
+        <span class="token-type">Collections</span>.<span class="token-method">sort</span>(values, (left, right) -&gt; frequency.<span class="token-method">get</span>(right) - frequency.<span class="token-method">get</span>(left));
+
+        <span class="token-comment">// Copy the first k values into the result array.</span>
+        <span class="token-type">int</span>[] result = <span class="token-keyword">new</span> <span class="token-type">int</span>[k];
+        <span class="token-keyword">for</span> (<span class="token-type">int</span> i = <span class="token-number">0</span>; i &lt; k; i++) {
+            result[i] = values.<span class="token-method">get</span>(i);
+        }
+        <span class="token-keyword">return</span> result;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n + u log u)</span><span><strong>Space</strong>O(u)</span></div><div class="complexity-reason"><p><strong>Time:</strong> Counting costs O(n); sorting u distinct values costs O(u log u).</p><p><strong>Space:</strong> The map and distinct-value list each contain up to u entries.</p></div>
+                <p><strong>Approach 2:</strong> Bucket values by their frequency instead of sorting the distinct values. Reading buckets from highest frequency down returns the answer in linear time.</p>
+                <pre><code class="language-java">import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class TopKFrequentElementsBucket {
+    public static void main(String[] args) {
+        int[] numbers = {1, 1, 1, 2, 2, 3};
+        System.out.println(Arrays.toString(topKFrequent(numbers, 2)));
+    }
+
+    public static int[] topKFrequent(int[] numbers, int k) {
+        if (numbers == null || numbers.length == 0 || k &lt;= 0) {
+            return new int[0];
+        }
+
+        Map&lt;Integer, Integer&gt; frequency = new HashMap&lt;&gt;();
+        for (int number : numbers) {
+            frequency.put(number, frequency.getOrDefault(number, 0) + 1);
+        }
+
+        List&lt;List&lt;Integer&gt;&gt; buckets = new ArrayList&lt;&gt;(numbers.length + 1);
+        for (int i = 0; i &lt;= numbers.length; i++) {
+            buckets.add(null);
+        }
+        for (Map.Entry&lt;Integer, Integer&gt; entry : frequency.entrySet()) {
+            int count = entry.getValue();
+            if (buckets.get(count) == null) {
+                buckets.set(count, new ArrayList&lt;&gt;());
+            }
+            buckets.get(count).add(entry.getKey());
+        }
+
+        int[] result = new int[Math.min(k, frequency.size())];
+        int write = 0;
+        for (int count = buckets.size() - 1; count &gt;= 0 &amp;&amp; write &lt; result.length; count--) {
+            List&lt;Integer&gt; bucket = buckets.get(count);
+            if (bucket == null) {
+                continue;
+            }
+            for (int number : bucket) {
+                result[write++] = number;
+                if (write == result.length) {
+                    return result;
+                }
+            }
+        }
+        return result;
+    }
+}</code></pre>
+                <div class="complexity"><span><strong>Time</strong>O(n)</span><span><strong>Space</strong>O(n)</span></div>
+                <div class="complexity-reason"><p><strong>Time:</strong> Counting, filling frequency buckets, and scanning at most n bucket positions are all linear.</p><p><strong>Space:</strong> The frequency map, bucket array, and stored distinct values together use O(n) space.</p></div>
+            </article>

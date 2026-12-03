@@ -1,0 +1,29 @@
+<article class="problem" id="graph-valid-tree" data-source-order="154" data-topics="graphs">
+    <h3>154. Graph Valid Tree (LeetCode 261)</h3>
+    <div class="problem-summary"><strong>Problem:</strong> Given n labelled nodes and undirected edges, return whether they form one valid tree: every node is connected and no cycle exists.</div>
+    <figure class="source-visual"><img src="images/graph-valid-tree.svg" alt="A valid connected tree contrasted with a graph that contains a cycle"><figcaption>A valid tree is connected, acyclic, and has exactly n − 1 edges.</figcaption></figure>
+    <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]</code></p><p><strong>Output:</strong> <code>true</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 5, edges = [[0,1],[1,2],[2,3],[1,3],[1,4]]</code></p><p><strong>Output:</strong> <code>false</code></p></div></div>
+    <p><strong>Approach:</strong> A valid tree has exactly n - 1 edges and no cycle. Union-Find detects a cycle while joining components; after n - 1 successful unions, every node is connected.</p>
+    <pre><code class="language-java">public class GraphValidTree {
+    public static boolean validTree(int n, int[][] edges) {
+        if (edges.length != n - 1) return false;
+        int[] parent = new int[n];
+        for (int i = 0; i &lt; n; i++) parent[i] = i;
+
+        for (int[] edge : edges) {
+            int firstRoot = find(parent, edge[0]);
+            int secondRoot = find(parent, edge[1]);
+            if (firstRoot == secondRoot) return false;
+            parent[firstRoot] = secondRoot;
+        }
+        return true;
+    }
+
+    private static int find(int[] parent, int node) {
+        if (parent[node] != node) parent[node] = find(parent, parent[node]);
+        return parent[node];
+    }
+}</code></pre>
+    <div class="complexity"><span><strong>Time</strong>O(n + e α(n))</span><span><strong>Space</strong>O(n)</span></div>
+    <div class="complexity-reason"><p><strong>Time:</strong> Parent initialization is O(n); path-compressed Union-Find operations are effectively constant amortized time per edge.</p><p><strong>Space:</strong> The parent array stores one representative for every node.</p></div>
+</article>
