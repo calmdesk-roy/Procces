@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A Java programming study guide with examples, approaches, and complexity analysis.">
     <title>Programming Study Guide</title>
+    <script>try { document.documentElement.dataset.readingTheme = localStorage.getItem('study-guide-reading-theme') || 'light'; } catch (_) {}</script>
     <style>
         :root {
             --ink: #172033;
@@ -70,6 +71,44 @@
             --syntax-operator: #0f766e;
         }
 
+        :root[data-reading-theme="dark"] {
+            color-scheme: dark;
+            --ink: #edf2f8;
+            --muted: #b7c2d1;
+            --surface: #111827;
+            --canvas: #080d16;
+            --line: #334155;
+            --accent: #7aa7ff;
+            --accent-soft: #172b4d;
+            --code: #090f1a;
+            --code-ink: #e6edf7;
+            --code-line: #3a4a61;
+            --syntax-keyword: #c792ea;
+            --syntax-type: #82aaff;
+            --syntax-method: #7fdbca;
+            --syntax-variable: #f78c6c;
+            --syntax-string: #ecc48d;
+            --syntax-number: #f07178;
+            --syntax-comment: #a8b5c5;
+            --syntax-operator: #89ddff;
+            --success: #92e4b9;
+        }
+
+        /* Code-theme selectors set variables directly on body, so reset them here for dark reading mode. */
+        :root[data-reading-theme="dark"] body {
+            --code: #090f1a;
+            --code-ink: #e6edf7;
+            --code-line: #3a4a61;
+            --syntax-keyword: #c792ea;
+            --syntax-type: #82aaff;
+            --syntax-method: #7fdbca;
+            --syntax-variable: #f78c6c;
+            --syntax-string: #ecc48d;
+            --syntax-number: #f07178;
+            --syntax-comment: #a8b5c5;
+            --syntax-operator: #89ddff;
+        }
+
         * { box-sizing: border-box; }
 
         html { scroll-behavior: smooth; overflow-x: clip; }
@@ -98,6 +137,37 @@
         header {
             padding-bottom: 20px;
             border-bottom: 1px solid var(--line);
+        }
+
+        .header-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-row h1 { min-width: 0; }
+
+        .reading-theme-toggle {
+            flex: none;
+            margin-top: 4px;
+            padding: 7px 10px;
+            color: #fff;
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 7px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 750;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        :root[data-reading-theme="dark"] .reading-theme-toggle {
+            color: #111827;
+            background: #e8eef8;
+            border-color: #e8eef8;
         }
 
         .eyebrow {
@@ -190,6 +260,10 @@
             display: grid;
             gap: 6px;
         }
+
+        .compact-filter-row { display: flex; flex-wrap: wrap; align-items: end; gap: 6px 14px; }
+        .compact-filter-row .filter-tags { gap: 6px; }
+        .compact-filter-row .filter-tag-button { flex: 0 0 auto; padding: 6px 8px; }
 
         .filter-tag-label {
             color: var(--muted);
@@ -346,6 +420,12 @@
             color: #6d28d9;
             background: #f5f3ff;
             border-color: #ddd6fe;
+        }
+
+        .leetcode-difficulty--misc {
+            color: #475569;
+            background: #f1f5f9;
+            border-color: #cbd5e1;
         }
 
         .problem-summary {
@@ -555,6 +635,38 @@
 
         .back-to-top:hover { color: #fff; background: #1e40af; }
 
+        :root[data-reading-theme="dark"] .page { box-shadow: 0 16px 42px rgba(0, 0, 0, 0.32); }
+        :root[data-reading-theme="dark"] nav,
+        :root[data-reading-theme="dark"] .theme-picker { background: #162132; }
+        :root[data-reading-theme="dark"] .guide-filters,
+        :root[data-reading-theme="dark"] .filter-field input,
+        :root[data-reading-theme="dark"] .theme-option,
+        :root[data-reading-theme="dark"] .code-layout-toggle { color: var(--ink); background: #111b2b; border-color: #42536c; }
+        :root[data-reading-theme="dark"] .filter-tag-button { color: #bcd3ff; background: #111b2b; border-color: #42536c; }
+        :root[data-reading-theme="dark"] .filter-tag-button[aria-pressed="true"],
+        :root[data-reading-theme="dark"] .theme-option[aria-pressed="true"] { color: #07101e; background: #a9c7ff; border-color: #a9c7ff; }
+        :root[data-reading-theme="dark"] a:hover { color: #bcd3ff; }
+        :root[data-reading-theme="dark"] .notice { color: #d8e6ff; }
+        :root[data-reading-theme="dark"] .problem-title-link { text-decoration-color: #7898cd; }
+        :root[data-reading-theme="dark"] .study-frequency { color: #d5deea; background: #263448; border-color: #52647d; }
+        :root[data-reading-theme="dark"] .study-frequency--2,
+        :root[data-reading-theme="dark"] .leetcode-difficulty--medium { color: #9ee9f3; background: #123941; border-color: #397b87; }
+        :root[data-reading-theme="dark"] .study-frequency--3,
+        :root[data-reading-theme="dark"] .leetcode-difficulty--hard { color: #d9c5ff; background: #30245a; border-color: #7567a8; }
+        :root[data-reading-theme="dark"] .leetcode-difficulty--easy { color: #a7edc5; background: #143d2a; border-color: #4e8f6c; }
+        :root[data-reading-theme="dark"] .leetcode-difficulty--misc { color: #d5deea; background: #263448; border-color: #52647d; }
+        :root[data-reading-theme="dark"] .problem-summary,
+        :root[data-reading-theme="dark"] .example,
+        :root[data-reading-theme="dark"] th { background: #182334; }
+        :root[data-reading-theme="dark"] .complexity { color: #b5efcf; background: #103c2c; border-color: #477e64; }
+        :root[data-reading-theme="dark"] .complexity-item strong { color: #b5efcf; }
+        :root[data-reading-theme="dark"] .complexity-reason { color: #c8d3e1; }
+        :root[data-reading-theme="dark"] code { color: #bcd3ff; background: #1d2e4a; }
+        :root[data-reading-theme="dark"] pre code { color: inherit; background: transparent; }
+        :root[data-reading-theme="dark"] .source-visual { color: #172033; background: #fff; border-color: #cbd5e1; }
+        :root[data-reading-theme="dark"] .source-visual figcaption { color: #526176; }
+        :root[data-reading-theme="dark"] .generated-visual { background: linear-gradient(135deg, #f8fbff, #f5faff); }
+
         ol, ul { padding-left: 24px; }
         li { margin: 6px 0; }
 
@@ -600,6 +712,8 @@
             .guide-filters { grid-template-columns: 1fr; }
             .filter-summary { grid-column: auto; }
             .filter-tag-button { flex: 1 1 calc(50% - 5px); }
+            .header-row { gap: 7px; }
+            .reading-theme-toggle { padding: 6px 8px; }
             section { margin-top: 26px; }
             .problem { padding: 8px 0; margin: 10px 0; border-right: 0; border-left: 0; border-radius: 0; }
             .problem > h3 { margin: 20px 0 8px; font-size: 1.16rem; }
@@ -629,8 +743,10 @@
     <main class="page" id="top">
         <header>
             <p class="eyebrow">Java and Data Structures</p>
-            <h1>Programming Study Guide</h1>
-            <p class="intro">A focused collection of programming problems with a clear prompt, example, approach, Java solution, and complexity analysis. The original Google Docs export remains unchanged while its useful material is migrated here.</p>
+            <div class="header-row">
+                <h1>Programming Study Guide</h1>
+                <button class="reading-theme-toggle" id="reading-theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+            </div>
         </header>
 
         <nav aria-label="Contents">
@@ -655,6 +771,16 @@
                         <button class="filter-tag-button study-set-tag" type="button" data-study-set="top-interview-150" aria-pressed="false">Top Interview 150</button>
                     </div>
                 </div>
+                <div class="compact-filter-row">
+                <div class="filter-tag-group" role="group" aria-label="LeetCode difficulty filters">
+                    <span class="filter-tag-label">LeetCode difficulty</span>
+                    <div class="filter-tags">
+                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="easy" aria-pressed="false">Easy</button>
+                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
+                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
+                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="misc" aria-pressed="false">Misc</button>
+                    </div>
+                </div>
                 <div class="filter-tag-group" role="group" aria-label="Study-set repetition filters">
                     <span class="filter-tag-label">Appears in study sets</span>
                     <div class="filter-tags">
@@ -663,309 +789,302 @@
                         <button class="filter-tag-button frequency-filter-tag" type="button" data-study-frequency="3" aria-pressed="false" title="Appears in all three curated study sets">3</button>
                     </div>
                 </div>
-                <div class="filter-tag-group" role="group" aria-label="LeetCode difficulty filters">
-                    <span class="filter-tag-label">LeetCode difficulty</span>
-                    <div class="filter-tags">
-                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="easy" aria-pressed="false">Easy</button>
-                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
-                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
-                    </div>
                 </div>
                 <p class="filter-summary" id="filter-summary" aria-live="polite">Showing all problems.</p>
             </div>
             <ol class="question-index">
-                                <li data-problem-id="count-distinct-characters"><a href="#count-distinct-characters">Find Number of Characters in String, Only Characters</a></li>
-                <li data-problem-id="n-repeated-element"><a href="#n-repeated-element">N-Repeated Element in a Size 2N Array</a></li>
-                <li data-problem-id="last-four-characters"><a href="#last-four-characters">Print the Last Four Characters of a String</a></li>
-                <li data-problem-id="reverse-string"><a href="#reverse-string">String Reverse</a></li>
-                <li data-problem-id="reverse-integer"><a href="#reverse-integer">Java Program to Reverse Number</a></li>
-                <li data-problem-id="factorial"><a href="#factorial">Java Program to Find Factorial</a></li>
-                <li data-problem-id="print-prime-numbers"><a href="#print-prime-numbers">Print Prime Numbers</a></li>
-                <li data-problem-id="all-unique-characters"><a href="#all-unique-characters">To Determine If a String Has All Unique Characters</a></li>
-                <li data-problem-id="fibonacci-series"><a href="#fibonacci-series">Fibonacci Series</a></li>
-                <li data-problem-id="sort-zero-one"><a href="#sort-zero-one">Array [0,1] in Sorted Order</a></li>
-                <li data-problem-id="sort-colors"><a href="#sort-colors">Sort [0,1,2] Array Elements (Sort Colors)</a></li>
-                <li data-problem-id="first-unique-character"><a href="#first-unique-character">First Unique Character in a String</a></li>
-                <li data-problem-id="three-sum"><a href="#three-sum">3Sum</a></li>
-                <li data-problem-id="valid-palindrome-ii"><a href="#valid-palindrome-ii">Valid Palindrome II</a></li>
-                <li data-problem-id="duplicate-characters"><a href="#duplicate-characters">Print duplicateCharsInString</a></li>
-                <li data-problem-id="max-number-rearranged"><a href="#max-number-rearranged">MaxNumRearraged make largest number</a></li>
-                <li data-problem-id="array-rotation"><a href="#array-rotation">Shift array elements left/right Rotate</a></li>
-                <li data-problem-id="staircase"><a href="#staircase">Staircase</a></li>
-                <li data-problem-id="binary-search-source"><a href="#binary-search-source">Binary Search</a></li>
-                <li data-problem-id="pangram"><a href="#pangram">Panagram or not</a></li>
-                <li data-problem-id="array-minimum-maximum"><a href="#array-minimum-maximum">Maximum/minimum of an array</a></li>
-                <li data-problem-id="rotated-array-pivot"><a href="#rotated-array-pivot">Pivot of Sorted Rotated Array</a></li>
-                <li data-problem-id="running-sum"><a href="#running-sum">Running Sum of 1D Array</a></li>
-                <li data-problem-id="pivot-index"><a href="#pivot-index">Find pivoting Index</a></li>
-                <li data-problem-id="valid-palindrome-source"><a href="#valid-palindrome-source">Valid Palindrome</a></li>
-                <li data-problem-id="valid-anagram"><a href="#valid-anagram">242. Valid Anagram</a></li>
-                <li data-problem-id="stream-string-sort"><a href="#stream-string-sort">Sort Java String using Stream API</a></li>
-                <li data-problem-id="rest-assured-deserialization"><a href="#rest-assured-deserialization">Deserialization in Rest Assured</a></li>
-                <li data-problem-id="flood-fill"><a href="#flood-fill">Flood Fill</a></li>
-                <li data-problem-id="lowest-common-ancestor-bst"><a href="#lowest-common-ancestor-bst">235. Lowest Common Ancestor of a Binary Search Tree</a></li>
-                <li data-problem-id="balanced-binary-tree"><a href="#balanced-binary-tree">110. Balanced Binary Tree</a></li>
-                <li data-problem-id="first-bad-version"><a href="#first-bad-version">First Bad Version</a></li>
-                <li data-problem-id="ransom-note"><a href="#ransom-note">Ransom Note</a></li>
-                <li data-problem-id="four-sum-ii"><a href="#four-sum-ii">4 Sum II</a></li>
-                <li data-problem-id="fizz-buzz"><a href="#fizz-buzz">FizzBuzz</a></li>
-                <li data-problem-id="longest-substring-k-repeats"><a href="#longest-substring-k-repeats">Longest Substring with At Least K Repeating Characters</a></li>
-                <li data-problem-id="kth-smallest-matrix"><a href="#kth-smallest-matrix">Kth Smallest Element in a Sorted Matrix</a></li>
-                <li data-problem-id="sum-without-operators"><a href="#sum-without-operators">Sum of Two Integers without + and -</a></li>
-                <li data-problem-id="subtract-without-operators"><a href="#subtract-without-operators">Subtract Two Integers without + and -</a></li>
-                <li data-problem-id="reverse-preserving-spaces"><a href="#reverse-preserving-spaces">Reverse a String Preserving the Order of Spaces</a></li>
-                <li data-problem-id="reverse-words-capitalize"><a href="#reverse-words-capitalize">Reverse Each Word and Capitalize</a></li>
-                <li data-problem-id="stack-using-queues"><a href="#stack-using-queues">Implement Stack using Queues</a></li>
-                <li data-problem-id="queue-using-stacks"><a href="#queue-using-stacks">Implement Queue using Stacks</a></li>
-                <li data-problem-id="top-k-frequent"><a href="#top-k-frequent">Top K Frequent Elements</a></li>
-                <li data-problem-id="isomorphic-strings"><a href="#isomorphic-strings">Isomorphic Strings</a></li>
-                <li data-problem-id="sorted-squares"><a href="#sorted-squares">Squares of a Sorted Array</a></li>
-                <li data-problem-id="increasing-triplet"><a href="#increasing-triplet">Increasing Triplet Subsequence</a></li>
-                <li data-problem-id="largest-perimeter"><a href="#largest-perimeter">Largest Perimeter Triangle</a></li>
-                <li data-problem-id="destination-city"><a href="#destination-city">Destination City</a></li>
-                <li data-problem-id="maximum-average-subarray"><a href="#maximum-average-subarray">Maximum Average Subarray I</a></li>
-                <li data-problem-id="pattern-123"><a href="#pattern-123">Pattern123</a></li>
-                <li data-problem-id="pattern-123-fibo"><a href="#pattern-123-fibo">Pattern123Fibo</a></li>
-                <li data-problem-id="pattern-even-repeat"><a href="#pattern-even-repeat">Pattern123EvenRepeat</a></li>
-                <li data-problem-id="recursive-numbers"><a href="#recursive-numbers">Print Numbers Using Recursion</a></li>
-                <li data-problem-id="swap-without-third-variable"><a href="#swap-without-third-variable">Swap Values without a Third Variable</a></li>
-                <li data-problem-id="highest-second-highest"><a href="#highest-second-highest">Print Highest and Second Highest Number in Array</a></li>
-                <li data-problem-id="broken-links-selenium"><a href="#broken-links-selenium">Find Broken Links with Selenium WebDriver</a></li>
-                <li data-problem-id="string-permutations"><a href="#string-permutations">Print All Permutations of a String</a></li>
-                <li data-problem-id="reverse-words-source"><a href="#reverse-words-source">Reverse Words in a String</a></li>
-                <li data-problem-id="product-except-self"><a href="#product-except-self">Product of Array Except Self</a></li>
-                <li data-problem-id="move-zeroes-source"><a href="#move-zeroes-source">Move Zeroes</a></li>
-                <li data-problem-id="is-subsequence"><a href="#is-subsequence">Is Subsequence</a></li>
-                <li data-problem-id="container-most-water"><a href="#container-most-water">Container With Most Water</a></li>
-                <li data-problem-id="decode-string"><a href="#decode-string">Decode String</a></li>
-                <li data-problem-id="reverse-linked-list"><a href="#reverse-linked-list">Reverse Linked List</a></li>
-                <li data-problem-id="maximum-depth-tree"><a href="#maximum-depth-tree">Maximum Depth of Binary Tree</a></li>
-                <li data-problem-id="lca-binary-tree"><a href="#lca-binary-tree">Lowest Common Ancestor of a Binary Tree</a></li>
-                <li data-problem-id="binary-tree-right-side-view"><a href="#binary-tree-right-side-view">Binary Tree Right Side View</a></li>
-                <li data-problem-id="evaluate-division"><a href="#evaluate-division">Evaluate Division</a></li>
-                <li data-problem-id="rotting-oranges"><a href="#rotting-oranges">Rotting Oranges</a></li>
-                <li data-problem-id="kth-largest-element"><a href="#kth-largest-element">Kth Largest Element in an Array</a></li>
-                <li data-problem-id="find-peak-element"><a href="#find-peak-element">Find Peak Element</a></li>
-                <li data-problem-id="phone-letter-combinations"><a href="#phone-letter-combinations">Letter Combinations of a Phone Number</a></li>
-                <li data-problem-id="house-robber"><a href="#house-robber">House Robber</a></li>
-                <li data-problem-id="unique-paths"><a href="#unique-paths">Unique Paths</a></li>
-                <li data-problem-id="longest-common-subsequence"><a href="#longest-common-subsequence">Longest Common Subsequence</a></li>
-                <li data-problem-id="edit-distance"><a href="#edit-distance">Edit Distance</a></li>
-                <li data-problem-id="single-number"><a href="#single-number">Single Number</a></li>
-                <li data-problem-id="implement-trie"><a href="#implement-trie">Implement Trie (Prefix Tree)</a></li>
-                <li data-problem-id="minimum-arrows"><a href="#minimum-arrows">Minimum Number of Arrows to Burst Balloons</a></li>
-                <li data-problem-id="daily-temperatures"><a href="#daily-temperatures">Daily Temperatures</a></li>
-                <li data-problem-id="majority-element-source"><a href="#majority-element-source">Majority Element</a></li>
-                <li data-problem-id="rotate-array-source"><a href="#rotate-array-source">Rotate Array</a></li>
-                <li data-problem-id="best-time-stock-one"><a href="#best-time-stock-one">Best Time to Buy and Sell Stock</a></li>
-                <li data-problem-id="best-time-stock-two"><a href="#best-time-stock-two">Best Time to Buy and Sell Stock II</a></li>
-                <li data-problem-id="jump-game"><a href="#jump-game">Jump Game</a></li>
-                <li data-problem-id="jump-game-two"><a href="#jump-game-two">Jump Game II</a></li>
-                <li data-problem-id="trapping-rain-water"><a href="#trapping-rain-water">Trapping Rain Water</a></li>
-                <li data-problem-id="roman-to-integer"><a href="#roman-to-integer">Roman to Integer</a></li>
-                <li data-problem-id="longest-common-prefix"><a href="#longest-common-prefix">Longest Common Prefix</a></li>
-                <li data-problem-id="three-sum-source"><a href="#three-sum-source">3Sum</a></li>
-                <li data-problem-id="longest-substring-no-repeat"><a href="#longest-substring-no-repeat">Longest Substring Without Repeating Characters</a></li>
-                <li data-problem-id="minimum-window-substring"><a href="#minimum-window-substring">Minimum Window Substring</a></li>
-                <li data-problem-id="spiral-matrix"><a href="#spiral-matrix">Spiral Matrix</a></li>
-                <li data-problem-id="rotate-image"><a href="#rotate-image">Rotate Image</a></li>
-                <li data-problem-id="set-matrix-zeroes"><a href="#set-matrix-zeroes">Set Matrix Zeroes</a></li>
-                <li data-problem-id="group-anagrams"><a href="#group-anagrams">Group Anagrams</a></li>
-                <li data-problem-id="two-sum-source"><a href="#two-sum-source">Two Sum</a></li>
-                <li data-problem-id="longest-consecutive-sequence"><a href="#longest-consecutive-sequence">Longest Consecutive Sequence</a></li>
-                <li data-problem-id="merge-intervals"><a href="#merge-intervals">Merge Intervals</a></li>
-                <li data-problem-id="valid-parentheses"><a href="#valid-parentheses">Valid Parentheses</a></li>
-                <li data-problem-id="min-stack"><a href="#min-stack">Min Stack</a></li>
-                <li data-problem-id="linked-list-cycle"><a href="#linked-list-cycle">Linked List Cycle</a></li>
-                <li data-problem-id="add-two-numbers"><a href="#add-two-numbers">Add Two Numbers</a></li>
-                <li data-problem-id="merge-two-sorted-lists"><a href="#merge-two-sorted-lists">Merge Two Sorted Lists</a></li>
-                <li data-problem-id="copy-list-random-pointer"><a href="#copy-list-random-pointer">Copy List with Random Pointer</a></li>
-                <li data-problem-id="reverse-nodes-k-group"><a href="#reverse-nodes-k-group">Reverse Nodes in k-Group</a></li>
-                <li data-problem-id="lru-cache"><a href="#lru-cache">LRU Cache</a></li>
-                <li data-problem-id="invert-binary-tree"><a href="#invert-binary-tree">Invert Binary Tree</a></li>
-                <li data-problem-id="symmetric-tree"><a href="#symmetric-tree">Symmetric Tree</a></li>
-                <li data-problem-id="construct-tree-preorder-inorder"><a href="#construct-tree-preorder-inorder">Construct Binary Tree from Preorder and Inorder Traversal</a></li>
-                <li data-problem-id="flatten-binary-tree"><a href="#flatten-binary-tree">Flatten Binary Tree to Linked List</a></li>
-                <li data-problem-id="binary-tree-maximum-path-sum"><a href="#binary-tree-maximum-path-sum">Binary Tree Maximum Path Sum</a></li>
-                <li data-problem-id="binary-tree-level-order"><a href="#binary-tree-level-order">Binary Tree Level Order Traversal</a></li>
-                <li data-problem-id="kth-smallest-bst"><a href="#kth-smallest-bst">Kth Smallest Element in a BST</a></li>
-                <li data-problem-id="validate-bst"><a href="#validate-bst">Validate Binary Search Tree</a></li>
-                <li data-problem-id="number-of-islands"><a href="#number-of-islands">Number of Islands</a></li>
-                <li data-problem-id="course-schedule"><a href="#course-schedule">Course Schedule</a></li>
-                <li data-problem-id="permutations"><a href="#permutations">Permutations</a></li>
-                <li data-problem-id="combination-sum"><a href="#combination-sum">Combination Sum</a></li>
-                <li data-problem-id="generate-parentheses"><a href="#generate-parentheses">Generate Parentheses</a></li>
-                <li data-problem-id="word-search"><a href="#word-search">Word Search</a></li>
-                <li data-problem-id="sort-list"><a href="#sort-list">Sort List</a></li>
-                <li data-problem-id="merge-k-sorted-lists"><a href="#merge-k-sorted-lists">Merge k Sorted Lists</a></li>
-                <li data-problem-id="maximum-subarray"><a href="#maximum-subarray">Maximum Subarray</a></li>
-                <li data-problem-id="search-insert-position"><a href="#search-insert-position">Search Insert Position</a></li>
-                <li data-problem-id="search-2d-matrix"><a href="#search-2d-matrix">Search a 2D Matrix</a></li>
-                <li data-problem-id="search-rotated-sorted-array"><a href="#search-rotated-sorted-array">Search in Rotated Sorted Array</a></li>
-                <li data-problem-id="first-last-position"><a href="#first-last-position">Find First and Last Position of Element in Sorted Array</a></li>
-                <li data-problem-id="find-min-rotated-array"><a href="#find-min-rotated-array">Find Minimum in Rotated Sorted Array</a></li>
-                <li data-problem-id="median-two-sorted-arrays"><a href="#median-two-sorted-arrays">Median of Two Sorted Arrays</a></li>
-                <li data-problem-id="median-data-stream"><a href="#median-data-stream">Find Median from Data Stream</a></li>
-                <li data-problem-id="climbing-stairs"><a href="#climbing-stairs">Climbing Stairs</a></li>
-                <li data-problem-id="word-break"><a href="#word-break">Word Break</a></li>
-                <li data-problem-id="coin-change"><a href="#coin-change">Coin Change</a></li>
-                <li data-problem-id="coin-change-two"><a href="#coin-change-two">Coin Change II</a></li>
-                <li data-problem-id="longest-increasing-subsequence"><a href="#longest-increasing-subsequence">Longest Increasing Subsequence</a></li>
-                <li data-problem-id="minimum-path-sum"><a href="#minimum-path-sum">Minimum Path Sum</a></li>
-                <li data-problem-id="longest-palindromic-substring"><a href="#longest-palindromic-substring">Longest Palindromic Substring</a></li>
-                <li data-problem-id="remove-nth-node-end"><a href="#remove-nth-node-end">Remove Nth Node From End of List</a></li>
-                <li data-problem-id="insert-interval"><a href="#insert-interval">Insert Interval</a></li>
-                <li data-problem-id="two-sum-sorted"><a href="#two-sum-sorted">Two Sum II - Input Array Is Sorted</a></li>
-                <li data-problem-id="n-repeated-element-source"><a href="#n-repeated-element-source">N-Repeated Element in Size 2N Array</a></li>
-                <li data-problem-id="contains-duplicate-two"><a href="#contains-duplicate-two">Contains Duplicate II</a></li>
-                <li data-problem-id="longest-increasing-path-matrix"><a href="#longest-increasing-path-matrix">Longest Increasing Path in a Matrix</a></li>
-                <li data-problem-id="word-search-repeat"><a href="#word-search-repeat">Word Search</a></li>
-                <li data-problem-id="game-of-life"><a href="#game-of-life">Game of Life</a></li>
-                <li data-problem-id="sort-colors-source"><a href="#sort-colors-source">Sort Colors</a></li>
-                <li data-problem-id="majority-element-final"><a href="#majority-element-final">Majority Element</a></li>
-                <li data-problem-id="linked-list-palindrome"><a href="#linked-list-palindrome">Palindrome Linked List</a></li>
-                <li data-problem-id="mirror-tree"><a href="#mirror-tree">Mirror a Binary Tree</a></li>
-                <li data-problem-id="rotate-2d-array"><a href="#rotate-2d-array">Rotate a 2D Array by 90 Degrees</a></li>
-                <li data-problem-id="clone-graph"><a href="#clone-graph">Clone Graph (LeetCode 133)</a></li>
-                <li data-problem-id="graph-valid-tree"><a href="#graph-valid-tree">Graph Valid Tree (LeetCode 261)</a></li>
-                <li data-problem-id="palindromic-substrings"><a href="#palindromic-substrings">Palindromic Substrings (LeetCode 647)</a></li>
-                <li data-problem-id="missing-number"><a href="#missing-number">Missing Number (LeetCode 268)</a></li>
-                <li data-problem-id="reorder-list"><a href="#reorder-list">Reorder List (LeetCode 143)</a></li>
-                <li data-problem-id="alien-dictionary"><a href="#alien-dictionary">Alien Dictionary (LeetCode 269)</a></li>
-                <li data-problem-id="encode-and-decode-strings"><a href="#encode-and-decode-strings">Encode and Decode Strings (LeetCode 271)</a></li>
-                <li data-problem-id="maximum-product-subarray"><a href="#maximum-product-subarray">Maximum Product Subarray (LeetCode 152)</a></li>
-                <li data-problem-id="pacific-atlantic-water-flow"><a href="#pacific-atlantic-water-flow">Pacific Atlantic Water Flow (LeetCode 417)</a></li>
-                <li data-problem-id="serialize-and-deserialize-binary-tree"><a href="#serialize-and-deserialize-binary-tree">Serialize and Deserialize Binary Tree (LeetCode 297)</a></li>
-                <li data-problem-id="longest-repeating-character-replacement"><a href="#longest-repeating-character-replacement">Longest Repeating Character Replacement (LeetCode 424)</a></li>
-                <li data-problem-id="non-overlapping-intervals"><a href="#non-overlapping-intervals">Non-overlapping Intervals (LeetCode 435)</a></li>
-                <li data-problem-id="subtree-of-another-tree"><a href="#subtree-of-another-tree">Subtree of Another Tree (LeetCode 572)</a></li>
-                <li data-problem-id="reverse-bits"><a href="#reverse-bits">Reverse Bits (LeetCode 190)</a></li>
-                <li data-problem-id="number-of-1-bits"><a href="#number-of-1-bits">Number of 1 Bits (LeetCode 191)</a></li>
-                <li data-problem-id="number-of-connected-components-in-an-undirected-graph"><a href="#number-of-connected-components-in-an-undirected-graph">Number of Connected Components in an Undirected Graph (LeetCode 323)</a></li>
-                <li data-problem-id="counting-bits"><a href="#counting-bits">Counting Bits (LeetCode 338)</a></li>
-                <li data-problem-id="design-add-and-search-words-data-structure"><a href="#design-add-and-search-words-data-structure">Design Add and Search Words Data Structure (LeetCode 211)</a></li>
-                <li data-problem-id="house-robber-ii"><a href="#house-robber-ii">House Robber II (LeetCode 213)</a></li>
-                <li data-problem-id="contains-duplicate"><a href="#contains-duplicate">Contains Duplicate (LeetCode 217)</a></li>
-                <li data-problem-id="word-search-ii"><a href="#word-search-ii">Word Search II (LeetCode 212)</a></li>
-                <li data-problem-id="decode-ways"><a href="#decode-ways">Decode Ways (LeetCode 91)</a></li>
-                <li data-problem-id="meeting-rooms-ii"><a href="#meeting-rooms-ii">Meeting Rooms II (LeetCode 253)</a></li>
-                <li data-problem-id="same-tree"><a href="#same-tree">Same Tree (LeetCode 100)</a></li>
-                <li data-problem-id="meeting-rooms"><a href="#meeting-rooms">Meeting Rooms (LeetCode 252)</a></li>
-                <li data-problem-id="merge-strings-alternately"><a href="#merge-strings-alternately">Merge Strings Alternately (LeetCode 1768)</a></li>
-                <li data-problem-id="greatest-common-divisor-of-strings"><a href="#greatest-common-divisor-of-strings">Greatest Common Divisor of Strings (LeetCode 1071)</a></li>
-                <li data-problem-id="kids-with-the-greatest-number-of-candies"><a href="#kids-with-the-greatest-number-of-candies">Kids With the Greatest Number of Candies (LeetCode 1431)</a></li>
-                <li data-problem-id="can-place-flowers"><a href="#can-place-flowers">Can Place Flowers (LeetCode 605)</a></li>
-                <li data-problem-id="reverse-vowels-of-a-string"><a href="#reverse-vowels-of-a-string">Reverse Vowels of a String (LeetCode 345)</a></li>
-                <li data-problem-id="string-compression"><a href="#string-compression">String Compression (LeetCode 443)</a></li>
-                <li data-problem-id="max-number-of-k-sum-pairs"><a href="#max-number-of-k-sum-pairs">Max Number of K-Sum Pairs (LeetCode 1679)</a></li>
-                <li data-problem-id="maximum-number-of-vowels-in-a-substring-of-given-length"><a href="#maximum-number-of-vowels-in-a-substring-of-given-length">Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456)</a></li>
-                <li data-problem-id="max-consecutive-ones-iii"><a href="#max-consecutive-ones-iii">Max Consecutive Ones III (LeetCode 1004)</a></li>
-                <li data-problem-id="longest-subarray-of-1s-after-deleting-one-element"><a href="#longest-subarray-of-1s-after-deleting-one-element">Longest Subarray of 1's After Deleting One Element (LeetCode 1493)</a></li>
-                <li data-problem-id="find-the-highest-altitude"><a href="#find-the-highest-altitude">Find the Highest Altitude (LeetCode 1732)</a></li>
-                <li data-problem-id="find-the-difference-of-two-arrays"><a href="#find-the-difference-of-two-arrays">Find the Difference of Two Arrays (LeetCode 2215)</a></li>
-                <li data-problem-id="unique-number-of-occurrences"><a href="#unique-number-of-occurrences">Unique Number of Occurrences (LeetCode 1207)</a></li>
-                <li data-problem-id="determine-if-two-strings-are-close"><a href="#determine-if-two-strings-are-close">Determine if Two Strings Are Close (LeetCode 1657)</a></li>
-                <li data-problem-id="equal-row-and-column-pairs"><a href="#equal-row-and-column-pairs">Equal Row and Column Pairs (LeetCode 2352)</a></li>
-                <li data-problem-id="removing-stars-from-a-string"><a href="#removing-stars-from-a-string">Removing Stars From a String (LeetCode 2390)</a></li>
-                <li data-problem-id="asteroid-collision"><a href="#asteroid-collision">Asteroid Collision (LeetCode 735)</a></li>
-                <li data-problem-id="number-of-recent-calls"><a href="#number-of-recent-calls">Number of Recent Calls (LeetCode 933)</a></li>
-                <li data-problem-id="dota2-senate"><a href="#dota2-senate">Dota2 Senate (LeetCode 649)</a></li>
-                <li data-problem-id="delete-the-middle-node-of-a-linked-list"><a href="#delete-the-middle-node-of-a-linked-list">Delete the Middle Node of a Linked List (LeetCode 2095)</a></li>
-                <li data-problem-id="odd-even-linked-list"><a href="#odd-even-linked-list">Odd Even Linked List (LeetCode 328)</a></li>
-                <li data-problem-id="maximum-twin-sum-of-a-linked-list"><a href="#maximum-twin-sum-of-a-linked-list">Maximum Twin Sum of a Linked List (LeetCode 2130)</a></li>
-                <li data-problem-id="leaf-similar-trees"><a href="#leaf-similar-trees">Leaf-Similar Trees (LeetCode 872)</a></li>
-                <li data-problem-id="count-good-nodes-in-binary-tree"><a href="#count-good-nodes-in-binary-tree">Count Good Nodes in Binary Tree (LeetCode 1448)</a></li>
-                <li data-problem-id="path-sum-iii"><a href="#path-sum-iii">Path Sum III (LeetCode 437)</a></li>
-                <li data-problem-id="longest-zigzag-path-in-a-binary-tree"><a href="#longest-zigzag-path-in-a-binary-tree">Longest ZigZag Path in a Binary Tree (LeetCode 1372)</a></li>
-                <li data-problem-id="maximum-level-sum-of-a-binary-tree"><a href="#maximum-level-sum-of-a-binary-tree">Maximum Level Sum of a Binary Tree (LeetCode 1161)</a></li>
-                <li data-problem-id="search-in-a-binary-search-tree"><a href="#search-in-a-binary-search-tree">Search in a Binary Search Tree (LeetCode 700)</a></li>
-                <li data-problem-id="delete-node-in-a-bst"><a href="#delete-node-in-a-bst">Delete Node in a BST (LeetCode 450)</a></li>
-                <li data-problem-id="keys-and-rooms"><a href="#keys-and-rooms">Keys and Rooms (LeetCode 841)</a></li>
-                <li data-problem-id="number-of-provinces"><a href="#number-of-provinces">Number of Provinces (LeetCode 547)</a></li>
-                <li data-problem-id="reorder-routes-to-make-all-paths-lead-to-the-city-zero"><a href="#reorder-routes-to-make-all-paths-lead-to-the-city-zero">Reorder Routes to Make All Paths Lead to the City Zero (LeetCode 1466)</a></li>
-                <li data-problem-id="nearest-exit-from-entrance-in-maze"><a href="#nearest-exit-from-entrance-in-maze">Nearest Exit from Entrance in Maze (LeetCode 1926)</a></li>
-                <li data-problem-id="smallest-number-in-infinite-set"><a href="#smallest-number-in-infinite-set">Smallest Number in Infinite Set (LeetCode 2336)</a></li>
-                <li data-problem-id="maximum-subsequence-score"><a href="#maximum-subsequence-score">Maximum Subsequence Score (LeetCode 2542)</a></li>
-                <li data-problem-id="total-cost-to-hire-k-workers"><a href="#total-cost-to-hire-k-workers">Total Cost to Hire K Workers (LeetCode 2462)</a></li>
-                <li data-problem-id="guess-number-higher-or-lower"><a href="#guess-number-higher-or-lower">Guess Number Higher or Lower (LeetCode 374)</a></li>
-                <li data-problem-id="successful-pairs-of-spells-and-potions"><a href="#successful-pairs-of-spells-and-potions">Successful Pairs of Spells and Potions (LeetCode 2300)</a></li>
-                <li data-problem-id="koko-eating-bananas"><a href="#koko-eating-bananas">Koko Eating Bananas (LeetCode 875)</a></li>
-                <li data-problem-id="combination-sum-iii"><a href="#combination-sum-iii">Combination Sum III (LeetCode 216)</a></li>
-                <li data-problem-id="n-th-tribonacci-number"><a href="#n-th-tribonacci-number">N-th Tribonacci Number (LeetCode 1137)</a></li>
-                <li data-problem-id="min-cost-climbing-stairs"><a href="#min-cost-climbing-stairs">Min Cost Climbing Stairs (LeetCode 746)</a></li>
-                <li data-problem-id="domino-and-tromino-tiling"><a href="#domino-and-tromino-tiling">Domino and Tromino Tiling (LeetCode 790)</a></li>
-                <li data-problem-id="best-time-to-buy-and-sell-stock-with-transaction-fee"><a href="#best-time-to-buy-and-sell-stock-with-transaction-fee">Best Time to Buy and Sell Stock with Transaction Fee (LeetCode 714)</a></li>
-                <li data-problem-id="minimum-flips-to-make-a-or-b-equal-to-c"><a href="#minimum-flips-to-make-a-or-b-equal-to-c">Minimum Flips to Make a OR b Equal to c (LeetCode 1318)</a></li>
-                <li data-problem-id="search-suggestions-system"><a href="#search-suggestions-system">Search Suggestions System (LeetCode 1268)</a></li>
-                <li data-problem-id="online-stock-span"><a href="#online-stock-span">Online Stock Span (LeetCode 901)</a></li>
-                <li data-problem-id="merge-sorted-array"><a href="#merge-sorted-array">Merge Sorted Array (LeetCode 88)</a></li>
-                <li data-problem-id="remove-element"><a href="#remove-element">Remove Element (LeetCode 27)</a></li>
-                <li data-problem-id="remove-duplicates-from-sorted-array"><a href="#remove-duplicates-from-sorted-array">Remove Duplicates from Sorted Array (LeetCode 26)</a></li>
-                <li data-problem-id="remove-duplicates-from-sorted-array-ii"><a href="#remove-duplicates-from-sorted-array-ii">Remove Duplicates from Sorted Array II (LeetCode 80)</a></li>
-                <li data-problem-id="h-index"><a href="#h-index">H-Index (LeetCode 274)</a></li>
-                <li data-problem-id="insert-delete-getrandom-o1"><a href="#insert-delete-getrandom-o1">Insert Delete GetRandom O(1) (LeetCode 380)</a></li>
-                <li data-problem-id="gas-station"><a href="#gas-station">Gas Station (LeetCode 134)</a></li>
-                <li data-problem-id="candy"><a href="#candy">Candy (LeetCode 135)</a></li>
-                <li data-problem-id="integer-to-roman"><a href="#integer-to-roman">Integer to Roman (LeetCode 12)</a></li>
-                <li data-problem-id="length-of-last-word"><a href="#length-of-last-word">Length of Last Word (LeetCode 58)</a></li>
-                <li data-problem-id="zigzag-conversion"><a href="#zigzag-conversion">Zigzag Conversion (LeetCode 6)</a></li>
-                <li data-problem-id="find-the-index-of-the-first-occurrence-in-a-string"><a href="#find-the-index-of-the-first-occurrence-in-a-string">Find the Index of the First Occurrence in a String (LeetCode 28)</a></li>
-                <li data-problem-id="text-justification"><a href="#text-justification">Text Justification (LeetCode 68)</a></li>
-                <li data-problem-id="minimum-size-subarray-sum"><a href="#minimum-size-subarray-sum">Minimum Size Subarray Sum (LeetCode 209)</a></li>
-                <li data-problem-id="substring-with-concatenation-of-all-words"><a href="#substring-with-concatenation-of-all-words">Substring with Concatenation of All Words (LeetCode 30)</a></li>
-                <li data-problem-id="valid-sudoku"><a href="#valid-sudoku">Valid Sudoku (LeetCode 36)</a></li>
-                <li data-problem-id="word-pattern"><a href="#word-pattern">Word Pattern (LeetCode 290)</a></li>
-                <li data-problem-id="happy-number"><a href="#happy-number">Happy Number (LeetCode 202)</a></li>
-                <li data-problem-id="summary-ranges"><a href="#summary-ranges">Summary Ranges (LeetCode 228)</a></li>
-                <li data-problem-id="simplify-path"><a href="#simplify-path">Simplify Path (LeetCode 71)</a></li>
-                <li data-problem-id="evaluate-reverse-polish-notation"><a href="#evaluate-reverse-polish-notation">Evaluate Reverse Polish Notation (LeetCode 150)</a></li>
-                <li data-problem-id="basic-calculator"><a href="#basic-calculator">Basic Calculator (LeetCode 224)</a></li>
-                <li data-problem-id="reverse-linked-list-ii"><a href="#reverse-linked-list-ii">Reverse Linked List II (LeetCode 92)</a></li>
-                <li data-problem-id="remove-duplicates-from-sorted-list-ii"><a href="#remove-duplicates-from-sorted-list-ii">Remove Duplicates from Sorted List II (LeetCode 82)</a></li>
-                <li data-problem-id="rotate-list"><a href="#rotate-list">Rotate List (LeetCode 61)</a></li>
-                <li data-problem-id="partition-list"><a href="#partition-list">Partition List (LeetCode 86)</a></li>
-                <li data-problem-id="construct-binary-tree-from-inorder-and-postorder-traversal"><a href="#construct-binary-tree-from-inorder-and-postorder-traversal">Construct Binary Tree from Inorder and Postorder Traversal (LeetCode 106)</a></li>
-                <li data-problem-id="populating-next-right-pointers-in-each-node-ii"><a href="#populating-next-right-pointers-in-each-node-ii">Populating Next Right Pointers in Each Node II (LeetCode 117)</a></li>
-                <li data-problem-id="path-sum"><a href="#path-sum">Path Sum (LeetCode 112)</a></li>
-                <li data-problem-id="sum-root-to-leaf-numbers"><a href="#sum-root-to-leaf-numbers">Sum Root to Leaf Numbers (LeetCode 129)</a></li>
-                <li data-problem-id="binary-search-tree-iterator"><a href="#binary-search-tree-iterator">Binary Search Tree Iterator (LeetCode 173)</a></li>
-                <li data-problem-id="count-complete-tree-nodes"><a href="#count-complete-tree-nodes">Count Complete Tree Nodes (LeetCode 222)</a></li>
-                <li data-problem-id="average-of-levels-in-binary-tree"><a href="#average-of-levels-in-binary-tree">Average of Levels in Binary Tree (LeetCode 637)</a></li>
-                <li data-problem-id="binary-tree-zigzag-level-order-traversal"><a href="#binary-tree-zigzag-level-order-traversal">Binary Tree Zigzag Level Order Traversal (LeetCode 103)</a></li>
-                <li data-problem-id="minimum-absolute-difference-in-bst"><a href="#minimum-absolute-difference-in-bst">Minimum Absolute Difference in BST (LeetCode 530)</a></li>
-                <li data-problem-id="surrounded-regions"><a href="#surrounded-regions">Surrounded Regions (LeetCode 130)</a></li>
-                <li data-problem-id="course-schedule-ii"><a href="#course-schedule-ii">Course Schedule II (LeetCode 210)</a></li>
-                <li data-problem-id="snakes-and-ladders"><a href="#snakes-and-ladders">Snakes and Ladders (LeetCode 909)</a></li>
-                <li data-problem-id="minimum-genetic-mutation"><a href="#minimum-genetic-mutation">Minimum Genetic Mutation (LeetCode 433)</a></li>
-                <li data-problem-id="word-ladder"><a href="#word-ladder">Word Ladder (LeetCode 127)</a></li>
-                <li data-problem-id="combinations"><a href="#combinations">Combinations (LeetCode 77)</a></li>
-                <li data-problem-id="n-queens-ii"><a href="#n-queens-ii">N-Queens II (LeetCode 52)</a></li>
-                <li data-problem-id="convert-sorted-array-to-binary-search-tree"><a href="#convert-sorted-array-to-binary-search-tree">Convert Sorted Array to Binary Search Tree (LeetCode 108)</a></li>
-                <li data-problem-id="construct-quad-tree"><a href="#construct-quad-tree">Construct Quad Tree (LeetCode 427)</a></li>
-                <li data-problem-id="maximum-sum-circular-subarray"><a href="#maximum-sum-circular-subarray">Maximum Sum Circular Subarray (LeetCode 918)</a></li>
-                <li data-problem-id="ipo"><a href="#ipo">IPO (LeetCode 502)</a></li>
-                <li data-problem-id="find-k-pairs-with-smallest-sums"><a href="#find-k-pairs-with-smallest-sums">Find K Pairs with Smallest Sums (LeetCode 373)</a></li>
-                <li data-problem-id="add-binary"><a href="#add-binary">Add Binary (LeetCode 67)</a></li>
-                <li data-problem-id="single-number-ii"><a href="#single-number-ii">Single Number II (LeetCode 137)</a></li>
-                <li data-problem-id="bitwise-and-of-numbers-range"><a href="#bitwise-and-of-numbers-range">Bitwise AND of Numbers Range (LeetCode 201)</a></li>
-                <li data-problem-id="palindrome-number"><a href="#palindrome-number">Palindrome Number (LeetCode 9)</a></li>
-                <li data-problem-id="plus-one"><a href="#plus-one">Plus One (LeetCode 66)</a></li>
-                <li data-problem-id="factorial-trailing-zeroes"><a href="#factorial-trailing-zeroes">Factorial Trailing Zeroes (LeetCode 172)</a></li>
-                <li data-problem-id="sqrtx"><a href="#sqrtx">Sqrt(x) (LeetCode 69)</a></li>
-                <li data-problem-id="powx-n"><a href="#powx-n">Pow(x, n) (LeetCode 50)</a></li>
-                <li data-problem-id="max-points-on-a-line"><a href="#max-points-on-a-line">Max Points on a Line (LeetCode 149)</a></li>
-                <li data-problem-id="triangle"><a href="#triangle">Triangle (LeetCode 120)</a></li>
-                <li data-problem-id="unique-paths-ii"><a href="#unique-paths-ii">Unique Paths II (LeetCode 63)</a></li>
-                <li data-problem-id="interleaving-string"><a href="#interleaving-string">Interleaving String (LeetCode 97)</a></li>
-                <li data-problem-id="best-time-to-buy-and-sell-stock-iii"><a href="#best-time-to-buy-and-sell-stock-iii">Best Time to Buy and Sell Stock III (LeetCode 123)</a></li>
-                <li data-problem-id="best-time-to-buy-and-sell-stock-iv"><a href="#best-time-to-buy-and-sell-stock-iv">Best Time to Buy and Sell Stock IV (LeetCode 188)</a></li>
-                <li data-problem-id="maximal-square"><a href="#maximal-square">Maximal Square (LeetCode 221)</a></li>
+                                <li value="1" data-problem-id="count-distinct-characters"><a href="#count-distinct-characters">Find Number of Characters in String, Only Characters</a></li>
+                <li value="2" data-problem-id="n-repeated-element"><a href="#n-repeated-element">N-Repeated Element in a Size 2N Array</a></li>
+                <li value="3" data-problem-id="last-four-characters"><a href="#last-four-characters">Print the Last Four Characters of a String</a></li>
+                <li value="4" data-problem-id="reverse-string"><a href="#reverse-string">String Reverse</a></li>
+                <li value="5" data-problem-id="reverse-integer"><a href="#reverse-integer">Java Program to Reverse Number</a></li>
+                <li value="6" data-problem-id="factorial"><a href="#factorial">Java Program to Find Factorial</a></li>
+                <li value="7" data-problem-id="print-prime-numbers"><a href="#print-prime-numbers">Print Prime Numbers</a></li>
+                <li value="8" data-problem-id="all-unique-characters"><a href="#all-unique-characters">To Determine If a String Has All Unique Characters</a></li>
+                <li value="9" data-problem-id="fibonacci-series"><a href="#fibonacci-series">Fibonacci Series</a></li>
+                <li value="10" data-problem-id="sort-zero-one"><a href="#sort-zero-one">Array [0,1] in Sorted Order</a></li>
+                <li value="11" data-problem-id="sort-colors"><a href="#sort-colors">Sort [0,1,2] Array Elements (Sort Colors)</a></li>
+                <li value="12" data-problem-id="first-unique-character"><a href="#first-unique-character">First Unique Character in a String</a></li>
+                <li value="13" data-problem-id="three-sum"><a href="#three-sum">3Sum</a></li>
+                <li value="14" data-problem-id="valid-palindrome-ii"><a href="#valid-palindrome-ii">Valid Palindrome II</a></li>
+                <li value="15" data-problem-id="duplicate-characters"><a href="#duplicate-characters">Print duplicateCharsInString</a></li>
+                <li value="16" data-problem-id="max-number-rearranged"><a href="#max-number-rearranged">MaxNumRearraged make largest number</a></li>
+                <li value="17" data-problem-id="array-rotation"><a href="#array-rotation">Shift array elements left/right Rotate</a></li>
+                <li value="18" data-problem-id="staircase"><a href="#staircase">Staircase</a></li>
+                <li value="19" data-problem-id="binary-search-source"><a href="#binary-search-source">Binary Search</a></li>
+                <li value="20" data-problem-id="pangram"><a href="#pangram">Panagram or not</a></li>
+                <li value="21" data-problem-id="array-minimum-maximum"><a href="#array-minimum-maximum">Maximum/minimum of an array</a></li>
+                <li value="22" data-problem-id="rotated-array-pivot"><a href="#rotated-array-pivot">Pivot of Sorted Rotated Array</a></li>
+                <li value="23" data-problem-id="running-sum"><a href="#running-sum">Running Sum of 1D Array</a></li>
+                <li value="24" data-problem-id="pivot-index"><a href="#pivot-index">Find pivoting Index</a></li>
+                <li value="25" data-problem-id="valid-palindrome-source"><a href="#valid-palindrome-source">Valid Palindrome</a></li>
+                <li value="26" data-problem-id="valid-anagram"><a href="#valid-anagram">242. Valid Anagram</a></li>
+                <li value="27" data-problem-id="stream-string-sort"><a href="#stream-string-sort">Sort Java String using Stream API</a></li>
+                <li value="28" data-problem-id="rest-assured-deserialization"><a href="#rest-assured-deserialization">Deserialization in Rest Assured</a></li>
+                <li value="29" data-problem-id="flood-fill"><a href="#flood-fill">Flood Fill</a></li>
+                <li value="30" data-problem-id="lowest-common-ancestor-bst"><a href="#lowest-common-ancestor-bst">235. Lowest Common Ancestor of a Binary Search Tree</a></li>
+                <li value="31" data-problem-id="balanced-binary-tree"><a href="#balanced-binary-tree">110. Balanced Binary Tree</a></li>
+                <li value="32" data-problem-id="first-bad-version"><a href="#first-bad-version">First Bad Version</a></li>
+                <li value="33" data-problem-id="ransom-note"><a href="#ransom-note">Ransom Note</a></li>
+                <li value="34" data-problem-id="four-sum-ii"><a href="#four-sum-ii">4 Sum II</a></li>
+                <li value="35" data-problem-id="fizz-buzz"><a href="#fizz-buzz">FizzBuzz</a></li>
+                <li value="36" data-problem-id="longest-substring-k-repeats"><a href="#longest-substring-k-repeats">Longest Substring with At Least K Repeating Characters</a></li>
+                <li value="37" data-problem-id="kth-smallest-matrix"><a href="#kth-smallest-matrix">Kth Smallest Element in a Sorted Matrix</a></li>
+                <li value="38" data-problem-id="sum-without-operators"><a href="#sum-without-operators">Sum of Two Integers without + and -</a></li>
+                <li value="39" data-problem-id="subtract-without-operators"><a href="#subtract-without-operators">Subtract Two Integers without + and -</a></li>
+                <li value="40" data-problem-id="reverse-preserving-spaces"><a href="#reverse-preserving-spaces">Reverse a String Preserving the Order of Spaces</a></li>
+                <li value="41" data-problem-id="reverse-words-capitalize"><a href="#reverse-words-capitalize">Reverse Each Word and Capitalize</a></li>
+                <li value="42" data-problem-id="stack-using-queues"><a href="#stack-using-queues">Implement Stack using Queues</a></li>
+                <li value="43" data-problem-id="queue-using-stacks"><a href="#queue-using-stacks">Implement Queue using Stacks</a></li>
+                <li value="44" data-problem-id="top-k-frequent"><a href="#top-k-frequent">Top K Frequent Elements</a></li>
+                <li value="45" data-problem-id="isomorphic-strings"><a href="#isomorphic-strings">Isomorphic Strings</a></li>
+                <li value="46" data-problem-id="sorted-squares"><a href="#sorted-squares">Squares of a Sorted Array</a></li>
+                <li value="47" data-problem-id="increasing-triplet"><a href="#increasing-triplet">Increasing Triplet Subsequence</a></li>
+                <li value="48" data-problem-id="largest-perimeter"><a href="#largest-perimeter">Largest Perimeter Triangle</a></li>
+                <li value="49" data-problem-id="destination-city"><a href="#destination-city">Destination City</a></li>
+                <li value="50" data-problem-id="maximum-average-subarray"><a href="#maximum-average-subarray">Maximum Average Subarray I</a></li>
+                <li value="51" data-problem-id="pattern-123"><a href="#pattern-123">Pattern123</a></li>
+                <li value="52" data-problem-id="pattern-123-fibo"><a href="#pattern-123-fibo">Pattern123Fibo</a></li>
+                <li value="53" data-problem-id="pattern-even-repeat"><a href="#pattern-even-repeat">Pattern123EvenRepeat</a></li>
+                <li value="54" data-problem-id="recursive-numbers"><a href="#recursive-numbers">Print Numbers Using Recursion</a></li>
+                <li value="55" data-problem-id="swap-without-third-variable"><a href="#swap-without-third-variable">Swap Values without a Third Variable</a></li>
+                <li value="56" data-problem-id="highest-second-highest"><a href="#highest-second-highest">Print Highest and Second Highest Number in Array</a></li>
+                <li value="57" data-problem-id="broken-links-selenium"><a href="#broken-links-selenium">Find Broken Links with Selenium WebDriver</a></li>
+                <li value="58" data-problem-id="string-permutations"><a href="#string-permutations">Print All Permutations of a String</a></li>
+                <li value="59" data-problem-id="reverse-words-source"><a href="#reverse-words-source">Reverse Words in a String</a></li>
+                <li value="60" data-problem-id="product-except-self"><a href="#product-except-self">Product of Array Except Self</a></li>
+                <li value="61" data-problem-id="move-zeroes-source"><a href="#move-zeroes-source">Move Zeroes</a></li>
+                <li value="62" data-problem-id="is-subsequence"><a href="#is-subsequence">Is Subsequence</a></li>
+                <li value="63" data-problem-id="container-most-water"><a href="#container-most-water">Container With Most Water</a></li>
+                <li value="64" data-problem-id="decode-string"><a href="#decode-string">Decode String</a></li>
+                <li value="65" data-problem-id="reverse-linked-list"><a href="#reverse-linked-list">Reverse Linked List</a></li>
+                <li value="66" data-problem-id="maximum-depth-tree"><a href="#maximum-depth-tree">Maximum Depth of Binary Tree</a></li>
+                <li value="67" data-problem-id="lca-binary-tree"><a href="#lca-binary-tree">Lowest Common Ancestor of a Binary Tree</a></li>
+                <li value="68" data-problem-id="binary-tree-right-side-view"><a href="#binary-tree-right-side-view">Binary Tree Right Side View</a></li>
+                <li value="69" data-problem-id="evaluate-division"><a href="#evaluate-division">Evaluate Division</a></li>
+                <li value="70" data-problem-id="rotting-oranges"><a href="#rotting-oranges">Rotting Oranges</a></li>
+                <li value="71" data-problem-id="kth-largest-element"><a href="#kth-largest-element">Kth Largest Element in an Array</a></li>
+                <li value="72" data-problem-id="find-peak-element"><a href="#find-peak-element">Find Peak Element</a></li>
+                <li value="73" data-problem-id="phone-letter-combinations"><a href="#phone-letter-combinations">Letter Combinations of a Phone Number</a></li>
+                <li value="74" data-problem-id="house-robber"><a href="#house-robber">House Robber</a></li>
+                <li value="75" data-problem-id="unique-paths"><a href="#unique-paths">Unique Paths</a></li>
+                <li value="76" data-problem-id="longest-common-subsequence"><a href="#longest-common-subsequence">Longest Common Subsequence</a></li>
+                <li value="77" data-problem-id="edit-distance"><a href="#edit-distance">Edit Distance</a></li>
+                <li value="78" data-problem-id="single-number"><a href="#single-number">Single Number</a></li>
+                <li value="79" data-problem-id="implement-trie"><a href="#implement-trie">Implement Trie (Prefix Tree)</a></li>
+                <li value="80" data-problem-id="minimum-arrows"><a href="#minimum-arrows">Minimum Number of Arrows to Burst Balloons</a></li>
+                <li value="81" data-problem-id="daily-temperatures"><a href="#daily-temperatures">Daily Temperatures</a></li>
+                <li value="82" data-problem-id="majority-element-source"><a href="#majority-element-source">Majority Element</a></li>
+                <li value="83" data-problem-id="rotate-array-source"><a href="#rotate-array-source">Rotate Array</a></li>
+                <li value="84" data-problem-id="best-time-stock-one"><a href="#best-time-stock-one">Best Time to Buy and Sell Stock</a></li>
+                <li value="85" data-problem-id="best-time-stock-two"><a href="#best-time-stock-two">Best Time to Buy and Sell Stock II</a></li>
+                <li value="86" data-problem-id="jump-game"><a href="#jump-game">Jump Game</a></li>
+                <li value="87" data-problem-id="jump-game-two"><a href="#jump-game-two">Jump Game II</a></li>
+                <li value="88" data-problem-id="trapping-rain-water"><a href="#trapping-rain-water">Trapping Rain Water</a></li>
+                <li value="89" data-problem-id="roman-to-integer"><a href="#roman-to-integer">Roman to Integer</a></li>
+                <li value="90" data-problem-id="longest-common-prefix"><a href="#longest-common-prefix">Longest Common Prefix</a></li>
+                <li value="91" data-problem-id="three-sum-source"><a href="#three-sum-source">3Sum</a></li>
+                <li value="92" data-problem-id="longest-substring-no-repeat"><a href="#longest-substring-no-repeat">Longest Substring Without Repeating Characters</a></li>
+                <li value="93" data-problem-id="minimum-window-substring"><a href="#minimum-window-substring">Minimum Window Substring</a></li>
+                <li value="94" data-problem-id="spiral-matrix"><a href="#spiral-matrix">Spiral Matrix</a></li>
+                <li value="95" data-problem-id="rotate-image"><a href="#rotate-image">Rotate Image</a></li>
+                <li value="96" data-problem-id="set-matrix-zeroes"><a href="#set-matrix-zeroes">Set Matrix Zeroes</a></li>
+                <li value="97" data-problem-id="group-anagrams"><a href="#group-anagrams">Group Anagrams</a></li>
+                <li value="98" data-problem-id="two-sum-source"><a href="#two-sum-source">Two Sum</a></li>
+                <li value="99" data-problem-id="longest-consecutive-sequence"><a href="#longest-consecutive-sequence">Longest Consecutive Sequence</a></li>
+                <li value="100" data-problem-id="merge-intervals"><a href="#merge-intervals">Merge Intervals</a></li>
+                <li value="101" data-problem-id="valid-parentheses"><a href="#valid-parentheses">Valid Parentheses</a></li>
+                <li value="102" data-problem-id="min-stack"><a href="#min-stack">Min Stack</a></li>
+                <li value="103" data-problem-id="linked-list-cycle"><a href="#linked-list-cycle">Linked List Cycle</a></li>
+                <li value="104" data-problem-id="add-two-numbers"><a href="#add-two-numbers">Add Two Numbers</a></li>
+                <li value="105" data-problem-id="merge-two-sorted-lists"><a href="#merge-two-sorted-lists">Merge Two Sorted Lists</a></li>
+                <li value="106" data-problem-id="copy-list-random-pointer"><a href="#copy-list-random-pointer">Copy List with Random Pointer</a></li>
+                <li value="107" data-problem-id="reverse-nodes-k-group"><a href="#reverse-nodes-k-group">Reverse Nodes in k-Group</a></li>
+                <li value="108" data-problem-id="lru-cache"><a href="#lru-cache">LRU Cache</a></li>
+                <li value="109" data-problem-id="invert-binary-tree"><a href="#invert-binary-tree">Invert Binary Tree</a></li>
+                <li value="110" data-problem-id="symmetric-tree"><a href="#symmetric-tree">Symmetric Tree</a></li>
+                <li value="111" data-problem-id="construct-tree-preorder-inorder"><a href="#construct-tree-preorder-inorder">Construct Binary Tree from Preorder and Inorder Traversal</a></li>
+                <li value="112" data-problem-id="flatten-binary-tree"><a href="#flatten-binary-tree">Flatten Binary Tree to Linked List</a></li>
+                <li value="113" data-problem-id="binary-tree-maximum-path-sum"><a href="#binary-tree-maximum-path-sum">Binary Tree Maximum Path Sum</a></li>
+                <li value="114" data-problem-id="binary-tree-level-order"><a href="#binary-tree-level-order">Binary Tree Level Order Traversal</a></li>
+                <li value="115" data-problem-id="kth-smallest-bst"><a href="#kth-smallest-bst">Kth Smallest Element in a BST</a></li>
+                <li value="116" data-problem-id="validate-bst"><a href="#validate-bst">Validate Binary Search Tree</a></li>
+                <li value="117" data-problem-id="number-of-islands"><a href="#number-of-islands">Number of Islands</a></li>
+                <li value="118" data-problem-id="course-schedule"><a href="#course-schedule">Course Schedule</a></li>
+                <li value="119" data-problem-id="permutations"><a href="#permutations">Permutations</a></li>
+                <li value="120" data-problem-id="combination-sum"><a href="#combination-sum">Combination Sum</a></li>
+                <li value="121" data-problem-id="generate-parentheses"><a href="#generate-parentheses">Generate Parentheses</a></li>
+                <li value="122" data-problem-id="word-search"><a href="#word-search">Word Search</a></li>
+                <li value="123" data-problem-id="sort-list"><a href="#sort-list">Sort List</a></li>
+                <li value="124" data-problem-id="merge-k-sorted-lists"><a href="#merge-k-sorted-lists">Merge k Sorted Lists</a></li>
+                <li value="125" data-problem-id="maximum-subarray"><a href="#maximum-subarray">Maximum Subarray</a></li>
+                <li value="126" data-problem-id="search-insert-position"><a href="#search-insert-position">Search Insert Position</a></li>
+                <li value="127" data-problem-id="search-2d-matrix"><a href="#search-2d-matrix">Search a 2D Matrix</a></li>
+                <li value="128" data-problem-id="search-rotated-sorted-array"><a href="#search-rotated-sorted-array">Search in Rotated Sorted Array</a></li>
+                <li value="129" data-problem-id="first-last-position"><a href="#first-last-position">Find First and Last Position of Element in Sorted Array</a></li>
+                <li value="130" data-problem-id="find-min-rotated-array"><a href="#find-min-rotated-array">Find Minimum in Rotated Sorted Array</a></li>
+                <li value="131" data-problem-id="median-two-sorted-arrays"><a href="#median-two-sorted-arrays">Median of Two Sorted Arrays</a></li>
+                <li value="132" data-problem-id="median-data-stream"><a href="#median-data-stream">Find Median from Data Stream</a></li>
+                <li value="133" data-problem-id="climbing-stairs"><a href="#climbing-stairs">Climbing Stairs</a></li>
+                <li value="134" data-problem-id="word-break"><a href="#word-break">Word Break</a></li>
+                <li value="135" data-problem-id="coin-change"><a href="#coin-change">Coin Change</a></li>
+                <li value="136" data-problem-id="coin-change-two"><a href="#coin-change-two">Coin Change II</a></li>
+                <li value="137" data-problem-id="longest-increasing-subsequence"><a href="#longest-increasing-subsequence">Longest Increasing Subsequence</a></li>
+                <li value="138" data-problem-id="minimum-path-sum"><a href="#minimum-path-sum">Minimum Path Sum</a></li>
+                <li value="139" data-problem-id="longest-palindromic-substring"><a href="#longest-palindromic-substring">Longest Palindromic Substring</a></li>
+                <li value="140" data-problem-id="remove-nth-node-end"><a href="#remove-nth-node-end">Remove Nth Node From End of List</a></li>
+                <li value="141" data-problem-id="insert-interval"><a href="#insert-interval">Insert Interval</a></li>
+                <li value="142" data-problem-id="two-sum-sorted"><a href="#two-sum-sorted">Two Sum II - Input Array Is Sorted</a></li>
+                <li value="143" data-problem-id="n-repeated-element-source"><a href="#n-repeated-element-source">N-Repeated Element in Size 2N Array</a></li>
+                <li value="144" data-problem-id="contains-duplicate-two"><a href="#contains-duplicate-two">Contains Duplicate II</a></li>
+                <li value="145" data-problem-id="longest-increasing-path-matrix"><a href="#longest-increasing-path-matrix">Longest Increasing Path in a Matrix</a></li>
+                <li value="146" data-problem-id="word-search-repeat"><a href="#word-search-repeat">Word Search</a></li>
+                <li value="147" data-problem-id="game-of-life"><a href="#game-of-life">Game of Life</a></li>
+                <li value="148" data-problem-id="sort-colors-source"><a href="#sort-colors-source">Sort Colors</a></li>
+                <li value="149" data-problem-id="majority-element-final"><a href="#majority-element-final">Majority Element</a></li>
+                <li value="150" data-problem-id="linked-list-palindrome"><a href="#linked-list-palindrome">Palindrome Linked List</a></li>
+                <li value="151" data-problem-id="mirror-tree"><a href="#mirror-tree">Mirror a Binary Tree</a></li>
+                <li value="152" data-problem-id="rotate-2d-array"><a href="#rotate-2d-array">Rotate a 2D Array by 90 Degrees</a></li>
+                <li value="153" data-problem-id="clone-graph"><a href="#clone-graph">Clone Graph (LeetCode 133)</a></li>
+                <li value="154" data-problem-id="graph-valid-tree"><a href="#graph-valid-tree">Graph Valid Tree (LeetCode 261)</a></li>
+                <li value="155" data-problem-id="palindromic-substrings"><a href="#palindromic-substrings">Palindromic Substrings (LeetCode 647)</a></li>
+                <li value="156" data-problem-id="missing-number"><a href="#missing-number">Missing Number (LeetCode 268)</a></li>
+                <li value="157" data-problem-id="reorder-list"><a href="#reorder-list">Reorder List (LeetCode 143)</a></li>
+                <li value="158" data-problem-id="alien-dictionary"><a href="#alien-dictionary">Alien Dictionary (LeetCode 269)</a></li>
+                <li value="159" data-problem-id="encode-and-decode-strings"><a href="#encode-and-decode-strings">Encode and Decode Strings (LeetCode 271)</a></li>
+                <li value="160" data-problem-id="maximum-product-subarray"><a href="#maximum-product-subarray">Maximum Product Subarray (LeetCode 152)</a></li>
+                <li value="161" data-problem-id="pacific-atlantic-water-flow"><a href="#pacific-atlantic-water-flow">Pacific Atlantic Water Flow (LeetCode 417)</a></li>
+                <li value="162" data-problem-id="serialize-and-deserialize-binary-tree"><a href="#serialize-and-deserialize-binary-tree">Serialize and Deserialize Binary Tree (LeetCode 297)</a></li>
+                <li value="163" data-problem-id="longest-repeating-character-replacement"><a href="#longest-repeating-character-replacement">Longest Repeating Character Replacement (LeetCode 424)</a></li>
+                <li value="164" data-problem-id="non-overlapping-intervals"><a href="#non-overlapping-intervals">Non-overlapping Intervals (LeetCode 435)</a></li>
+                <li value="165" data-problem-id="subtree-of-another-tree"><a href="#subtree-of-another-tree">Subtree of Another Tree (LeetCode 572)</a></li>
+                <li value="166" data-problem-id="reverse-bits"><a href="#reverse-bits">Reverse Bits (LeetCode 190)</a></li>
+                <li value="167" data-problem-id="number-of-1-bits"><a href="#number-of-1-bits">Number of 1 Bits (LeetCode 191)</a></li>
+                <li value="168" data-problem-id="number-of-connected-components-in-an-undirected-graph"><a href="#number-of-connected-components-in-an-undirected-graph">Number of Connected Components in an Undirected Graph (LeetCode 323)</a></li>
+                <li value="169" data-problem-id="counting-bits"><a href="#counting-bits">Counting Bits (LeetCode 338)</a></li>
+                <li value="170" data-problem-id="design-add-and-search-words-data-structure"><a href="#design-add-and-search-words-data-structure">Design Add and Search Words Data Structure (LeetCode 211)</a></li>
+                <li value="171" data-problem-id="house-robber-ii"><a href="#house-robber-ii">House Robber II (LeetCode 213)</a></li>
+                <li value="172" data-problem-id="contains-duplicate"><a href="#contains-duplicate">Contains Duplicate (LeetCode 217)</a></li>
+                <li value="173" data-problem-id="word-search-ii"><a href="#word-search-ii">Word Search II (LeetCode 212)</a></li>
+                <li value="174" data-problem-id="decode-ways"><a href="#decode-ways">Decode Ways (LeetCode 91)</a></li>
+                <li value="175" data-problem-id="meeting-rooms-ii"><a href="#meeting-rooms-ii">Meeting Rooms II (LeetCode 253)</a></li>
+                <li value="176" data-problem-id="same-tree"><a href="#same-tree">Same Tree (LeetCode 100)</a></li>
+                <li value="177" data-problem-id="meeting-rooms"><a href="#meeting-rooms">Meeting Rooms (LeetCode 252)</a></li>
+                <li value="178" data-problem-id="merge-strings-alternately"><a href="#merge-strings-alternately">Merge Strings Alternately (LeetCode 1768)</a></li>
+                <li value="179" data-problem-id="greatest-common-divisor-of-strings"><a href="#greatest-common-divisor-of-strings">Greatest Common Divisor of Strings (LeetCode 1071)</a></li>
+                <li value="180" data-problem-id="kids-with-the-greatest-number-of-candies"><a href="#kids-with-the-greatest-number-of-candies">Kids With the Greatest Number of Candies (LeetCode 1431)</a></li>
+                <li value="181" data-problem-id="can-place-flowers"><a href="#can-place-flowers">Can Place Flowers (LeetCode 605)</a></li>
+                <li value="182" data-problem-id="reverse-vowels-of-a-string"><a href="#reverse-vowels-of-a-string">Reverse Vowels of a String (LeetCode 345)</a></li>
+                <li value="183" data-problem-id="string-compression"><a href="#string-compression">String Compression (LeetCode 443)</a></li>
+                <li value="184" data-problem-id="max-number-of-k-sum-pairs"><a href="#max-number-of-k-sum-pairs">Max Number of K-Sum Pairs (LeetCode 1679)</a></li>
+                <li value="185" data-problem-id="maximum-number-of-vowels-in-a-substring-of-given-length"><a href="#maximum-number-of-vowels-in-a-substring-of-given-length">Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456)</a></li>
+                <li value="186" data-problem-id="max-consecutive-ones-iii"><a href="#max-consecutive-ones-iii">Max Consecutive Ones III (LeetCode 1004)</a></li>
+                <li value="187" data-problem-id="longest-subarray-of-1s-after-deleting-one-element"><a href="#longest-subarray-of-1s-after-deleting-one-element">Longest Subarray of 1's After Deleting One Element (LeetCode 1493)</a></li>
+                <li value="188" data-problem-id="find-the-highest-altitude"><a href="#find-the-highest-altitude">Find the Highest Altitude (LeetCode 1732)</a></li>
+                <li value="189" data-problem-id="find-the-difference-of-two-arrays"><a href="#find-the-difference-of-two-arrays">Find the Difference of Two Arrays (LeetCode 2215)</a></li>
+                <li value="190" data-problem-id="unique-number-of-occurrences"><a href="#unique-number-of-occurrences">Unique Number of Occurrences (LeetCode 1207)</a></li>
+                <li value="191" data-problem-id="determine-if-two-strings-are-close"><a href="#determine-if-two-strings-are-close">Determine if Two Strings Are Close (LeetCode 1657)</a></li>
+                <li value="192" data-problem-id="equal-row-and-column-pairs"><a href="#equal-row-and-column-pairs">Equal Row and Column Pairs (LeetCode 2352)</a></li>
+                <li value="193" data-problem-id="removing-stars-from-a-string"><a href="#removing-stars-from-a-string">Removing Stars From a String (LeetCode 2390)</a></li>
+                <li value="194" data-problem-id="asteroid-collision"><a href="#asteroid-collision">Asteroid Collision (LeetCode 735)</a></li>
+                <li value="195" data-problem-id="number-of-recent-calls"><a href="#number-of-recent-calls">Number of Recent Calls (LeetCode 933)</a></li>
+                <li value="196" data-problem-id="dota2-senate"><a href="#dota2-senate">Dota2 Senate (LeetCode 649)</a></li>
+                <li value="197" data-problem-id="delete-the-middle-node-of-a-linked-list"><a href="#delete-the-middle-node-of-a-linked-list">Delete the Middle Node of a Linked List (LeetCode 2095)</a></li>
+                <li value="198" data-problem-id="odd-even-linked-list"><a href="#odd-even-linked-list">Odd Even Linked List (LeetCode 328)</a></li>
+                <li value="199" data-problem-id="maximum-twin-sum-of-a-linked-list"><a href="#maximum-twin-sum-of-a-linked-list">Maximum Twin Sum of a Linked List (LeetCode 2130)</a></li>
+                <li value="200" data-problem-id="leaf-similar-trees"><a href="#leaf-similar-trees">Leaf-Similar Trees (LeetCode 872)</a></li>
+                <li value="201" data-problem-id="count-good-nodes-in-binary-tree"><a href="#count-good-nodes-in-binary-tree">Count Good Nodes in Binary Tree (LeetCode 1448)</a></li>
+                <li value="202" data-problem-id="path-sum-iii"><a href="#path-sum-iii">Path Sum III (LeetCode 437)</a></li>
+                <li value="203" data-problem-id="longest-zigzag-path-in-a-binary-tree"><a href="#longest-zigzag-path-in-a-binary-tree">Longest ZigZag Path in a Binary Tree (LeetCode 1372)</a></li>
+                <li value="204" data-problem-id="maximum-level-sum-of-a-binary-tree"><a href="#maximum-level-sum-of-a-binary-tree">Maximum Level Sum of a Binary Tree (LeetCode 1161)</a></li>
+                <li value="205" data-problem-id="search-in-a-binary-search-tree"><a href="#search-in-a-binary-search-tree">Search in a Binary Search Tree (LeetCode 700)</a></li>
+                <li value="206" data-problem-id="delete-node-in-a-bst"><a href="#delete-node-in-a-bst">Delete Node in a BST (LeetCode 450)</a></li>
+                <li value="207" data-problem-id="keys-and-rooms"><a href="#keys-and-rooms">Keys and Rooms (LeetCode 841)</a></li>
+                <li value="208" data-problem-id="number-of-provinces"><a href="#number-of-provinces">Number of Provinces (LeetCode 547)</a></li>
+                <li value="209" data-problem-id="reorder-routes-to-make-all-paths-lead-to-the-city-zero"><a href="#reorder-routes-to-make-all-paths-lead-to-the-city-zero">Reorder Routes to Make All Paths Lead to the City Zero (LeetCode 1466)</a></li>
+                <li value="210" data-problem-id="nearest-exit-from-entrance-in-maze"><a href="#nearest-exit-from-entrance-in-maze">Nearest Exit from Entrance in Maze (LeetCode 1926)</a></li>
+                <li value="211" data-problem-id="smallest-number-in-infinite-set"><a href="#smallest-number-in-infinite-set">Smallest Number in Infinite Set (LeetCode 2336)</a></li>
+                <li value="212" data-problem-id="maximum-subsequence-score"><a href="#maximum-subsequence-score">Maximum Subsequence Score (LeetCode 2542)</a></li>
+                <li value="213" data-problem-id="total-cost-to-hire-k-workers"><a href="#total-cost-to-hire-k-workers">Total Cost to Hire K Workers (LeetCode 2462)</a></li>
+                <li value="214" data-problem-id="guess-number-higher-or-lower"><a href="#guess-number-higher-or-lower">Guess Number Higher or Lower (LeetCode 374)</a></li>
+                <li value="215" data-problem-id="successful-pairs-of-spells-and-potions"><a href="#successful-pairs-of-spells-and-potions">Successful Pairs of Spells and Potions (LeetCode 2300)</a></li>
+                <li value="216" data-problem-id="koko-eating-bananas"><a href="#koko-eating-bananas">Koko Eating Bananas (LeetCode 875)</a></li>
+                <li value="217" data-problem-id="combination-sum-iii"><a href="#combination-sum-iii">Combination Sum III (LeetCode 216)</a></li>
+                <li value="218" data-problem-id="n-th-tribonacci-number"><a href="#n-th-tribonacci-number">N-th Tribonacci Number (LeetCode 1137)</a></li>
+                <li value="219" data-problem-id="min-cost-climbing-stairs"><a href="#min-cost-climbing-stairs">Min Cost Climbing Stairs (LeetCode 746)</a></li>
+                <li value="220" data-problem-id="domino-and-tromino-tiling"><a href="#domino-and-tromino-tiling">Domino and Tromino Tiling (LeetCode 790)</a></li>
+                <li value="221" data-problem-id="best-time-to-buy-and-sell-stock-with-transaction-fee"><a href="#best-time-to-buy-and-sell-stock-with-transaction-fee">Best Time to Buy and Sell Stock with Transaction Fee (LeetCode 714)</a></li>
+                <li value="222" data-problem-id="minimum-flips-to-make-a-or-b-equal-to-c"><a href="#minimum-flips-to-make-a-or-b-equal-to-c">Minimum Flips to Make a OR b Equal to c (LeetCode 1318)</a></li>
+                <li value="223" data-problem-id="search-suggestions-system"><a href="#search-suggestions-system">Search Suggestions System (LeetCode 1268)</a></li>
+                <li value="224" data-problem-id="online-stock-span"><a href="#online-stock-span">Online Stock Span (LeetCode 901)</a></li>
+                <li value="225" data-problem-id="merge-sorted-array"><a href="#merge-sorted-array">Merge Sorted Array (LeetCode 88)</a></li>
+                <li value="226" data-problem-id="remove-element"><a href="#remove-element">Remove Element (LeetCode 27)</a></li>
+                <li value="227" data-problem-id="remove-duplicates-from-sorted-array"><a href="#remove-duplicates-from-sorted-array">Remove Duplicates from Sorted Array (LeetCode 26)</a></li>
+                <li value="228" data-problem-id="remove-duplicates-from-sorted-array-ii"><a href="#remove-duplicates-from-sorted-array-ii">Remove Duplicates from Sorted Array II (LeetCode 80)</a></li>
+                <li value="229" data-problem-id="h-index"><a href="#h-index">H-Index (LeetCode 274)</a></li>
+                <li value="230" data-problem-id="insert-delete-getrandom-o1"><a href="#insert-delete-getrandom-o1">Insert Delete GetRandom O(1) (LeetCode 380)</a></li>
+                <li value="231" data-problem-id="gas-station"><a href="#gas-station">Gas Station (LeetCode 134)</a></li>
+                <li value="232" data-problem-id="candy"><a href="#candy">Candy (LeetCode 135)</a></li>
+                <li value="233" data-problem-id="integer-to-roman"><a href="#integer-to-roman">Integer to Roman (LeetCode 12)</a></li>
+                <li value="234" data-problem-id="length-of-last-word"><a href="#length-of-last-word">Length of Last Word (LeetCode 58)</a></li>
+                <li value="235" data-problem-id="zigzag-conversion"><a href="#zigzag-conversion">Zigzag Conversion (LeetCode 6)</a></li>
+                <li value="236" data-problem-id="find-the-index-of-the-first-occurrence-in-a-string"><a href="#find-the-index-of-the-first-occurrence-in-a-string">Find the Index of the First Occurrence in a String (LeetCode 28)</a></li>
+                <li value="237" data-problem-id="text-justification"><a href="#text-justification">Text Justification (LeetCode 68)</a></li>
+                <li value="238" data-problem-id="minimum-size-subarray-sum"><a href="#minimum-size-subarray-sum">Minimum Size Subarray Sum (LeetCode 209)</a></li>
+                <li value="239" data-problem-id="substring-with-concatenation-of-all-words"><a href="#substring-with-concatenation-of-all-words">Substring with Concatenation of All Words (LeetCode 30)</a></li>
+                <li value="240" data-problem-id="valid-sudoku"><a href="#valid-sudoku">Valid Sudoku (LeetCode 36)</a></li>
+                <li value="241" data-problem-id="word-pattern"><a href="#word-pattern">Word Pattern (LeetCode 290)</a></li>
+                <li value="242" data-problem-id="happy-number"><a href="#happy-number">Happy Number (LeetCode 202)</a></li>
+                <li value="243" data-problem-id="summary-ranges"><a href="#summary-ranges">Summary Ranges (LeetCode 228)</a></li>
+                <li value="244" data-problem-id="simplify-path"><a href="#simplify-path">Simplify Path (LeetCode 71)</a></li>
+                <li value="245" data-problem-id="evaluate-reverse-polish-notation"><a href="#evaluate-reverse-polish-notation">Evaluate Reverse Polish Notation (LeetCode 150)</a></li>
+                <li value="246" data-problem-id="basic-calculator"><a href="#basic-calculator">Basic Calculator (LeetCode 224)</a></li>
+                <li value="247" data-problem-id="reverse-linked-list-ii"><a href="#reverse-linked-list-ii">Reverse Linked List II (LeetCode 92)</a></li>
+                <li value="248" data-problem-id="remove-duplicates-from-sorted-list-ii"><a href="#remove-duplicates-from-sorted-list-ii">Remove Duplicates from Sorted List II (LeetCode 82)</a></li>
+                <li value="249" data-problem-id="rotate-list"><a href="#rotate-list">Rotate List (LeetCode 61)</a></li>
+                <li value="250" data-problem-id="partition-list"><a href="#partition-list">Partition List (LeetCode 86)</a></li>
+                <li value="251" data-problem-id="construct-binary-tree-from-inorder-and-postorder-traversal"><a href="#construct-binary-tree-from-inorder-and-postorder-traversal">Construct Binary Tree from Inorder and Postorder Traversal (LeetCode 106)</a></li>
+                <li value="252" data-problem-id="populating-next-right-pointers-in-each-node-ii"><a href="#populating-next-right-pointers-in-each-node-ii">Populating Next Right Pointers in Each Node II (LeetCode 117)</a></li>
+                <li value="253" data-problem-id="path-sum"><a href="#path-sum">Path Sum (LeetCode 112)</a></li>
+                <li value="254" data-problem-id="sum-root-to-leaf-numbers"><a href="#sum-root-to-leaf-numbers">Sum Root to Leaf Numbers (LeetCode 129)</a></li>
+                <li value="255" data-problem-id="binary-search-tree-iterator"><a href="#binary-search-tree-iterator">Binary Search Tree Iterator (LeetCode 173)</a></li>
+                <li value="256" data-problem-id="count-complete-tree-nodes"><a href="#count-complete-tree-nodes">Count Complete Tree Nodes (LeetCode 222)</a></li>
+                <li value="257" data-problem-id="average-of-levels-in-binary-tree"><a href="#average-of-levels-in-binary-tree">Average of Levels in Binary Tree (LeetCode 637)</a></li>
+                <li value="258" data-problem-id="binary-tree-zigzag-level-order-traversal"><a href="#binary-tree-zigzag-level-order-traversal">Binary Tree Zigzag Level Order Traversal (LeetCode 103)</a></li>
+                <li value="259" data-problem-id="minimum-absolute-difference-in-bst"><a href="#minimum-absolute-difference-in-bst">Minimum Absolute Difference in BST (LeetCode 530)</a></li>
+                <li value="260" data-problem-id="surrounded-regions"><a href="#surrounded-regions">Surrounded Regions (LeetCode 130)</a></li>
+                <li value="261" data-problem-id="course-schedule-ii"><a href="#course-schedule-ii">Course Schedule II (LeetCode 210)</a></li>
+                <li value="262" data-problem-id="snakes-and-ladders"><a href="#snakes-and-ladders">Snakes and Ladders (LeetCode 909)</a></li>
+                <li value="263" data-problem-id="minimum-genetic-mutation"><a href="#minimum-genetic-mutation">Minimum Genetic Mutation (LeetCode 433)</a></li>
+                <li value="264" data-problem-id="word-ladder"><a href="#word-ladder">Word Ladder (LeetCode 127)</a></li>
+                <li value="265" data-problem-id="combinations"><a href="#combinations">Combinations (LeetCode 77)</a></li>
+                <li value="266" data-problem-id="n-queens-ii"><a href="#n-queens-ii">N-Queens II (LeetCode 52)</a></li>
+                <li value="267" data-problem-id="convert-sorted-array-to-binary-search-tree"><a href="#convert-sorted-array-to-binary-search-tree">Convert Sorted Array to Binary Search Tree (LeetCode 108)</a></li>
+                <li value="268" data-problem-id="construct-quad-tree"><a href="#construct-quad-tree">Construct Quad Tree (LeetCode 427)</a></li>
+                <li value="269" data-problem-id="maximum-sum-circular-subarray"><a href="#maximum-sum-circular-subarray">Maximum Sum Circular Subarray (LeetCode 918)</a></li>
+                <li value="270" data-problem-id="ipo"><a href="#ipo">IPO (LeetCode 502)</a></li>
+                <li value="271" data-problem-id="find-k-pairs-with-smallest-sums"><a href="#find-k-pairs-with-smallest-sums">Find K Pairs with Smallest Sums (LeetCode 373)</a></li>
+                <li value="272" data-problem-id="add-binary"><a href="#add-binary">Add Binary (LeetCode 67)</a></li>
+                <li value="273" data-problem-id="single-number-ii"><a href="#single-number-ii">Single Number II (LeetCode 137)</a></li>
+                <li value="274" data-problem-id="bitwise-and-of-numbers-range"><a href="#bitwise-and-of-numbers-range">Bitwise AND of Numbers Range (LeetCode 201)</a></li>
+                <li value="275" data-problem-id="palindrome-number"><a href="#palindrome-number">Palindrome Number (LeetCode 9)</a></li>
+                <li value="276" data-problem-id="plus-one"><a href="#plus-one">Plus One (LeetCode 66)</a></li>
+                <li value="277" data-problem-id="factorial-trailing-zeroes"><a href="#factorial-trailing-zeroes">Factorial Trailing Zeroes (LeetCode 172)</a></li>
+                <li value="278" data-problem-id="sqrtx"><a href="#sqrtx">Sqrt(x) (LeetCode 69)</a></li>
+                <li value="279" data-problem-id="powx-n"><a href="#powx-n">Pow(x, n) (LeetCode 50)</a></li>
+                <li value="280" data-problem-id="max-points-on-a-line"><a href="#max-points-on-a-line">Max Points on a Line (LeetCode 149)</a></li>
+                <li value="281" data-problem-id="triangle"><a href="#triangle">Triangle (LeetCode 120)</a></li>
+                <li value="282" data-problem-id="unique-paths-ii"><a href="#unique-paths-ii">Unique Paths II (LeetCode 63)</a></li>
+                <li value="283" data-problem-id="interleaving-string"><a href="#interleaving-string">Interleaving String (LeetCode 97)</a></li>
+                <li value="284" data-problem-id="best-time-to-buy-and-sell-stock-iii"><a href="#best-time-to-buy-and-sell-stock-iii">Best Time to Buy and Sell Stock III (LeetCode 123)</a></li>
+                <li value="285" data-problem-id="best-time-to-buy-and-sell-stock-iv"><a href="#best-time-to-buy-and-sell-stock-iv">Best Time to Buy and Sell Stock IV (LeetCode 188)</a></li>
+                <li value="286" data-problem-id="maximal-square"><a href="#maximal-square">Maximal Square (LeetCode 221)</a></li>
             </ol>
         </nav>
 
         <section class="theme-picker" aria-labelledby="theme-heading">
             <h2 id="theme-heading">Java code theme</h2>
-            <p>Choose the light palette that makes code roles easiest for you to scan. Keywords, types, methods, variables, strings, and numbers use separate colors in every option.</p>
+            <p>Choose the palette that makes code roles easiest for you to scan. Dark reading mode uses its own high-contrast syntax colors so code stays readable at night.</p>
             <div class="theme-options" role="group" aria-label="Java code theme options">
                 <button class="theme-option" type="button" data-theme="contrast" aria-pressed="true">High contrast</button>
                 <button class="theme-option" type="button" data-theme="cool-contrast" aria-pressed="false">Cool contrast</button>
@@ -989,8 +1108,8 @@
         <section id="problems">
             <h2>Solved problems</h2>
 
-            <article class="problem" id="count-distinct-characters" data-source-order="1" data-topics="arrays strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">1. Find Number of Characters in String, Only Characters</h3>
+            <article class="problem" id="count-distinct-characters" data-source-order="1" data-topics="arrays strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">1. Find Number of Characters in String, Only Characters <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary">
                     <strong>Problem:</strong> Return the number of distinct characters in a string. Characters are compared exactly as written, so uppercase and lowercase letters are different.
                 </div>
@@ -1034,8 +1153,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> The loop reads each of the n characters once, and each set insertion takes expected O(1) time.</span><span class="complexity-item"><strong>Space O(k):</strong> The set stores one entry for each distinct character. If there are k distinct characters, the additional memory is O(k), which is at most O(n).</span></div>
             </article>
 
-<article class="problem" id="n-repeated-element" data-source-order="2" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">2. N-Repeated Element in a Size 2N Array</h3>
+<article class="problem" id="n-repeated-element" data-source-order="2" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">2. N-Repeated Element in a Size 2N Array <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary">
                     <strong>Problem:</strong> In an array of size <code>2N</code>, one element occurs exactly <code>N</code> times and every other element occurs once. Return the repeated element.
                 </div>
@@ -1104,8 +1223,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n) expected:</strong> Each value is inserted and looked up by <code>HashSet.add</code> once; hash-table operations are expected O(1).</span><span class="complexity-item"><strong>Space O(n):</strong> The set can hold every distinct value encountered before the first repeat.</span></div>
             </article>
 
-<article class="problem" id="last-four-characters" data-source-order="3" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">3. Print the Last Four Characters of a String</h3>
+<article class="problem" id="last-four-characters" data-source-order="3" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">3. Print the Last Four Characters of a String <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary">
                     <strong>Problem:</strong> Print the last four characters of a string. The document’s loop assumes that the input contains at least four characters.
                 </div>
@@ -1143,8 +1262,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(1):</strong> The loop executes exactly four times for a valid input.</span><span class="complexity-item"><strong>Space O(1):</strong> It stores only a length and loop index and does not build a returned string.</span></div>
             </article>
 
-<article class="problem" id="reverse-string" data-source-order="4" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">4. String Reverse</h3>
+<article class="problem" id="reverse-string" data-source-order="4" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">4. String Reverse <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given a string, return a new string whose characters appear in the opposite order. Every character, including spaces and punctuation, keeps its value but moves to its mirrored position.</div>
                 <div class="examples">
                     <div class="example">
@@ -1188,8 +1307,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Creating the character array touches n characters, and the two pointers perform at most n / 2 swaps. Both operations are linear.</span><span class="complexity-item"><strong>Space O(n):</strong> The character array contains one slot for every character in the source string, so the new working storage grows linearly with n.</span></div>
             </article>
 
-<article class="problem" id="reverse-integer" data-source-order="5" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">5. Java Program to Reverse Number</h3>
+<article class="problem" id="reverse-integer" data-source-order="5" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">5. Java Program to Reverse Number <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary">
                     <strong>Problem:</strong> Reverse the decimal digits of a signed 32-bit integer. The problem statement mentions returning <code>0</code> on overflow; the document’s printed implementation performs direct <code>int</code> arithmetic and assumes the reversed value fits.
                 </div>
@@ -1235,8 +1354,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(d):</strong> One loop iteration runs for each decimal digit.</span><span class="complexity-item"><strong>Space O(1):</strong> The source uses only the input number and one reverse accumulator.</span></div>
             </article>
 
-<article class="problem" id="factorial" data-source-order="6" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">6. Java Program to Find Factorial</h3>
+<article class="problem" id="factorial" data-source-order="6" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">6. Java Program to Find Factorial <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given a non-negative integer n, calculate n factorial: the product of every integer from 1 through n. By definition, 0 factorial is 1.</div>
                 <div class="examples">
                     <div class="example">
@@ -1275,8 +1394,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> The loop performs one multiplication for each integer from 2 through n, which is linear in n.</span><span class="complexity-item"><strong>Space O(1):</strong> The method uses a fixed number of numeric variables regardless of n and performs no allocation proportional to the input.</span></div>
             </article>
 
-<article class="problem" id="print-prime-numbers" data-source-order="7" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">7. Print Prime Numbers</h3>
+<article class="problem" id="print-prime-numbers" data-source-order="7" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">7. Print Prime Numbers <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary">
                     <strong>Problem:</strong> Print the prime numbers from <code>2</code> through <code>99</code>, as in the document. A prime number has exactly two positive factors: <code>1</code> and itself.
                 </div>
@@ -1317,8 +1436,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n√n):</strong> The source tests every candidate below 100. For each candidate, it can test divisors through its square root; for the document’s fixed range this is bounded, and in the general form it is O(n√n).</span><span class="complexity-item"><strong>Space O(p):</strong> The list stores every prime printed. For the fixed source range this is bounded; in the general form it holds p primes up to n.</span></div>
             </article>
 
-<article class="problem" id="all-unique-characters" data-source-order="8" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">8. To Determine If a String Has All Unique Characters</h3>
+<article class="problem" id="all-unique-characters" data-source-order="8" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">8. To Determine If a String Has All Unique Characters <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary">
                     <strong>Problem:</strong> Return <code>true</code> when no character occurs more than once in a string; otherwise return <code>false</code>. Matching is case-sensitive.
                 </div>
@@ -1363,8 +1482,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> The scan stops at the first duplicate or processes all n characters. Each set insertion is expected O(1), so total expected time is O(n).</span><span class="complexity-item"><strong>Space O(n):</strong> In the all-unique case, the set contains every character in the input, so it can require O(n) additional entries.</span></div>
             </article>
 
-<article class="problem" id="fibonacci-series" data-source-order="9" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">9. Fibonacci Series</h3>
+<article class="problem" id="fibonacci-series" data-source-order="9" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">9. Fibonacci Series <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary">
                     <strong>Problem:</strong> Print the first <code>n</code> values of the Fibonacci sequence, starting with <code>0, 1</code>. The document’s runnable example uses <code>n = 10</code> and an <code>int</code> array.
                 </div>
@@ -1427,8 +1546,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> It computes and prints one term for every requested position.</span><span class="complexity-item"><strong>Space O(1):</strong> Apart from the printed output, only <code>previous</code>, <code>current</code>, and <code>next</code> are kept.</span></div>
             </article>
 
-<article class="problem" id="sort-zero-one" data-source-order="10" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">10. Array [0,1] in Sorted Order</h3>
+<article class="problem" id="sort-zero-one" data-source-order="10" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">10. Array [0,1] in Sorted Order <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary">
                     <strong>Problem:</strong> Sort an array containing only <code>0</code> and <code>1</code> in place, placing every <code>0</code> before every <code>1</code>.
                 </div>
@@ -1476,8 +1595,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> The array is scanned once. Every iteration does a constant number of comparisons and, at most, one swap.</span><span class="complexity-item"><strong>Space O(1):</strong> The algorithm modifies the input array and uses only the boundary index and one temporary value for swapping.</span></div>
             </article>
 
-<article class="problem" id="sort-colors" data-source-order="11" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">11. Sort [0,1,2] Array Elements (Sort Colors)</h3>
+<article class="problem" id="sort-colors" data-source-order="11" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">11. Sort [0,1,2] Array Elements (Sort Colors) <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary">
                     <strong>Problem:</strong> Sort an array containing only <code>0</code>, <code>1</code>, and <code>2</code> in place without using a library sort.
                 </div>
@@ -1529,8 +1648,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> The current pointer advances for 0s and 1s, while the right boundary moves left for 2s. Each value is handled a constant number of times, so the total work is O(n).</span><span class="complexity-item"><strong>Space O(1):</strong> The algorithm rearranges the given array and uses only three indices and one temporary value for swapping.</span></div>
             </article>
 
-<article class="problem" id="first-unique-character" data-source-order="12" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">12. First Unique Character in a String</h3>
+<article class="problem" id="first-unique-character" data-source-order="12" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">12. First Unique Character in a String <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary">
                     <strong>Problem:</strong> Return the index of the first non-repeating character in a string. Return <code>-1</code> if every character repeats.
                 </div>
@@ -1625,8 +1744,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n²):</strong> Sorting costs O(n log n); the outer loop and two-pointer scan together cost O(n²), which dominates.</span><span class="complexity-item"><strong>Space O(m):</strong> The set stores m unique output triplets. Apart from the result set and the sorting implementation, the pointer variables use constant space.</span></div>
             </article>
 
-<article class="problem" id="valid-palindrome-ii" data-source-order="14" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">14. Valid Palindrome II</h3>
+<article class="problem" id="valid-palindrome-ii" data-source-order="14" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">14. Valid Palindrome II <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Return <code>true</code> if a string can become a palindrome after deleting at most one character.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"aba"</code></p><p><strong>Output:</strong> <code>true</code></p></div>
@@ -1668,8 +1787,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> The initial scan reaches the first mismatch once. At most two palindrome checks each scan the remaining range, so the total remains O(n).</span><span class="complexity-item"><strong>Space O(1):</strong> The method uses indices only and checks substrings by range rather than creating substring objects.</span></div>
             </article>
 
-<article class="problem" id="duplicate-characters" data-source-order="15" data-topics="arrays strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">15. Print duplicateCharsInString</h3>
+<article class="problem" id="duplicate-characters" data-source-order="15" data-topics="arrays strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">15. Print duplicateCharsInString <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Print every character that occurs more than once, together with its frequency.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"Java2Noviiice ,g,lgjouo"</code></p><p><strong>Output:</strong> <code>a---&gt;2, g---&gt;2, i---&gt;3, ,---&gt;2, o---&gt;3, v---&gt;2</code></p></div>
@@ -1698,8 +1817,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> One pass builds the frequency map and another visits at most k distinct entries, which is O(n) overall.</span><span class="complexity-item"><strong>Space O(k):</strong> The map holds one counter per distinct character, k; k is at most n.</span></div>
             </article>
 
-<article class="problem" id="max-number-rearranged" data-source-order="16" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">16. MaxNumRearraged make largest number</h3>
+<article class="problem" id="max-number-rearranged" data-source-order="16" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">16. MaxNumRearraged make largest number <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given non-negative integer values, arrange their decimal representations so the concatenated result is as large as possible. Return the resulting number as text when it may exceed an integer range.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [3, 30, 34, 5, 9]</code></p><p><strong>Output:</strong> <code>9534330</code></p></div>
@@ -1725,8 +1844,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(c log c):</strong> Sorting c characters dominates the method at O(c log c).</span><span class="complexity-item"><strong>Space O(c):</strong> Converting the displayed values to a character array creates storage proportional to c.</span></div>
             </article>
 
-<article class="problem" id="array-rotation" data-source-order="17" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">17. Shift array elements left/right Rotate</h3>
+<article class="problem" id="array-rotation" data-source-order="17" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">17. Shift array elements left/right Rotate <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given an array and a shift count d, rotate its elements left or right by d positions. Elements that move past one end reappear at the opposite end.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1, 2, 3, 4, 5], d = 2</code></p><p><strong>Output (left rotation):</strong> <code>[3, 4, 5, 1, 2]</code></p></div>
@@ -1797,8 +1916,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> It visits every position once to construct and once to print the result; this remains O(n).</span><span class="complexity-item"><strong>Space O(n):</strong> The <code>result</code> array has one entry per input entry.</span></div>
             </article>
 
-<article class="problem" id="staircase" data-source-order="18" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">18. Staircase</h3>
+<article class="problem" id="staircase" data-source-order="18" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">18. Staircase <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given a positive height n, print a right-aligned staircase made of # characters. Row r contains r hashes and the spaces needed to align its right edge.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>5</code></p><p><strong>Output:</strong> <code>    # /   ## /  ### / #### / #####</code> (each slash denotes a new line).</p></div>
@@ -1828,8 +1947,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n²):</strong> Across n rows, n characters are formed and printed per row, yielding n × n output work.</span><span class="complexity-item"><strong>Space O(n):</strong> The largest temporary character array/string for a row contains n characters.</span></div>
             </article>
 
-<article class="problem" id="binary-search-source" data-source-order="19" data-topics="binary-search" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">19. Binary Search</h3>
+<article class="problem" id="binary-search-source" data-source-order="19" data-topics="binary-search" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">19. Binary Search <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given an ascending sorted integer array and a target value, return the target index when present; otherwise return -1. The search must use the sorted order to repeatedly discard half of the range.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums = [-1, 0, 3, 5, 9, 12], target = 9</code></p><p><strong>Output:</strong> <code>4</code></p></div>
@@ -1859,8 +1978,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(log n):</strong> Each comparison removes roughly half of the remaining candidate range.</span><span class="complexity-item"><strong>Space O(1):</strong> The loop maintains only three integer positions and does not allocate input-sized storage.</span></div>
             </article>
 
-<article class="problem" id="pangram" data-source-order="20" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">20. Panagram or not</h3>
+<article class="problem" id="pangram" data-source-order="20" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">20. Panagram or not <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given a sentence, determine whether it is a pangram: it contains every English alphabet letter at least once, regardless of uppercase or lowercase form.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"thequickbrownfoxjumpsoverthelazydog"</code></p><p><strong>Output:</strong> <code>true</code></p></div>
@@ -1886,8 +2005,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Every character is inspected once for insertion into the set.</span><span class="complexity-item"><strong>Space O(1):</strong> For the stated English lowercase alphabet, the set can contain at most 26 entries, a fixed constant.</span></div>
             </article>
 
-<article class="problem" id="array-minimum-maximum" data-source-order="21" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">21. Maximum/minimum of an array</h3>
+<article class="problem" id="array-minimum-maximum" data-source-order="21" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">21. Maximum/minimum of an array <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given an integer array with at least one value, find both its minimum and maximum values while examining the array as efficiently as possible.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3, 5, 4, 1, 9]</code></p><p><strong>Output:</strong> <code>Minimum element is: 1; Maximum element is: 9</code></p></div>
@@ -1950,8 +2069,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Pairing reduces comparisons but still covers every element, so the growth rate remains O(n).</span><span class="complexity-item"><strong>Space O(1):</strong> Pair comparisons reuse the same minimum and maximum variables.</span></div>
             </article>
 
-<article class="problem" id="rotated-array-pivot" data-source-order="22" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">22. Pivot of Sorted Rotated Array</h3>
+<article class="problem" id="rotated-array-pivot" data-source-order="22" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">22. Pivot of Sorted Rotated Array <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Find the smallest value (the rotation pivot) in a sorted, rotated array.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[30, 40, 50, 10, 20]</code></p><p><strong>Output:</strong> <code>10</code></p></div>
@@ -1979,8 +2098,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(log n):</strong> Every iteration halves the interval that can contain the pivot.</span><span class="complexity-item"><strong>Space O(1):</strong> It uses only low, high, and middle indices.</span></div>
             </article>
 
-<article class="problem" id="running-sum" data-source-order="23" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">23. Running Sum of 1D Array</h3>
+<article class="problem" id="running-sum" data-source-order="23" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">23. Running Sum of 1D Array <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Replace every position with the sum of itself and all previous positions.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1, 2, 3, 4]</code></p><p><strong>Output:</strong> <code>[1, 3, 6, 10]</code></p></div>
@@ -2119,8 +2238,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> The two strings are traversed together once; checking 26 counters is constant work.</span><span class="complexity-item"><strong>Space O(1):</strong> The counter always has exactly 26 slots for the lowercase-English constraint.</span></div>
             </article>
 
-<article class="problem" id="stream-string-sort" data-source-order="27" data-topics="arrays strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">27. Sort Java String using Stream API</h3>
+<article class="problem" id="stream-string-sort" data-source-order="27" data-topics="arrays strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">27. Sort Java String using Stream API <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Sort the characters of a string, or sort a list of strings, with Java streams.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"hello world"</code></p><p><strong>Output:</strong> <code>" dehllloorw"</code></p></div>
@@ -2154,8 +2273,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(w log w):</strong> Sorting w list elements drives the O(w log w) work, excluding the cost of individual string comparisons.</span><span class="complexity-item"><strong>Space O(w):</strong> Collecting produces a new list containing w references.</span></div>
             </article>
 
-<article class="problem" id="rest-assured-deserialization" data-source-order="28" data-topics="other" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">28. Deserialization in Rest Assured</h3>
+<article class="problem" id="rest-assured-deserialization" data-source-order="28" data-topics="other" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">28. Deserialization in Rest Assured <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Concept:</strong> Convert a JSON or XML API response into a matching Java object. Serialization is the reverse: Java object to JSON/XML.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> an <code>application/json</code> response from <code>"/api/endpoint"</code>.</p><p><strong>Output:</strong> a <code>MyResponseObject</code> instance.</p></div>
@@ -2197,8 +2316,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(p):</strong> Mapping a response requires the JSON/XML parser to read p payload fields/bytes.</span><span class="complexity-item"><strong>Space O(p):</strong> The resulting Java object graph represents the parsed payload, so its size grows with p. Network time is separate from this local mapping cost.</span></div>
             </article>
 
-<article class="problem" id="flood-fill" data-source-order="29" data-topics="matrices" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">29. Flood Fill</h3>
+<article class="problem" id="flood-fill" data-source-order="29" data-topics="matrices" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">29. Flood Fill <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Recolor the starting pixel and all four-directionally connected pixels of the same original color.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2</code></p><p><strong>Output:</strong> <code>[[2,2,2],[2,2,0],[2,0,1]]</code></p></div>
@@ -2329,8 +2448,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(h):</strong> The loop takes one left or right branch per level, so it traverses at most the tree height h.</span><span class="complexity-item"><strong>Space O(1):</strong> It stores one moving node reference and does not create recursive calls.</span></div>
             </article>
 
-<article class="problem" id="balanced-binary-tree" data-source-order="31" data-topics="trees" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">31. 110. Balanced Binary Tree</h3>
+<article class="problem" id="balanced-binary-tree" data-source-order="31" data-topics="trees" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">31. 110. Balanced Binary Tree <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Return whether the height of every node’s left and right subtrees differs by no more than one.</div>
                 <figure class="source-visual generated-visual example-visual">
                     <img src="images/examples/balanced-binary-tree.svg" alt="31. 110. Balanced Binary Tree: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
@@ -2421,8 +2540,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> It makes one height computation per node rather than repeatedly recomputing subtree heights.</span><span class="complexity-item"><strong>Space O(h):</strong> Its only input-dependent auxiliary memory is the recursion path of height h.</span></div>
             </article>
 
-<article class="problem" id="first-bad-version" data-source-order="32" data-topics="binary-search" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">32. First Bad Version</h3>
+<article class="problem" id="first-bad-version" data-source-order="32" data-topics="binary-search" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">32. First Bad Version <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Versions 1 through n are released in order, and once a version is bad every later version is also bad. Use the supplied bad-version check to return the first bad version.</div>
                 <div class="examples">
                     <div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 5</code>, first bad version <code>4</code>.</p><p><strong>Output:</strong> <code>4</code></p></div>
@@ -2487,8 +2606,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(m + r):</strong> It scans all m magazine characters and all r ransom-note characters once.</span><span class="complexity-item"><strong>Space O(1):</strong> The 26-counter array is fixed-size for lowercase English letters.</span></div>
             </article>
 
-<article class="problem" id="four-sum-ii" data-source-order="34" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">34. 4 Sum II</h3>
+<article class="problem" id="four-sum-ii" data-source-order="34" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">34. 4 Sum II <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given four integer arrays of equal length, count the index tuples (i, j, k, l) for which nums1[i] + nums2[j] + nums3[k] + nums4[l] equals zero.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>nums1 = [1,2], nums2 = [-2,-1], nums3 = [-1,2], nums4 = [0,2]</code></p><p><strong>Output:</strong> <code>2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> all four arrays are <code>[0]</code></p><p><strong>Output:</strong> <code>1</code></p></div></div>
                 <figure class="source-visual"><img src="images/image21.png" alt="4 Sum II examples and the two tuples that total zero"><figcaption>Source visual: two valid zero-sum tuples.</figcaption></figure>
@@ -2517,8 +2636,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n²):</strong> There are n² pairs in each half of the four arrays.</span><span class="complexity-item"><strong>Space O(n²):</strong> The map may store a count for every first-half pair sum.</span></div>
             </article>
 
-<article class="problem" id="fizz-buzz" data-source-order="35" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">35. FizzBuzz</h3>
+<article class="problem" id="fizz-buzz" data-source-order="35" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">35. FizzBuzz <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Return <code>Fizz</code>, <code>Buzz</code>, <code>FizzBuzz</code>, or the number for every value from 1 through n.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>n = 3</code></p><p><strong>Output:</strong> <code>["1", "2", "Fizz"]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>n = 5</code></p><p><strong>Output:</strong> <code>["1", "2", "Fizz", "4", "Buzz"]</code></p></div></div>
                 <p><strong>Approach:</strong> The source checks divisibility by both 3 and 5 before the individual checks, so a multiple of 15 becomes <code>FizzBuzz</code>.</p>
@@ -2545,8 +2664,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> It performs a constant number of checks for each value.</span><span class="complexity-item"><strong>Space O(n):</strong> The returned list stores n strings.</span></div>
             </article>
 
-<article class="problem" id="longest-substring-k-repeats" data-source-order="36" data-topics="strings trees" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">36. Longest Substring with At Least K Repeating Characters</h3>
+<article class="problem" id="longest-substring-k-repeats" data-source-order="36" data-topics="strings trees" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">36. Longest Substring with At Least K Repeating Characters <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Find the longest substring in which every character occurs at least <code>k</code> times.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>s = "aaabb", k = 3</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>s = "ababbc", k = 2</code></p><p><strong>Output:</strong> <code>5</code></p></div></div>
                 <p><strong>Approach 1:</strong> The source counts the current string. Any character occurring fewer than k times cannot belong to a valid answer, so the solution splits around it and solves the pieces recursively.</p>
@@ -2613,8 +2732,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> There are 26 fixed target counts; for each, both window pointers move across the string at most once, giving O(26n) = O(n).</span><span class="complexity-item"><strong>Space O(1):</strong> The 26-slot frequency array and counters are fixed-size for lowercase English letters.</span></div>
             </article>
 
-<article class="problem" id="kth-smallest-matrix" data-source-order="37" data-topics="arrays matrices" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">37. Kth Smallest Element in a Sorted Matrix</h3>
+<article class="problem" id="kth-smallest-matrix" data-source-order="37" data-topics="arrays matrices" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">37. Kth Smallest Element in a Sorted Matrix <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Find the kth smallest value in a matrix whose rows and columns are sorted.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[1,5,9],[10,11,13],[12,13,15]], k = 8</code></p><p><strong>Output:</strong> <code>13</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[-5]], k = 1</code></p><p><strong>Output:</strong> <code>-5</code></p></div></div>
                 <p><strong>Approach:</strong> The source binary-searches the value range. For each candidate value, it counts entries no larger than it by walking from the top-right corner.</p>
@@ -2671,8 +2790,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(w):</strong> Carry bits may propagate through w bit positions. For Java’s fixed 32-bit integers this is O(1).</span><span class="complexity-item"><strong>Space O(1):</strong> It stores only the current operands and carry.</span></div>
             </article>
 
-<article class="problem" id="subtract-without-operators" data-source-order="39" data-topics="other" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">39. Subtract Two Integers without + and -</h3>
+<article class="problem" id="subtract-without-operators" data-source-order="39" data-topics="other" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">39. Subtract Two Integers without + and - <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given two integers a and b, compute a minus b without using the addition or subtraction operators. Use bit operations to combine the difference bits and required borrows.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>a = 5, b = 3</code></p><p><strong>Output:</strong> <code>2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>a = 3, b = 5</code></p><p><strong>Output:</strong> <code>-2</code></p></div></div>
                 <p><strong>Approach:</strong> The document mirrors bit addition: XOR gives the difference without a borrow, while <code>(~a) &amp; b</code> finds borrow bits to shift left.</p>
@@ -2694,8 +2813,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(w):</strong> Borrow propagation can move through w bits; for a fixed-width Java integer, that is bounded by a constant.</span><span class="complexity-item"><strong>Space O(1):</strong> The loop uses only one additional integer, <code>borrow</code>.</span></div>
             </article>
 
-<article class="problem" id="reverse-preserving-spaces" data-source-order="40" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">40. Reverse a String Preserving the Order of Spaces</h3>
+<article class="problem" id="reverse-preserving-spaces" data-source-order="40" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">40. Reverse a String Preserving the Order of Spaces <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Reverse non-space characters while leaving each space at its original position.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"My name is Ram"</code></p><p><strong>Output:</strong> <code>"ma Rsie ma nyM"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"a b"</code></p><p><strong>Output:</strong> <code>"b a"</code></p></div></div>
                 <p><strong>Approach:</strong> The source keeps two pointers. When either pointer reaches a space it skips it; otherwise it swaps the two characters.</p>
@@ -2729,8 +2848,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Each pointer moves inward over each position at most once.</span><span class="complexity-item"><strong>Space O(n):</strong> The source creates a character array copy of the input string.</span></div>
             </article>
 
-<article class="problem" id="reverse-words-capitalize" data-source-order="41" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">41. Reverse Each Word and Capitalize</h3>
+<article class="problem" id="reverse-words-capitalize" data-source-order="41" data-topics="strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">41. Reverse Each Word and Capitalize <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Reverse every word, capitalize its first character, and print the transformed words.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"how are you?"</code></p><p><strong>Output:</strong> <code>"Woh Era ?uoy"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"java code"</code></p><p><strong>Output:</strong> <code>"Avaj Edoc"</code></p></div></div>
                 <p><strong>Approach:</strong> The source splits on spaces, reverses each word in a character array, then uppercases the first reversed character.</p>
@@ -2766,8 +2885,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Every input character is split, reversed, and printed once.</span><span class="complexity-item"><strong>Space O(n):</strong> Splitting and each word’s character array use space proportional to the text.</span></div>
             </article>
 
-<article class="problem" id="stack-using-queues" data-source-order="42" data-topics="stack-queue" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">42. Implement Stack using Queues</h3>
+<article class="problem" id="stack-using-queues" data-source-order="42" data-topics="stack-queue" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">42. Implement Stack using Queues <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Implement a last-in, first-out stack using queue operations only. The stack must support push, pop, top, and empty with the expected stack behaviour.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>push(1), push(2), top(), pop(), empty()</code></p><p><strong>Output:</strong> <code>2, 2, false</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>push(7), pop(), empty()</code></p><p><strong>Output:</strong> <code>7, true</code></p></div></div>
                 <p><strong>Approach:</strong> After enqueueing a pushed value, the source rotates earlier queue values behind it so the queue front behaves as the stack top.</p>
@@ -2815,8 +2934,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time push O(n), pop/top O(1):</strong> Push rotates all existing queued values; pop and top read the front directly.</span><span class="complexity-item"><strong>Space O(n):</strong> The queue holds every stack value.</span></div>
             </article>
 
-<article class="problem" id="queue-using-stacks" data-source-order="43" data-topics="stack-queue" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">43. Implement Queue using Stacks</h3>
+<article class="problem" id="queue-using-stacks" data-source-order="43" data-topics="stack-queue" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">43. Implement Queue using Stacks <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Implement a first-in, first-out queue using stack operations only. The queue must support push, pop, peek, and empty while returning elements in insertion order.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>push(1), push(2), peek(), pop(), empty()</code></p><p><strong>Output:</strong> <code>1, 1, false</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>push(4), pop(), empty()</code></p><p><strong>Output:</strong> <code>4, true</code></p></div></div>
                 <p><strong>Approach:</strong> The source pushes into an input stack. When output is empty, it transfers all input values, reversing their order so the oldest is on top.</p>
@@ -2992,7 +3111,7 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> It compares one pair of characters for each index.</span><span class="complexity-item"><strong>Space O(1):</strong> The two 256-entry arrays are fixed-size for the source character-set assumption.</span></div>
             </article>
 
-<article class="problem" id="sorted-squares" data-source-order="46" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty=""><h3 class="problem-title">46. Squares of a Sorted Array</h3><div class="problem-summary"><strong>Problem:</strong> Given an integer array sorted in non-decreasing order, square every value and return the squared values in non-decreasing order without relying on a separate sort.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[-4,-1,0,3,10]</code></p><p><strong>Output:</strong> <code>[0,1,9,16,100]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[-7,-3,2,3,11]</code></p><p><strong>Output:</strong> <code>[4,9,9,49,121]</code></p></div></div><p><strong>Approach:</strong> The source compares absolute values at both ends and fills the result from its largest position backward.</p><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<article class="problem" id="sorted-squares" data-source-order="46" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc"><h3 class="problem-title">46. Squares of a Sorted Array <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3><div class="problem-summary"><strong>Problem:</strong> Given an integer array sorted in non-decreasing order, square every value and return the squared values in non-decreasing order without relying on a separate sort.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[-4,-1,0,3,10]</code></p><p><strong>Output:</strong> <code>[0,1,9,16,100]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[-7,-3,2,3,11]</code></p><p><strong>Output:</strong> <code>[4,9,9,49,121]</code></p></div></div><p><strong>Approach:</strong> The source compares absolute values at both ends and fills the result from its largest position backward.</p><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
 
 <span class="token-keyword">public class</span> <span class="token-type">SortedSquares</span> {
     <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
@@ -3038,7 +3157,7 @@
     }
 }</code></pre><div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> It scans the array once.</span><span class="complexity-item"><strong>Space O(1):</strong> Only two candidate values are stored.</span></div></article>
 
-<article class="problem" id="largest-perimeter" data-source-order="48" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty=""><h3 class="problem-title">48. Largest Perimeter Triangle</h3><div class="problem-summary"><strong>Problem:</strong> Given positive side lengths, choose three values that can form a non-degenerate triangle and return the greatest possible perimeter. Return zero when no valid triangle can be formed.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,1,2]</code></p><p><strong>Output:</strong> <code>5</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,1,10]</code></p><p><strong>Output:</strong> <code>0</code></p></div></div><p><strong>Approach:</strong> The source sorts and checks adjacent triples from largest down; the first satisfying the triangle inequality has the greatest perimeter.</p><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<article class="problem" id="largest-perimeter" data-source-order="48" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc"><h3 class="problem-title">48. Largest Perimeter Triangle <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3><div class="problem-summary"><strong>Problem:</strong> Given positive side lengths, choose three values that can form a non-degenerate triangle and return the greatest possible perimeter. Return zero when no valid triangle can be formed.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,1,2]</code></p><p><strong>Output:</strong> <code>5</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[1,2,1,10]</code></p><p><strong>Output:</strong> <code>0</code></p></div></div><p><strong>Approach:</strong> The source sorts and checks adjacent triples from largest down; the first satisfying the triangle inequality has the greatest perimeter.</p><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
 
 <span class="token-keyword">public class</span> <span class="token-type">LargestPerimeterTriangle</span> {
     <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
@@ -3057,7 +3176,7 @@
     }
 }</code></pre><div class="complexity"><span class="complexity-item"><strong>Time O(n log n):</strong> Sorting dominates the backward scan.</span><span class="complexity-item"><strong>Space O(1):</strong> Apart from the in-place sort, the method uses indices only.</span></div></article>
 
-<article class="problem" id="destination-city" data-source-order="49" data-topics="other" data-study-sets="" data-study-frequency="0" data-difficulty=""><h3 class="problem-title">49. Destination City</h3><div class="problem-summary"><strong>Problem:</strong> Given directed travel paths where each pair is [fromCity, toCity], return the destination city: the one city that never appears as a starting city.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[["London","New York"],["New York","Lima"],["Lima","Sao Paulo"]]</code></p><p><strong>Output:</strong> <code>"Sao Paulo"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[["A","Z"]]</code></p><p><strong>Output:</strong> <code>"Z"</code></p></div></div><p><strong>Approach:</strong> The source records every departure city, then returns the first arrival city absent from that set.</p><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
+<article class="problem" id="destination-city" data-source-order="49" data-topics="other" data-study-sets="" data-study-frequency="0" data-difficulty="misc"><h3 class="problem-title">49. Destination City <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3><div class="problem-summary"><strong>Problem:</strong> Given directed travel paths where each pair is [fromCity, toCity], return the destination city: the one city that never appears as a starting city.</div><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[["London","New York"],["New York","Lima"],["Lima","Sao Paulo"]]</code></p><p><strong>Output:</strong> <code>"Sao Paulo"</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[["A","Z"]]</code></p><p><strong>Output:</strong> <code>"Z"</code></p></div></div><p><strong>Approach:</strong> The source records every departure city, then returns the first arrival city absent from that set.</p><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">Arrays</span>;
 <span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
 <span class="token-keyword">import</span> java.util.<span class="token-type">List</span>;
 <span class="token-keyword">import</span> java.util.<span class="token-type">Set</span>;
@@ -3116,8 +3235,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Each value enters and leaves the window once.</span><span class="complexity-item"><strong>Space O(1):</strong> The method uses only scalar counters.</span></div>
             </article>
 
-<article class="problem" id="pattern-123" data-source-order="51" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">51. Pattern123</h3>
+<article class="problem" id="pattern-123" data-source-order="51" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">51. Pattern123 <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given a number of rows, print a numeric pattern in which row r contains the integers from 1 through r in ascending order.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>3</code></p><p><strong>Output:</strong> <code>1 / 1 2 / 1 2 3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>4</code></p><p><strong>Output:</strong> <code>1 / 1 2 / 1 2 3 / 1 2 3 4</code></p></div></div>
                 <figure class="source-visual"><img src="images/image27.png" alt="Ascending number pattern"><figcaption>Source visual: ascending number pattern.</figcaption></figure>
@@ -3143,8 +3262,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n²):</strong> It prints 1 + 2 + ... + n values.</span><span class="complexity-item"><strong>Space O(1):</strong> Only loop counters are stored.</span></div>
             </article>
 
-<article class="problem" id="pattern-123-fibo" data-source-order="52" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">52. Pattern123Fibo</h3>
+<article class="problem" id="pattern-123-fibo" data-source-order="52" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">52. Pattern123Fibo <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given a number of rows, print the Fibonacci sequence afresh on every row, extending that row to its required length according to the pattern shown in the source.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>3</code></p><p><strong>Output:</strong> <code>1 / 1 1 / 1 1 2</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>2</code></p><p><strong>Output:</strong> <code>1 / 1 1</code></p></div></div>
                 <figure class="source-visual"><img src="images/image50.png" alt="Fibonacci number pattern"><figcaption>Source visual: the Fibonacci sequence resets per row.</figcaption></figure>
@@ -3174,8 +3293,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n²):</strong> It prints a triangular total of values.</span><span class="complexity-item"><strong>Space O(1):</strong> Three variables are reused per row.</span></div>
             </article>
 
-<article class="problem" id="pattern-even-repeat" data-source-order="53" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">53. Pattern123EvenRepeat</h3>
+<article class="problem" id="pattern-even-repeat" data-source-order="53" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">53. Pattern123EvenRepeat <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Print odd row numbers once and even row numbers repeated by their value.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> rows <code>1..9</code></p><p><strong>Output begins:</strong> <code>1 / 22 / 3 / 4444</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> none (the source <code>main</code> calls <code>patternEvenRepeat(9)</code>)</p><p><strong>Output:</strong> <code>1 / 22 / 3 / 4444 / 5 / 666666 / 7 / 88888888 / 9</code></p></div></div>
                 <figure class="source-visual"><img src="images/image65.png" alt="Repeated even-number pattern"><figcaption>Source visual: odd rows print once; even rows repeat.</figcaption></figure>
@@ -3201,8 +3320,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(1):</strong> The source loop is fixed at rows 1 through 9, so it always performs a bounded amount of printing.</span><span class="complexity-item"><strong>Space O(1):</strong> Only loop counters are used.</span></div>
             </article>
 
-<article class="problem" id="recursive-numbers" data-source-order="54" data-topics="arrays recursion-backtracking" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">54. Print Numbers Using Recursion</h3>
+<article class="problem" id="recursive-numbers" data-source-order="54" data-topics="arrays recursion-backtracking" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">54. Print Numbers Using Recursion <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Print the integers from 1 through 12 in ascending order using recursion rather than any loop construct. Each recursive call should advance the next value to print.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>1</code></p><p><strong>Output:</strong> <code>1 2 3 4 5 6 7 8 9 10 11 12</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>12</code></p><p><strong>Output:</strong> <code>12</code></p></div></div>
                 <p><strong>Approach:</strong> The working source method prints the current value, then recurses only while it is at most 12.</p>
@@ -3222,8 +3341,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(12), or O(n) for limit n:</strong> One call is made for each printed number.</span><span class="complexity-item"><strong>Space O(12), or O(n):</strong> The recursive call stack reaches the number of printed values.</span></div>
             </article>
 
-<article class="problem" id="swap-without-third-variable" data-source-order="55" data-topics="other" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">55. Swap Values without a Third Variable</h3>
+<article class="problem" id="swap-without-third-variable" data-source-order="55" data-topics="other" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">55. Swap Values without a Third Variable <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given two integer variables, exchange their values without declaring a third temporary variable. The selected arithmetic or bitwise approach must preserve both original values.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>x = 50, y = 40</code></p><p><strong>Output:</strong> <code>x = 40, y = 50</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>x = 3, y = 8</code></p><p><strong>Output:</strong> <code>x = 8, y = 3</code></p></div></div>
                 <p><strong>Approach:</strong> The source stores the combined total in <code>x</code>, then derives the original values through subtraction.</p>
@@ -3249,8 +3368,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(1):</strong> The swap uses exactly three arithmetic operations.</span><span class="complexity-item"><strong>Space O(1):</strong> It reuses the two supplied variables.</span></div>
             </article>
 
-<article class="problem" id="highest-second-highest" data-source-order="56" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">56. Print Highest and Second Highest Number in Array</h3>
+<article class="problem" id="highest-second-highest" data-source-order="56" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">56. Print Highest and Second Highest Number in Array <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given an integer array with at least two values, identify the largest value and the second-largest value so both can be printed.</div>
                 <p class="source-note"><strong>Study note:</strong> The original document records only the title, so this guide supplies the runnable implementation.</p>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[12,35,1,10,34,1]</code></p><p><strong>Output:</strong> <code>[35,34]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[10,10,9]</code></p><p><strong>Output:</strong> <code>[10,9]</code></p></div></div>
@@ -3289,8 +3408,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Each array value is compared with the two tracked values once.</span><span class="complexity-item"><strong>Space O(1):</strong> Only two integer variables are retained, regardless of input size.</span></div>
             </article>
 
-<article class="problem" id="broken-links-selenium" data-source-order="57" data-topics="other" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">57. Find Broken Links with Selenium WebDriver</h3>
+<article class="problem" id="broken-links-selenium" data-source-order="57" data-topics="other" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">57. Find Broken Links with Selenium WebDriver <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Open a page, inspect its anchors, and report links whose HTTP response code is at least 400.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> a page containing link URLs.</p><p><strong>Output:</strong> each URL labelled valid or broken.</p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> a <code>404</code> response.</p><p><strong>Output:</strong> <code>Broken Link: &lt;url&gt;</code></p></div></div>
                 <p><strong>Approach:</strong> The source obtains all <code>a</code> elements, opens an <code>HttpURLConnection</code> for each <code>href</code>, and checks its response code.</p>
@@ -3327,8 +3446,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(l) network requests:</strong> One HTTP request is made for each of l links; network latency dominates.</span><span class="complexity-item"><strong>Space O(l):</strong> Selenium retains the list of l matched link elements.</span></div>
             </article>
 
-<article class="problem" id="string-permutations" data-source-order="58" data-topics="recursion-backtracking strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">58. Print All Permutations of a String</h3>
+<article class="problem" id="string-permutations" data-source-order="58" data-topics="recursion-backtracking strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">58. Print All Permutations of a String <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given a string, print every ordering of its characters. Each permutation uses every character position exactly once; repeated input characters may produce repeated printed arrangements.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>"abc"</code></p><p><strong>Output:</strong> <code>abc acb bac bca cab cba</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>"ab"</code></p><p><strong>Output:</strong> <code>ab ba</code></p></div></div>
                 <p><strong>Approach 1:</strong> The source recursively swaps each candidate character into the current position, recurses, then swaps back to restore the input.</p>
@@ -4718,8 +4837,8 @@
     <div class="complexity"><span class="complexity-item"><strong>Time O(n × m):</strong> At most m positions of the first word are checked against each of n words.</span><span class="complexity-item"><strong>Space O(1):</strong> It stores only loop variables; the returned prefix is output rather than working storage.</span></div>
 </article>
 
-<article class="problem" id="three-sum-source" data-source-order="91" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">91. 3Sum</h3>
+<article class="problem" id="three-sum-source" data-source-order="91" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">91. 3Sum <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given an integer array, return every unique triplet whose values total zero. A triplet uses three separate positions, and duplicate value combinations must appear only once.</div>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[-1,0,1,2,-1,-4]</code></p><p><strong>Output:</strong> <code>[[-1,-1,2],[-1,0,1]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[0,1,1]</code></p><p><strong>Output:</strong> <code>[]</code></p></div></div>
                 <p><strong>Approach 1:</strong> The source sorts the array, fixes one number, and moves two pointers inward. It stores found triplets in a set so duplicate triplets are removed.</p>
@@ -7109,8 +7228,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(c × amount):</strong> For each of c coin values, the source iterates through its applicable amounts.</span><span class="complexity-item"><strong>Space O(amount):</strong> The DP array stores one minimum count for every amount from zero through the target.</span></div>
             </article>
 
-<article class="problem" id="coin-change-two" data-source-order="136" data-topics="dynamic-programming" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">136. Coin Change II</h3>
+<article class="problem" id="coin-change-two" data-source-order="136" data-topics="dynamic-programming" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">136. Coin Change II <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given coin denominations and an amount, return the number of distinct combinations that total that amount. Each denomination may be used any number of times, and order does not create a new combination.</div>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>amount = 5, coins = [1,2,5]</code></p><p><strong>Output:</strong> <code>4</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>amount = 3, coins = [2]</code></p><p><strong>Output:</strong> <code>0</code></p></div></div>
@@ -7365,7 +7484,7 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Each pointer only moves inward, so there are at most n iterations.</span><span class="complexity-item"><strong>Space O(1):</strong> The source uses two indices and the returned two-element array.</span></div>
             </article>
 
-<article class="problem" id="n-repeated-element-source" data-source-order="143" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty=""><h3 class="problem-title">143. N-Repeated Element in Size 2N Array</h3><div class="problem-summary"><strong>Problem:</strong> In an array of size 2N, one value occurs N times while every other value occurs once. Return the value that is repeated N times.</div>
+<article class="problem" id="n-repeated-element-source" data-source-order="143" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc"><h3 class="problem-title">143. N-Repeated Element in Size 2N Array <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3><div class="problem-summary"><strong>Problem:</strong> In an array of size 2N, one value occurs N times while every other value occurs once. Return the value that is repeated N times.</div>
                 <p class="source-note"><strong>Study note:</strong> The source implementation is retained exactly: it returns whether any duplicate exists, rather than returning the repeated value requested by the problem.</p><div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[1,2,3,3]</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[2,1,2,5,3,2]</code></p><p><strong>Output:</strong> <code>2</code></p></div></div><pre><code class="language-java"><span class="token-keyword">import</span> java.util.<span class="token-type">HashSet</span>;
 <span class="token-keyword">public class</span> <span class="token-type">NRepeatedElementSource</span> {
     <span class="token-keyword">public static void</span> <span class="token-method">main</span>(<span class="token-type">String</span>[] args) {
@@ -7406,8 +7525,8 @@
     }
 }</code></pre><div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Each index performs constant-time expected set operations.</span><span class="complexity-item"><strong>Space O(k):</strong> The sliding set has at most k recent values.</span></div></article>
 
-<article class="problem" id="longest-increasing-path-matrix" data-source-order="145" data-topics="dynamic-programming matrices" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">145. Longest Increasing Path in a Matrix</h3>
+<article class="problem" id="longest-increasing-path-matrix" data-source-order="145" data-topics="dynamic-programming matrices" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">145. Longest Increasing Path in a Matrix <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Return the length of the longest strictly increasing path in a matrix. Moves may go up, down, left, or right, but not diagonally.</div>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <div class="source-visual-gallery"><figure class="source-visual"><img src="images/image11.jpg" alt="Increasing path one to two to six to nine in a matrix"><figcaption>Source visual: an increasing path of length four.</figcaption></figure><figure class="source-visual"><img src="images/image18.jpg" alt="Increasing path three to four to five to six in a matrix"><figcaption>Source visual: adjacent increasing cells form the path.</figcaption></figure></div>
@@ -7455,8 +7574,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(mn):</strong> Memoization means each cell computes its outgoing four-neighbour choices only once.</span><span class="complexity-item"><strong>Space O(mn):</strong> The memo table has one value per cell; recursion can also reach a path of that size.</span></div>
             </article>
 
-<article class="problem" id="word-search-repeat" data-source-order="146" data-topics="binary-search recursion-backtracking strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">146. Word Search</h3>
+<article class="problem" id="word-search-repeat" data-source-order="146" data-topics="binary-search recursion-backtracking strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">146. Word Search <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Determine whether a target word can be formed from horizontally or vertically adjacent board cells without using any cell more than once in the same path.</div>
                 <p class="source-note"><strong>Study note:</strong> This second source entry has no runnable solution; the guide supplies the displayed implementation.</p>
                 <figure class="source-visual"><img src="images/image34.jpg" alt="Word search board with highlighted path"><figcaption>Source visual: adjacent cells can form the requested word.</figcaption></figure>
@@ -7547,8 +7666,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(mn):</strong> Every cell counts its fixed eight neighbouring positions and is finalized once.</span><span class="complexity-item"><strong>Space O(1):</strong> The old and next state share each board cell’s two bits, so no second board is allocated.</span></div>
             </article>
 
-<article class="problem" id="sort-colors-source" data-source-order="148" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">148. Sort Colors</h3>
+<article class="problem" id="sort-colors-source" data-source-order="148" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">148. Sort Colors <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Sort an array containing only 0, 1, and 2 in place so equal values are grouped in ascending order without using a library sort.</div>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[2,0,2,1,1,0]</code></p><p><strong>Output:</strong> <code>[0,0,1,1,2,2]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[2,0,1]</code></p><p><strong>Output:</strong> <code>[0,1,2]</code></p></div></div>
@@ -7584,8 +7703,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Each value is classified with at most one swap and the pointers only move inward.</span><span class="complexity-item"><strong>Space O(1):</strong> The algorithm sorts directly in the supplied array using one temporary integer.</span></div>
             </article>
 
-<article class="problem" id="majority-element-final" data-source-order="149" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">149. Majority Element</h3>
+<article class="problem" id="majority-element-final" data-source-order="149" data-topics="arrays" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">149. Majority Element <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Given an array in which one value appears more than half the time, return that majority value.</div>
                 <p class="source-note"><strong>Study note:</strong> The original document has no runnable solution for this item; the guide supplies the displayed implementation.</p>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[3,2,3]</code></p><p><strong>Output:</strong> <code>3</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[2,2,1,1,1,2,2]</code></p><p><strong>Output:</strong> <code>2</code></p></div></div>
@@ -7610,8 +7729,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> The array is scanned once to update the candidate and vote count.</span><span class="complexity-item"><strong>Space O(1):</strong> It retains only two integers regardless of the array size.</span></div>
             </article>
 
-<article class="problem" id="linked-list-palindrome" data-source-order="150" data-topics="linked-lists strings" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">150. Palindrome Linked List</h3>
+<article class="problem" id="linked-list-palindrome" data-source-order="150" data-topics="linked-lists strings" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">150. Palindrome Linked List <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Return whether the values of a singly linked list read the same from the head and from the tail.</div>
                 <figure class="source-visual generated-visual example-visual">
                     <img src="images/examples/linked-list-palindrome.svg" alt="150. Palindrome Linked List: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
@@ -7677,8 +7796,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Midpoint search, reversal, and comparison each cover at most the list length.</span><span class="complexity-item"><strong>Space O(1):</strong> The list’s existing links are reversed in place using a fixed number of references.</span></div>
             </article>
 
-<article class="problem" id="mirror-tree" data-source-order="151" data-topics="trees" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">151. Mirror a Binary Tree</h3>
+<article class="problem" id="mirror-tree" data-source-order="151" data-topics="trees" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">151. Mirror a Binary Tree <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Convert a binary tree into its mirror image by swapping the left and right child of every node.</div>
                 <figure class="source-visual generated-visual example-visual">
                     <img src="images/examples/mirror-tree.svg" alt="151. Mirror a Binary Tree: supplied Example 1 and Example 2 shown as input and expected output." loading="lazy">
@@ -7718,8 +7837,8 @@
                 <div class="complexity"><span class="complexity-item"><strong>Time O(n):</strong> Each tree node is visited once and has its child references exchanged.</span><span class="complexity-item"><strong>Space O(h):</strong> The recursion stack holds at most one root-to-leaf path of height h.</span></div>
             </article>
 
-<article class="problem" id="rotate-2d-array" data-source-order="152" data-topics="arrays matrices" data-study-sets="" data-study-frequency="0" data-difficulty="">
-                <h3 class="problem-title">152. Rotate a 2D Array by 90 Degrees</h3>
+<article class="problem" id="rotate-2d-array" data-source-order="152" data-topics="arrays matrices" data-study-sets="" data-study-frequency="0" data-difficulty="misc">
+                <h3 class="problem-title">152. Rotate a 2D Array by 90 Degrees <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span></h3>
                 <div class="problem-summary"><strong>Problem:</strong> Rotate an n by n matrix 90 degrees clockwise in place, changing the supplied matrix rather than creating a rotated copy.</div>
                 <p class="source-note"><strong>Study note:</strong> The original document has no solution for this item; the guide supplies the displayed implementation.</p>
                 <div class="examples"><div class="example"><strong>Example 1</strong><p><strong>Input:</strong> <code>[[1,2,3],[4,5,6],[7,8,9]]</code></p><p><strong>Output:</strong> <code>[[7,4,1],[8,5,2],[9,6,3]]</code></p></div><div class="example"><strong>Example 2</strong><p><strong>Input:</strong> <code>[[1,2],[3,4]]</code></p><p><strong>Output:</strong> <code>[[3,1],[4,2]]</code></p></div></div>
@@ -11827,6 +11946,21 @@
     </main>
     <a class="back-to-top" href="#top" aria-label="Back to the top of the page" title="Back to top">Top</a>
     <script>
+        const readingThemeToggle = document.getElementById('reading-theme-toggle');
+        const updateReadingThemeToggle = () => {
+            const isDark = document.documentElement.dataset.readingTheme === 'dark';
+            readingThemeToggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+            readingThemeToggle.setAttribute('aria-pressed', String(isDark));
+        };
+
+        updateReadingThemeToggle();
+        readingThemeToggle.addEventListener('click', () => {
+            const nextTheme = document.documentElement.dataset.readingTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.dataset.readingTheme = nextTheme;
+            try { localStorage.setItem('study-guide-reading-theme', nextTheme); } catch (_) {}
+            updateReadingThemeToggle();
+        });
+
         const themeButtons = document.querySelectorAll('.theme-option');
 
         themeButtons.forEach((button) => {

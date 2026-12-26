@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A Java programming study guide with examples, approaches, and complexity analysis.">
     <title>Programming Study Guide</title>
+    <script>try { document.documentElement.dataset.readingTheme = localStorage.getItem('study-guide-reading-theme') || 'light'; } catch (_) {}</script>
     <style>
         :root {
             --ink: #172033;
@@ -70,6 +71,44 @@
             --syntax-operator: #0f766e;
         }
 
+        :root[data-reading-theme="dark"] {
+            color-scheme: dark;
+            --ink: #edf2f8;
+            --muted: #b7c2d1;
+            --surface: #111827;
+            --canvas: #080d16;
+            --line: #334155;
+            --accent: #7aa7ff;
+            --accent-soft: #172b4d;
+            --code: #090f1a;
+            --code-ink: #e6edf7;
+            --code-line: #3a4a61;
+            --syntax-keyword: #c792ea;
+            --syntax-type: #82aaff;
+            --syntax-method: #7fdbca;
+            --syntax-variable: #f78c6c;
+            --syntax-string: #ecc48d;
+            --syntax-number: #f07178;
+            --syntax-comment: #a8b5c5;
+            --syntax-operator: #89ddff;
+            --success: #92e4b9;
+        }
+
+        /* Code-theme selectors set variables directly on body, so reset them here for dark reading mode. */
+        :root[data-reading-theme="dark"] body {
+            --code: #090f1a;
+            --code-ink: #e6edf7;
+            --code-line: #3a4a61;
+            --syntax-keyword: #c792ea;
+            --syntax-type: #82aaff;
+            --syntax-method: #7fdbca;
+            --syntax-variable: #f78c6c;
+            --syntax-string: #ecc48d;
+            --syntax-number: #f07178;
+            --syntax-comment: #a8b5c5;
+            --syntax-operator: #89ddff;
+        }
+
         * { box-sizing: border-box; }
 
         html { scroll-behavior: smooth; overflow-x: clip; }
@@ -98,6 +137,37 @@
         header {
             padding-bottom: 20px;
             border-bottom: 1px solid var(--line);
+        }
+
+        .header-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-row h1 { min-width: 0; }
+
+        .reading-theme-toggle {
+            flex: none;
+            margin-top: 4px;
+            padding: 7px 10px;
+            color: #fff;
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 7px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 750;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        :root[data-reading-theme="dark"] .reading-theme-toggle {
+            color: #111827;
+            background: #e8eef8;
+            border-color: #e8eef8;
         }
 
         .eyebrow {
@@ -190,6 +260,10 @@
             display: grid;
             gap: 6px;
         }
+
+        .compact-filter-row { display: flex; flex-wrap: wrap; align-items: end; gap: 6px 14px; }
+        .compact-filter-row .filter-tags { gap: 6px; }
+        .compact-filter-row .filter-tag-button { flex: 0 0 auto; padding: 6px 8px; }
 
         .filter-tag-label {
             color: var(--muted);
@@ -346,6 +420,12 @@
             color: #6d28d9;
             background: #f5f3ff;
             border-color: #ddd6fe;
+        }
+
+        .leetcode-difficulty--misc {
+            color: #475569;
+            background: #f1f5f9;
+            border-color: #cbd5e1;
         }
 
         .problem-summary {
@@ -555,6 +635,38 @@
 
         .back-to-top:hover { color: #fff; background: #1e40af; }
 
+        :root[data-reading-theme="dark"] .page { box-shadow: 0 16px 42px rgba(0, 0, 0, 0.32); }
+        :root[data-reading-theme="dark"] nav,
+        :root[data-reading-theme="dark"] .theme-picker { background: #162132; }
+        :root[data-reading-theme="dark"] .guide-filters,
+        :root[data-reading-theme="dark"] .filter-field input,
+        :root[data-reading-theme="dark"] .theme-option,
+        :root[data-reading-theme="dark"] .code-layout-toggle { color: var(--ink); background: #111b2b; border-color: #42536c; }
+        :root[data-reading-theme="dark"] .filter-tag-button { color: #bcd3ff; background: #111b2b; border-color: #42536c; }
+        :root[data-reading-theme="dark"] .filter-tag-button[aria-pressed="true"],
+        :root[data-reading-theme="dark"] .theme-option[aria-pressed="true"] { color: #07101e; background: #a9c7ff; border-color: #a9c7ff; }
+        :root[data-reading-theme="dark"] a:hover { color: #bcd3ff; }
+        :root[data-reading-theme="dark"] .notice { color: #d8e6ff; }
+        :root[data-reading-theme="dark"] .problem-title-link { text-decoration-color: #7898cd; }
+        :root[data-reading-theme="dark"] .study-frequency { color: #d5deea; background: #263448; border-color: #52647d; }
+        :root[data-reading-theme="dark"] .study-frequency--2,
+        :root[data-reading-theme="dark"] .leetcode-difficulty--medium { color: #9ee9f3; background: #123941; border-color: #397b87; }
+        :root[data-reading-theme="dark"] .study-frequency--3,
+        :root[data-reading-theme="dark"] .leetcode-difficulty--hard { color: #d9c5ff; background: #30245a; border-color: #7567a8; }
+        :root[data-reading-theme="dark"] .leetcode-difficulty--easy { color: #a7edc5; background: #143d2a; border-color: #4e8f6c; }
+        :root[data-reading-theme="dark"] .leetcode-difficulty--misc { color: #d5deea; background: #263448; border-color: #52647d; }
+        :root[data-reading-theme="dark"] .problem-summary,
+        :root[data-reading-theme="dark"] .example,
+        :root[data-reading-theme="dark"] th { background: #182334; }
+        :root[data-reading-theme="dark"] .complexity { color: #b5efcf; background: #103c2c; border-color: #477e64; }
+        :root[data-reading-theme="dark"] .complexity-item strong { color: #b5efcf; }
+        :root[data-reading-theme="dark"] .complexity-reason { color: #c8d3e1; }
+        :root[data-reading-theme="dark"] code { color: #bcd3ff; background: #1d2e4a; }
+        :root[data-reading-theme="dark"] pre code { color: inherit; background: transparent; }
+        :root[data-reading-theme="dark"] .source-visual { color: #172033; background: #fff; border-color: #cbd5e1; }
+        :root[data-reading-theme="dark"] .source-visual figcaption { color: #526176; }
+        :root[data-reading-theme="dark"] .generated-visual { background: linear-gradient(135deg, #f8fbff, #f5faff); }
+
         ol, ul { padding-left: 24px; }
         li { margin: 6px 0; }
 
@@ -600,6 +712,8 @@
             .guide-filters { grid-template-columns: 1fr; }
             .filter-summary { grid-column: auto; }
             .filter-tag-button { flex: 1 1 calc(50% - 5px); }
+            .header-row { gap: 7px; }
+            .reading-theme-toggle { padding: 6px 8px; }
             section { margin-top: 26px; }
             .problem { padding: 8px 0; margin: 10px 0; border-right: 0; border-left: 0; border-radius: 0; }
             .problem > h3 { margin: 20px 0 8px; font-size: 1.16rem; }
@@ -629,8 +743,10 @@
     <main class="page" id="top">
         <header>
             <p class="eyebrow">Java and Data Structures</p>
-            <h1>Programming Study Guide</h1>
-            <p class="intro">A focused collection of programming problems with a clear prompt, example, approach, Java solution, and complexity analysis. The original Google Docs export remains unchanged while its useful material is migrated here.</p>
+            <div class="header-row">
+                <h1>Programming Study Guide</h1>
+                <button class="reading-theme-toggle" id="reading-theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+            </div>
         </header>
 
         <nav aria-label="Contents">
@@ -653,6 +769,16 @@
                         <!-- STUDY_SET_BUTTONS -->
                     </div>
                 </div>
+                <div class="compact-filter-row">
+                <div class="filter-tag-group" role="group" aria-label="LeetCode difficulty filters">
+                    <span class="filter-tag-label">LeetCode difficulty</span>
+                    <div class="filter-tags">
+                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="easy" aria-pressed="false">Easy</button>
+                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
+                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
+                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="misc" aria-pressed="false">Misc</button>
+                    </div>
+                </div>
                 <div class="filter-tag-group" role="group" aria-label="Study-set repetition filters">
                     <span class="filter-tag-label">Appears in study sets</span>
                     <div class="filter-tags">
@@ -661,13 +787,6 @@
                         <button class="filter-tag-button frequency-filter-tag" type="button" data-study-frequency="3" aria-pressed="false" title="Appears in all three curated study sets">3</button>
                     </div>
                 </div>
-                <div class="filter-tag-group" role="group" aria-label="LeetCode difficulty filters">
-                    <span class="filter-tag-label">LeetCode difficulty</span>
-                    <div class="filter-tags">
-                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="easy" aria-pressed="false">Easy</button>
-                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
-                        <button class="filter-tag-button difficulty-filter-tag" type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
-                    </div>
                 </div>
                 <p class="filter-summary" id="filter-summary" aria-live="polite">Showing all problems.</p>
             </div>
@@ -678,7 +797,7 @@
 
         <section class="theme-picker" aria-labelledby="theme-heading">
             <h2 id="theme-heading">Java code theme</h2>
-            <p>Choose the light palette that makes code roles easiest for you to scan. Keywords, types, methods, variables, strings, and numbers use separate colors in every option.</p>
+            <p>Choose the palette that makes code roles easiest for you to scan. Dark reading mode uses its own high-contrast syntax colors so code stays readable at night.</p>
             <div class="theme-options" role="group" aria-label="Java code theme options">
                 <button class="theme-option" type="button" data-theme="contrast" aria-pressed="true">High contrast</button>
                 <button class="theme-option" type="button" data-theme="cool-contrast" aria-pressed="false">Cool contrast</button>
@@ -751,6 +870,21 @@
     </main>
     <a class="back-to-top" href="#top" aria-label="Back to the top of the page" title="Back to top">Top</a>
     <script>
+        const readingThemeToggle = document.getElementById('reading-theme-toggle');
+        const updateReadingThemeToggle = () => {
+            const isDark = document.documentElement.dataset.readingTheme === 'dark';
+            readingThemeToggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+            readingThemeToggle.setAttribute('aria-pressed', String(isDark));
+        };
+
+        updateReadingThemeToggle();
+        readingThemeToggle.addEventListener('click', () => {
+            const nextTheme = document.documentElement.dataset.readingTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.dataset.readingTheme = nextTheme;
+            try { localStorage.setItem('study-guide-reading-theme', nextTheme); } catch (_) {}
+            updateReadingThemeToggle();
+        });
+
         const themeButtons = document.querySelectorAll('.theme-option');
 
         themeButtons.forEach((button) => {

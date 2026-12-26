@@ -352,7 +352,7 @@ const addTitleMetadata = (article, question, studySets, sets) => {
     const frequency = count === 0 ? '' : ` <span class="study-frequency study-frequency--${count}" title="Appears in ${count} curated study ${count === 1 ? 'set' : 'sets'}: ${escapeHtml(labels.join(', '))}" aria-label="Appears in ${count} curated study ${count === 1 ? 'set' : 'sets'}">${count}</span>`;
     const difficulty = question?.difficulty
         ? ` <span class="leetcode-difficulty leetcode-difficulty--${escapeHtml(question.difficulty.toLowerCase())}" title="Official LeetCode difficulty">${escapeHtml(question.difficulty)}</span>`
-        : '';
+        : ' <span class="leetcode-difficulty leetcode-difficulty--misc" title="No difficulty assigned">Misc</span>';
 
     return article.replace(/<h3([^>]*)>([\s\S]*?)<\/h3>/, (heading, attributes, title) => {
         const linkedTitle = question
@@ -362,9 +362,9 @@ const addTitleMetadata = (article, question, studySets, sets) => {
     });
 };
 
-const renderIndex = (cards) => cards.map(({ id, title }) => {
+const renderIndex = (cards) => cards.map(({ id, title, order }) => {
     const indexTitle = title.replace(/^\s*\d+\s*\.?\s*/, '');
-    return `                <li data-problem-id="${escapeHtml(id)}"><a href="#${escapeHtml(id)}">${escapeHtml(indexTitle)}</a></li>`;
+    return `                <li value="${order}" data-problem-id="${escapeHtml(id)}"><a href="#${escapeHtml(id)}">${escapeHtml(indexTitle)}</a></li>`;
 }).join('\n');
 
 const renderStudySetButtons = (sets, memberships) => Object.entries(sets).map(([setKey, definition]) => {
@@ -536,7 +536,7 @@ const build = async () => {
         return upsertDataAttribute(
             articleWithFrequency,
             'data-difficulty',
-            leetCodeQuestions.get(card.id)?.difficulty?.toLowerCase() || ''
+            leetCodeQuestions.get(card.id)?.difficulty?.toLowerCase() || 'misc'
         );
     });
 
